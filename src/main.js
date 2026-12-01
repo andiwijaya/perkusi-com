@@ -4,6 +4,7 @@ import { initLocalization } from "./app/localization.js";
 import { handoffRecoveryRedirect } from "./app/legacy-recovery-link.js";
 import { initTutorialNavigation } from "./tutorials/navigation.js";
 import { initTutorialSearch } from "./tutorials/search.js";
+import { initDemoCarousel } from "./studio/demo-carousel.js";
 
 const recoveryRedirect = handoffRecoveryRedirect(location.href);
 if (recoveryRedirect) location.replace(recoveryRedirect);
@@ -12,6 +13,7 @@ else {
   initNavigation();
   initTutorialNavigation();
   initTutorialSearch();
+  initDemoCarousel();
   document.querySelector("#year").textContent = String(
     new Date().getFullYear(),
   );

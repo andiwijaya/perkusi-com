@@ -24,6 +24,16 @@ const pairs = {
   pause: ["Jeda", "Pause"],
   stop: ["Kembali ke awal", "Return to start"],
   demo: ["Muat demo", "Load demo"],
+  activeProject: ["Proyek aktif", "Active project"],
+  cublakOrigin: [
+    "Tembang dolanan masyarakat Jawa",
+    "Traditional Javanese play song",
+  ],
+  cublakScore: ["Rujukan melodi", "Melody reference"],
+  cublakKendhang: [
+    "Sampel kendhang diolah dari rekaman Pedro Augusto dan Rui Penha, Digitopia Casa da Música",
+    "Kendhang samples adapted from recordings by Pedro Augusto and Rui Penha, Digitopia Casa da Música",
+  ],
   canonicalEntry: ["Studio terpadu Preview", "Unified Studio Preview"],
   canonicalRecovery: ["Pemulihan proyek Preview", "Preview project recovery"],
   clear: ["Kosongkan pola", "Clear pattern"],

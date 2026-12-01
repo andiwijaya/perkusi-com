@@ -1,0 +1,371 @@
+{
+  "format": "perkusi-project",
+  "schemaVersion": 3,
+  "mode": "composition",
+  "title": "Cublak-Cublak Suweng",
+  "pack": { "id": "ruang", "version": "1.0.0" },
+  "timing": { "bpm": 70, "meter": [4, 4], "swing": 0, "quantize": true },
+  "master": { "volume": 0.6 },
+  "tracks": [
+    { "role": "kick", "volume": 0.8, "pan": 0, "mute": false, "solo": false },
+    { "role": "snare", "volume": 0.8, "pan": 0, "mute": false, "solo": false },
+    {
+      "role": "closed-hat",
+      "volume": 0.8,
+      "pan": 0,
+      "mute": false,
+      "solo": false
+    },
+    {
+      "role": "open-hat",
+      "volume": 0.8,
+      "pan": 0,
+      "mute": false,
+      "solo": false
+    },
+    { "role": "clap", "volume": 0.8, "pan": 0, "mute": false, "solo": false },
+    { "role": "tom", "volume": 0.8, "pan": 0, "mute": false, "solo": false },
+    {
+      "role": "rim",
+      "volume": 0.25,
+      "pan": -0.22,
+      "mute": false,
+      "solo": false
+    },
+    {
+      "role": "shaker",
+      "volume": 0.23,
+      "pan": 0.25,
+      "mute": false,
+      "solo": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "p1",
+      "name": "01 - Pembuka",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0.47, 0, 0, 0, 0.37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "notes": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null,
+        { "pitch": "c5", "velocity": 0.88 },
+        null,
+        { "pitch": "c5", "velocity": 0.77 },
+        null,
+        { "pitch": "g4", "velocity": 0.82 },
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.49, 0, 0, 0, 0.4],
+        "thung": [0, 0, 0, 0, 0, 0, 0, 0, 0.48, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p2",
+      "name": "02 - Suweng",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0.38, 0, 0, 0, 0, 0, 0, 0, 0.31, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "notes": [
+        { "pitch": "f4", "velocity": 0.88 },
+        null,
+        null,
+        null,
+        { "pitch": "g4", "velocity": 0.82 },
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null,
+        { "pitch": "g4", "velocity": 0.88 },
+        null,
+        { "pitch": "c5", "velocity": 0.77 },
+        null,
+        { "pitch": "a4", "velocity": 0.82 },
+        null,
+        { "pitch": "g4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0, 0.46, 0, 0, 0, 0, 0, 0.49, 0, 0, 0, 0.39],
+        "thung": [0.58, 0, 0, 0, 0, 0, 0, 0, 0.49, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p3",
+      "name": "03 - Jawaban",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0.25, 0, 0, 0.18, 0, 0, 0, 0, 0.29, 0, 0, 0.2]
+      },
+      "notes": [
+        { "pitch": "f4", "velocity": 0.88 },
+        null,
+        null,
+        null,
+        { "pitch": "g4", "velocity": 0.82 },
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null,
+        { "pitch": "g4", "velocity": 0.88 },
+        null,
+        { "pitch": "c5", "velocity": 0.77 },
+        null,
+        { "pitch": "a4", "velocity": 0.82 },
+        null,
+        { "pitch": "g4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0.36, 0, 0, 0.4, 0, 0, 0, 0, 0.44, 0, 0, 0, 0.36],
+        "thung": [0.55, 0, 0, 0, 0, 0, 0, 0, 0.53, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p4",
+      "name": "04 - Pak Empong",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0.29, 0, 0, 0, 0, 0, 0, 0, 0.32, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "notes": [
+        { "pitch": "f4", "velocity": 0.88 },
+        null,
+        null,
+        null,
+        { "pitch": "f4", "velocity": 0.82 },
+        null,
+        { "pitch": "c5", "velocity": 0.74 },
+        null,
+        { "pitch": "d4", "velocity": 0.88 },
+        null,
+        { "pitch": "f4", "velocity": 0.77 },
+        null,
+        { "pitch": "g4", "velocity": 0.82 },
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0.37, 0, 0, 0, 0, 0, 0, 0.41, 0, 0, 0.34, 0, 0.43],
+        "thung": [0.55, 0, 0, 0, 0, 0, 0, 0, 0.44, 0, 0, 0, 0, 0, 0.35, 0]
+      }
+    },
+    {
+      "id": "p5",
+      "name": "05 - Sapa ngguyu",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0.25, 0, 0, 0.17, 0, 0, 0, 0, 0.25, 0, 0, 0.19]
+      },
+      "notes": [
+        { "pitch": "f4", "velocity": 0.88 },
+        null,
+        { "pitch": "f4", "velocity": 0.77 },
+        null,
+        { "pitch": "f4", "velocity": 0.82 },
+        null,
+        { "pitch": "c5", "velocity": 0.74 },
+        null,
+        { "pitch": "d4", "velocity": 0.88 },
+        null,
+        { "pitch": "f4", "velocity": 0.77 },
+        null,
+        { "pitch": "g4", "velocity": 0.82 },
+        null,
+        { "pitch": "a4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0, 0.45, 0, 0.3, 0, 0, 0, 0.4, 0, 0, 0, 0.42],
+        "thung": [0.55, 0, 0, 0, 0, 0, 0, 0, 0.53, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p6",
+      "name": "06 - Refrain pertama",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0.35, 0, 0, 0, 0, 0, 0, 0, 0.26, 0, 0, 0],
+        "shaker": [0, 0, 0.23, 0, 0, 0, 0.29, 0, 0, 0, 0.19, 0, 0, 0, 0.27, 0]
+      },
+      "notes": [
+        { "pitch": "f4", "velocity": 0.88 },
+        null,
+        { "pitch": "c5", "velocity": 0.77 },
+        null,
+        null,
+        null,
+        { "pitch": "c5", "velocity": 0.74 },
+        null,
+        { "pitch": "a4", "velocity": 0.88 },
+        null,
+        { "pitch": "g4", "velocity": 0.77 },
+        null,
+        { "pitch": "f4", "velocity": 0.82 },
+        null,
+        { "pitch": "g4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0, 0.39, 0, 0.52, 0, 0.34, 0, 0, 0, 0.42, 0, 0.39],
+        "thung": [0.59, 0, 0, 0, 0, 0, 0, 0, 0.52, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p7",
+      "name": "07 - Refrain kedua",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0.33, 0, 0, 0, 0, 0, 0, 0, 0.28, 0, 0, 0],
+        "shaker": [0, 0, 0.22, 0, 0, 0, 0.25, 0, 0, 0, 0.18, 0, 0, 0, 0.22, 0]
+      },
+      "notes": [
+        { "pitch": "a4", "velocity": 0.88 },
+        null,
+        { "pitch": "c5", "velocity": 0.77 },
+        null,
+        null,
+        null,
+        { "pitch": "c5", "velocity": 0.74 },
+        null,
+        { "pitch": "a4", "velocity": 0.88 },
+        null,
+        { "pitch": "g4", "velocity": 0.77 },
+        null,
+        { "pitch": "f4", "velocity": 0.82 },
+        null,
+        { "pitch": "g4", "velocity": 0.74 },
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0, 0.41, 0, 0.57, 0, 0, 0.33, 0, 0, 0.42, 0, 0.44],
+        "thung": [0.57, 0, 0, 0, 0, 0, 0, 0, 0.52, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "id": "p8",
+      "name": "08 - Penutup",
+      "steps": {
+        "kick": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "snare": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "closed-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "open-hat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "clap": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "tom": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rim": [0, 0, 0, 0, 0, 0, 0, 0.24, 0, 0, 0, 0, 0, 0, 0, 0],
+        "shaker": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "notes": [
+        { "pitch": "a4", "velocity": 0.94 },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clips": [],
+      "kendhang": {
+        "tak": [0, 0, 0, 0, 0.32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "thung": [0.55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+  ],
+  "activePattern": "p1",
+  "chain": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+  "export": { "arrangement": true },
+  "clipPack": {
+    "id": "original-groove",
+    "version": "0.1.0-candidate",
+    "bpm": 96,
+    "bars": 2,
+    "key": "D minor",
+    "processing": "bumi-presence-v1"
+  },
+  "instrument": {
+    "id": "bilah",
+    "version": "1.0.0",
+    "volume": 0.88,
+    "pan": 0,
+    "mute": false,
+    "solo": false
+  },
+  "playback": { "mode": "chain" },
+  "loopScope": "pattern-v1",
+  "kendhang": {
+    "id": "kendhang-ciblon",
+    "version": "1.0.0",
+    "credits": "Kendhang Ciblon: DRUMS_CIBLON_MEDIUM_TAK.wav and DRUMS_CIBLON_MEDIUM_THUNG.wav, Digitopia_CdM / Digitopia Casa da Musica. Recordings: Pedro Augusto and Rui Penha; editing: Pedro Augusto; support: Jorge Queijo and Maria Monica. Sources: https://freesound.org/people/Digitopia_CdM/sounds/261992/ and https://freesound.org/people/Digitopia_CdM/sounds/261991/ . Recordings CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ . Library package Artistic 2.0: https://digitopia.casadamusica.com/CDM-GAMELAN-SAMPLE-LIBRARY/ . Changes: uniform source gain 0.8; 48 kHz resampling, PCM24 and lossless FLAC packaging; playback velocity/mix and short edge envelopes; arrangement/mixing on export. No retuning or endorsement. Original/modified source forms and license notices are available from the instrument credits in Perkusi.com.",
+    "volume": 0.48,
+    "pan": -0.08,
+    "mute": false,
+    "solo": false
+  }
+}
