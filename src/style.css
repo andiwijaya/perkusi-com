@@ -1018,3 +1018,103 @@ body[data-page="home"] .section-heading h2 {
   font-size: clamp(24px, 3vw, 32px);
   line-height: 1.2;
 }
+
+.studio-demos {
+  padding-bottom: 22px;
+}
+.studio-demo-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.studio-demo-heading h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.studio-demo-controls:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+.studio-demo-controls button {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.studio-demo-controls button:hover:not([aria-disabled="true"]) {
+  border-color: var(--green);
+}
+.studio-demo-controls button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+.studio-demo-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(17.5rem, 79%);
+  gap: 12px;
+  margin: 0;
+  padding: 3px 0 10px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--muted) var(--color-background);
+}
+.studio-demo-list > li {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.studio-demo-card {
+  display: flex;
+  min-height: 140px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #1b201a;
+}
+.studio-demo-list > li:first-child .studio-demo-card {
+  border-color: #6e8941;
+  background: linear-gradient(125deg, #242f1c, #1b201a 82%);
+}
+.studio-demo-card:hover,
+.studio-demo-card:focus-visible {
+  border-color: var(--green);
+}
+.studio-demo-card:focus-visible {
+  outline-offset: -3px;
+}
+.studio-demo-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+.studio-demo-card p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.studio-demo-action {
+  margin-top: auto;
+  color: var(--green);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-demo-list {
+    scroll-behavior: auto;
+  }
+}

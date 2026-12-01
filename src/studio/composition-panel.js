@@ -27,9 +27,6 @@ const copy = {
     loop: "Loop Beatbox",
     tempo:
       "Aktifkan loop dan ubah tempo ke 96 BPM? Nada dan step tetap tersimpan.",
-    fusion: "Nusantara Fusion",
-    malam: "Malam Bilah",
-    bumi: "Bumi dan Tangan",
     step: "Langkah",
     velocity: "Kekuatan nada",
     clipTempo: "Loop Beatbox harus 96 BPM.",
@@ -54,9 +51,6 @@ const copy = {
     loop: "Beatbox loop",
     tempo:
       "Enable the loop and change tempo to 96 BPM? Your notes and steps are kept.",
-    fusion: "Nusantara Fusion",
-    malam: "Night Metal",
-    bumi: "Bumi & Handbeat",
     step: "Step",
     velocity: "Note strength",
     clipTempo: "Beatbox loops require 96 BPM.",

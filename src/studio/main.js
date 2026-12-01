@@ -28,6 +28,9 @@ import { withGuitar, emptyGuitarNotes } from "../project/guitar.js";
 import { bassPack, bassNotices } from "./bass-pack.js";
 import { guitarPack, guitarNotices } from "./guitar-pack.js";
 import { studioMessages, studioRoleNames } from "./messages.js";
+import { messages } from "../i18n/messages.js";
+import { cublakDemoId, studioDemos } from "./demos.js";
+import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
 import { initLivePads } from "./live-pads.js";
 import { createStudioPreload, renderPreparedAudio } from "./preload.js";
 import { preloadCopy, preloadText } from "./preload-page.js";
@@ -61,6 +64,16 @@ import {
   originalRecoveryHref,
 } from "../app/legacy-recovery-link.js";
 
+const demoProjects = { [cublakDemoId]: cublakDemo };
+
+function demoProject(id) {
+  const source = demoProjects[id] ?? compositionDemo(id);
+  return {
+    ...withGuitar(withBass(withKendhang(withPatternLoops(source)))),
+    playback: { mode: "chain" },
+  };
+}
+
 export function initStudio() {
   const root = document.querySelector(".studio-page"),
     $ = (id) => root.querySelector("#st-" + id);
@@ -70,6 +83,7 @@ export function initStudio() {
   savedDeleteHint.hidden = true;
   $("saved").closest("label").after(savedDeleteHint);
   const oldRequest = new URL(location.href).searchParams,
+    requestedDemo = studioDemos.find((id) => oldRequest.get("demo") === id),
     retiredNotice =
       oldRequest.get("candidate") === "canonical" ||
       oldRequest.get("workspace") === "gamelan"
@@ -139,7 +153,10 @@ export function initStudio() {
     $("saved"),
     readSaves,
     listen,
-    [store.keys.projects, ...store.legacy.map((source) => source.keys.projects)],
+    [
+      store.keys.projects,
+      ...store.legacy.map((source) => source.keys.projects),
+    ],
   );
   const current = () => history.current;
   const historySnapshot = () =>
@@ -384,6 +401,9 @@ export function initStudio() {
     const p = current(),
       pattern = p.patterns.find((a) => a.id === p.activePattern);
     if (document.activeElement !== $("title")) $("title").value = p.title;
+    $("opened-project").hidden = !draft.isSeparate;
+    text($("opened-title"), p.title);
+    $("cublak-credit").hidden = p.title !== cublakDemo.title;
     playback.configure(
       p,
       studioCatalog.kits.findIndex((k) => k.id === p.pack.id) + 1,
@@ -611,7 +631,8 @@ export function initStudio() {
       for (const option of $(id).options)
         text(
           option,
-          c[option.value] || compositionMessages[locale][option.value],
+          c[option.value] ||
+            messages[locale][`studioDemo.${option.value}.title`],
         );
     root.querySelector(".st-guide").setAttribute("aria-label", c.quick);
     root
@@ -970,19 +991,7 @@ export function initStudio() {
         case "st-demo":
           if (!confirmReplacement("demoConfirm")) break;
           engine.rewind();
-          edit((p) => {
-            Object.assign(
-              p,
-              withGuitar(
-                withBass(
-                  withKendhang(
-                    withPatternLoops(compositionDemo($("demo-kind").value)),
-                  ),
-                ),
-              ),
-            );
-            p.playback = { mode: "chain" };
-          });
+          edit((p) => Object.assign(p, demoProject($("demo-kind").value)));
           $("title").value = current().title;
           break;
         case "st-clear":
@@ -1311,12 +1320,12 @@ export function initStudio() {
   });
   for (const kind of ["kit", "demo-kind"]) {
     $(kind).replaceChildren(
-      ...(kind === "kit"
-        ? ["ruang", "arus", "fusion"]
-        : ["fusion", "malam", "bumi", "ruang", "arus"]
-      ).map((id) => new Option(id, id)),
+      ...(kind === "kit" ? ["ruang", "arus", "fusion"] : studioDemos).map(
+        (id) => new Option(id, id),
+      ),
     );
   }
+  $("demo-kind").value = "fusion";
   root
     .querySelectorAll("button,input,select")
     .forEach((el) => (el.disabled = false));
@@ -1338,6 +1347,21 @@ export function initStudio() {
         draftFailed(error);
       }
       if (disposed) return;
+      if (requestedDemo) {
+        const project = demoProject(requestedDemo);
+        try {
+          draft.openSeparate(project);
+          showSeparate();
+          const url = new URL(location.href);
+          url.searchParams.delete("demo");
+          window.history.replaceState(window.history.state, "", url);
+        } catch {
+          draftFailed(new ProjectError("draftAutosaveUnavailable"));
+        }
+        $("demo-kind").value = requestedDemo;
+        apply(project);
+        return;
+      }
       try {
         const separate = draft.readSeparate();
         if (separate) showSeparate();

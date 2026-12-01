@@ -200,6 +200,43 @@ const pairs = {
     "Rhythm illustration - not an audio control",
   ],
   "home.toolsTitle": ["Pilih alat musikmu.", "Choose your music tool."],
+  "studioDemo.title": ["Demo Rhythm Studio", "Rhythm Studio demos"],
+  "studioDemo.open": ["Buka demo", "Open demo"],
+  "studioDemo.previous": ["Sebelumnya", "Previous"],
+  "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.cublak-cublak-suweng.title": [
+    "Cublak-Cublak Suweng",
+    "Cublak-Cublak Suweng",
+  ],
+  "studioDemo.cublak-cublak-suweng.copy": [
+    "Tembang dolanan Jawa dengan Bilah dan kendhang.",
+    "A Javanese play song with Bilah and kendhang.",
+  ],
+  "studioDemo.fusion.title": ["Nusantara Fusion", "Nusantara Fusion"],
+  "studioDemo.fusion.copy": [
+    "Perkusi tangan, Bilah, dan loop Beatbox.",
+    "Hand percussion, Bilah, and Beatbox loops.",
+  ],
+  "studioDemo.malam.title": ["Malam Bilah", "Night Metal"],
+  "studioDemo.malam.copy": [
+    "Motif Bilah di atas ketukan elektronik dengan swing.",
+    "A Bilah motif over electronic beats with swing.",
+  ],
+  "studioDemo.bumi.title": ["Bumi dan Tangan", "Bumi & Handbeat"],
+  "studioDemo.bumi.copy": [
+    "Ketukan organik, bass vokal, dan aksen Bilah.",
+    "Organic beats, vocal bass, and Bilah accents.",
+  ],
+  "studioDemo.ruang.title": ["Ruang", "Ruang"],
+  "studioDemo.ruang.copy": [
+    "Empat pola dengan suara perkusi hangat.",
+    "Four patterns with warm percussion sounds.",
+  ],
+  "studioDemo.arus.title": ["Arus", "Arus"],
+  "studioDemo.arus.copy": [
+    "Empat pola dengan kick, snare, dan hi-hat elektronik.",
+    "Four patterns with electronic kick, snare, and hi-hat.",
+  ],
   "home.learn": [
     "Mulai dari tutorial pemula",
     "Start with a beginner tutorial",

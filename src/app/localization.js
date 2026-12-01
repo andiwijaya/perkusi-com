@@ -9,6 +9,7 @@ import {
 import { navigationHref, pagePath, siteOrigin } from "./routes.js";
 import { createSession } from "./session.js";
 import { trackEvent } from "../analytics.js";
+import { studioDemoHref } from "../studio/demos.js";
 
 export function initLocalization() {
   const page = document.body.dataset.page;
@@ -48,6 +49,9 @@ export function initLocalization() {
         locale,
         el.dataset.routeAnchor,
       );
+    });
+    document.querySelectorAll("[data-studio-demo]").forEach((el) => {
+      el.href = studioDemoHref(el.dataset.studioDemo, locale);
     });
     document.querySelectorAll("[data-home-anchor]").forEach((el) => {
       el.href =
