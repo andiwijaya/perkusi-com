@@ -2,7 +2,15 @@ export const MICROFADE = 0.004;
 export const MASTER_MAX = 0.75;
 
 // Same envelope/cleanup contract for live sequence, pads and offline arrangement.
-export function createOneShotVoice(context, output, entry, when, velocity = 1) {
+export function createOneShotVoice(
+  context,
+  output,
+  entry,
+  when,
+  velocity = 1,
+  rate = 1,
+  duration = Infinity,
+) {
   if (
     !entry.buffer ||
     !Number.isFinite(velocity) ||
@@ -13,10 +21,10 @@ export function createOneShotVoice(context, output, entry, when, velocity = 1) {
   const source = context.createBufferSource(),
     gain = context.createGain();
   const trim = entry.stem.gainTrim * velocity,
-    endTime = when + entry.buffer.duration;
+    endTime = when + Math.min(entry.buffer.duration / rate, duration);
   source.buffer = entry.buffer;
   source.loop = false;
-  source.playbackRate.value = 1;
+  source.playbackRate.value = rate;
   gain.gain.setValueAtTime(0, when);
   gain.gain.linearRampToValueAtTime(trim, when + 0.0006);
   gain.gain.setValueAtTime(trim, Math.max(when + 0.0006, endTime - MICROFADE));
@@ -24,6 +32,7 @@ export function createOneShotVoice(context, output, entry, when, velocity = 1) {
   source.connect(gain);
   gain.connect(output);
   source.start(when);
+  if (Number.isFinite(duration)) source.stop(endTime);
   return {
     context,
     source,
@@ -31,7 +40,7 @@ export function createOneShotVoice(context, output, entry, when, velocity = 1) {
     id: entry.stem.id,
     when,
     phase: 0,
-    ratio: 1,
+    ratio: rate,
     trim,
     endTime,
     envelope: [

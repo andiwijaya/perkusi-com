@@ -1,3 +1,4 @@
+import { SONG_PROJECT_BYTES } from "./studio-song.js";
 import { MASTER_MAX } from "../audio/voice.js";
 import {
   validateComposition,
@@ -184,18 +185,24 @@ export function validateProject(value, catalog) {
     export: { bars: value.export.bars },
   };
 }
+export function projectReadLimit(catalog) {
+  return catalog?.composition ? SONG_PROJECT_BYTES : MAX_PROJECT_BYTES;
+}
 export function parseProject(text, catalog) {
-  if (
-    typeof text !== "string" ||
-    new TextEncoder().encode(text).length > MAX_PROJECT_BYTES
-  )
+  const bytes =
+    typeof text === "string" ? new TextEncoder().encode(text).length : Infinity;
+  if (bytes > projectReadLimit(catalog))
     throw new ProjectError("projectTooLarge");
   let value;
   try {
     value = JSON.parse(text);
   } catch {
-    throw new ProjectError("invalidProject");
+    throw new ProjectError(
+      bytes > MAX_PROJECT_BYTES ? "projectTooLarge" : "invalidProject",
+    );
   }
+  if (!value?.song && bytes > MAX_PROJECT_BYTES)
+    throw new ProjectError("projectTooLarge");
   return migrateProject(value, catalog);
 }
 export function serializeProject(project, catalog) {

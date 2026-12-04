@@ -1,3 +1,4 @@
+import { admitStudioNote } from "./sequencing.js";
 import { Transport } from "./transport.js";
 import { secondsPerBeat } from "./transport.js";
 import { validateProject } from "../project/schema.js";
@@ -212,7 +213,11 @@ export class AudioEngine {
   }
   loopSelection() {
     return this.pack.stems
-      .filter((stem) => this.sequence || this.enabled.get(stem.id))
+      .filter((stem) =>
+        this.sequence
+          ? !this.sequenceRoles || this.sequenceRoles.has(stem.id)
+          : this.enabled.get(stem.id),
+      )
       .map((stem) => [
         stem.id,
         this.selectedVariant.get(stem.id),
@@ -398,10 +403,12 @@ export class AudioEngine {
         )
           return this.snapshot();
         if (context.state !== "running") throw new Error("context-not-running");
-        const available = this.pack.stems.filter((s) =>
-          this.playableEntry(s.id),
+        const required = this.pack.stems.filter(
+          (s) => !this.sequenceRoles || this.sequenceRoles.has(s.id),
         );
-        if (!available.length) throw new Error("no-assets-ready");
+        const available = required.filter((s) => this.playableEntry(s.id));
+        if (available.length !== required.length)
+          throw new Error("no-assets-ready");
         const bounds = this.cacheBounds();
         if (bounds.peak > 0.95) throw new Error("unsafe-pack-headroom");
         if (bounds.bytes > 32 * 1024 * 1024)
@@ -412,8 +419,6 @@ export class AudioEngine {
         ++this.stats.starts;
         this.composition?.start(when);
         if (this.sequence) {
-          if (available.length !== this.pack.stems.length)
-            throw new Error("no-assets-ready");
           this.nextStep = Math.max(
             this.passedStep + 1,
             nextStepIndex(this.transport.position, this.sequence.timing.swing),
@@ -640,8 +645,9 @@ export class AudioEngine {
       }
     }
   }
-  configureSequence(project, variant = 1, force = false) {
+  configureSequence(project, variant = 1, force = false, songBars) {
     const next = validateProject(project, this.sequenceCatalog);
+    if (songBars) next.chain = songBars;
     const musical = (p) =>
       p
         ? JSON.stringify([
@@ -661,7 +667,12 @@ export class AudioEngine {
     if (changedKit) this.pause();
     const now = this.context?.currentTime || 0,
       running = this.transport.running;
-    const beat = this.transport.beatsAt(now);
+    // A user can edit during the 50 ms start lead. Keep the pending downbeat
+    // (or resume point) on its original clock when rescheduling that score.
+    const anchor = running
+      ? Math.max(now, this.transport.timeAt(this.transport.position))
+      : now;
+    const beat = this.transport.beatsAt(anchor);
     if (running && reschedule) {
       this.composition?.cancelScheduled?.(now);
       this.rememberSequencePosition(now);
@@ -676,7 +687,7 @@ export class AudioEngine {
     this.mixer?.update(next.tracks);
     if (running && reschedule) {
       this.transport.position = beat;
-      this.transport.start(now);
+      this.transport.start(anchor);
       this.nextStep = Math.max(
         this.passedStep + 1,
         nextStepIndex(beat, next.timing.swing),
@@ -712,6 +723,15 @@ export class AudioEngine {
   pumpSequence() {
     ++this.stats.ticks;
     const now = this.context.currentTime;
+    const song = this.composition?.project?.song;
+    const onePass =
+      this.arrangement && song?.enabled !== false && song?.loop === false;
+    const endStep = onePass ? this.sequence.chain.length * 16 : Infinity;
+    if (onePass && now >= this.transport.timeAt(endStep / 4)) {
+      this.rewind();
+      this.status = "ended";
+      return;
+    }
     for (const v of [...this.voices])
       if (v.endTime !== null && v.endTime <= now) this.removeVoice(v);
     this.rememberSequencePosition(now);
@@ -726,7 +746,7 @@ export class AudioEngine {
         when = this.transport.timeAt(
           stepBeat(index, this.sequence.timing.swing),
         );
-      if (when > now + this.lookahead) break;
+      if (index >= endStep || when > now + this.lookahead) break;
       this.nextStep++;
       if (when < now + 0.002) continue;
       this.composition?.step(index, when);
@@ -737,7 +757,7 @@ export class AudioEngine {
   }
   addShot(id, when, velocity = 1, detail = {}) {
     const entry = this.playableEntry(id);
-    if (!entry || !this.mixer || this.voices.size >= 64) return;
+    if (!entry || !this.mixer || !admitStudioNote(this, id)) return;
     const prior = [...this.voices]
       .filter((v) => v.id === id && v.when <= when)
       .sort((a, b) => b.when - a.when)[0];

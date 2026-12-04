@@ -4,6 +4,8 @@ import { createDraftNotice } from "../project/draft-notice.js";
 import { createSavedListRecovery } from "../project/saved-list-recovery.js";
 import "./style.css";
 import { createStudioPlayback } from "./playback.js";
+import { initSongPanel } from "./song-panel.js";
+import { renderStudioSong } from "../audio/song-export.js";
 import { StudioWavExporter } from "../audio/studio-exporter.js";
 import { createBeatboxOutputStage } from "../beatbox/output-stage.js";
 import { originalGroovePack } from "../beatbox/pack.js";
@@ -32,7 +34,8 @@ import { messages } from "../i18n/messages.js";
 import { cublakDemoId, studioDemos } from "./demos.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
 import { initLivePads } from "./live-pads.js";
-import { createStudioPreload, renderPreparedAudio } from "./preload.js";
+import { renderPreparedAudio } from "./preload.js";
+import { createScorePreload } from "./score-preload.js";
 import { preloadCopy, preloadText } from "./preload-page.js";
 import {
   ProjectHistory,
@@ -119,6 +122,16 @@ export function initStudio() {
     }),
     outputStageFactory: createBeatboxOutputStage,
     matchProgramme: true,
+    renderSong: (p, progress, signal, gain) =>
+      renderStudioSong(p, {
+        engine,
+        playback,
+        extensions: exporter.extensions,
+        stageFactory: createBeatboxOutputStage,
+        progress,
+        signal,
+        gain,
+      }),
     retainedBytes: () => engine.cacheBounds().bytes,
   });
   let locale,
@@ -126,7 +139,6 @@ export function initStudio() {
     errors,
     disposed = false,
     busy = false,
-    calibrating = false,
     reading = false,
     receiving = false,
     readyFile = null,
@@ -144,7 +156,7 @@ export function initStudio() {
   let savedItems = [];
   const padTimers = new Set();
   let livePads = null;
-  let preload, observedContext, preloadFrame, preloadStartFrame;
+  let preload, observedContext, preloadFrame;
   const importLocks = new Map();
   const life = new AbortController(),
     listen = (target, event, fn) =>
@@ -197,7 +209,7 @@ export function initStudio() {
     $("preload").dataset.state = view.state;
     $("preload").setAttribute("aria-label", t.label);
     text($("preload-status"), preloadText(locale || "id", view));
-    $("preload-progress").max = view.total;
+    $("preload-progress").max = Math.max(1, view.total);
     $("preload-progress").value = view.ready;
     $("preload-progress").setAttribute("aria-label", t.label);
     $("preload-retry").hidden = !["error", "paused"].includes(view.state);
@@ -218,8 +230,7 @@ export function initStudio() {
       signal: life.signal,
     });
   }
-  preload = createStudioPreload(engine, playback, renderPreload);
-  engine.padReadiness = () => preload.isReady();
+  preload = createScorePreload(engine, playback, renderPreload);
   function startPreload() {
     void preload.start().catch(() => {});
     observeContext();
@@ -409,6 +420,7 @@ export function initStudio() {
       studioCatalog.kits.findIndex((k) => k.id === p.pack.id) + 1,
       forcePlayback,
     );
+    preload.select(p);
     if (engine.transport.running)
       lastPlayback = {
         key: studioPlaybackKey(p, engine.arrangement),
@@ -416,6 +428,7 @@ export function initStudio() {
         arrangement: engine.arrangement,
       };
     compositionPanel.update();
+    songPanel.update();
     livePads?.update();
     $("kit").value = p.pack.id;
     if ($("bpm").valueAsNumber !== p.timing.bpm) $("bpm").value = p.timing.bpm;
@@ -507,7 +520,8 @@ export function initStudio() {
       p.chain.length >= MAX_CHAIN || busy || reading || receiving;
     text(
       $("duration"),
-      ((p.chain.length * 4 * 60) / p.timing.bpm).toFixed(2) + " s",
+      ((playback.project.chain.length * 4 * 60) / p.timing.bpm).toFixed(2) +
+        " s",
     );
     updateSaves();
     renderStatus();
@@ -517,12 +531,12 @@ export function initStudio() {
     $("preload-retry").disabled = busy || reading || receiving;
     text(
       $("status"),
-      calibrating
-        ? c.loadingAudio
-        : s.error
-          ? c.errorAudio
-          : s.status === "playing"
-            ? c.playing
+      s.error
+        ? c.errorAudio
+        : s.status === "playing"
+          ? c.playing
+          : s.status === "ended"
+            ? c.ended
             : s.status === "loading"
               ? c.loadingAudio
               : ["paused", "suspended", "interrupted"].includes(s.status)
@@ -536,8 +550,7 @@ export function initStudio() {
       !preload.isReady() ||
       s.status === "loading";
     $("render").disabled = busy || reading || receiving || !preload.isReady();
-    $("pause").disabled =
-      !calibrating && !["loading", "playing"].includes(s.status);
+    $("pause").disabled = !["loading", "playing"].includes(s.status);
     text(
       $("position"),
       `${Math.floor(s.beat / 4) + 1} : ${Math.floor(s.beat % 4) + 1}`,
@@ -580,8 +593,11 @@ export function initStudio() {
           Number(el.dataset.stStep.split(":")[1]) === step,
         ),
       );
+    songPanel.position(s.beat, s.status === "playing");
     const bar =
-      engine.arrangement && step >= 0
+      (!current().song || current().song.enabled === false) &&
+      engine.arrangement &&
+      step >= 0
         ? Math.floor(s.beat / 4) % current().chain.length
         : -1;
     root
@@ -651,57 +667,15 @@ export function initStudio() {
   async function play() {
     if (busy || disposed || !preload.isReady() || engine.status === "playing")
       return;
-    const operation = engine.operation;
-    const requested = project(),
-      signature = JSON.stringify(requested);
-    const calibrationLocks = new Map(
-      [...root.querySelectorAll("button,input,select")]
-        .filter((el) => !["st-pause", "st-stop", "st-cancel"].includes(el.id))
-        .map((el) => [el, el.disabled]),
-    );
-    const context = engine.ensureContext();
-    const resumed = context.resume();
-    setBusy(true);
-    calibrating = true;
-    for (const el of calibrationLocks.keys()) el.disabled = true;
-    root.setAttribute("aria-busy", "true");
-    renderStatus();
+    const requested = project();
     try {
-      await resumed;
-      const programme = engine.arrangement
-        ? requested
-        : { ...requested, chain: [requested.activePattern] };
-      const measured = await renderPreparedAudio(
-        preload,
-        exporter,
-        programme,
-        () => {},
-        {
-          rate: 48000,
-          uncalibrated: true,
-        },
-      );
-      if (
-        disposed ||
-        engine.operation !== operation ||
-        JSON.stringify(project()) !== signature
-      )
-        return;
+      engine.ensureContext();
       engine.outputStage.setProgrammeGain(
-        requested.playback?.programmeGain ?? measured.programmeCalibration.gain,
+        requested.playback?.programmeGain ?? preload.initialGain(),
       );
-    } catch (e) {
-      if (!disposed) fail(e);
+    } catch (error) {
+      fail(error);
       return;
-    } finally {
-      if (!disposed) {
-        calibrating = false;
-        for (const [el, disabled] of calibrationLocks) el.disabled = disabled;
-        root.removeAttribute("aria-busy");
-        setBusy(false);
-        sync();
-        renderStatus();
-      }
     }
     const before = engine.stats.starts;
     const job = engine.play();
@@ -723,7 +697,7 @@ export function initStudio() {
     }
   }
   async function pad(role) {
-    if (busy || disposed || !preload.isReady()) return;
+    if (busy || disposed) return;
     const button = root.querySelector(`[data-st-pad="${role}"]`);
     button.classList.add("st-hit");
     try {
@@ -743,7 +717,7 @@ export function initStudio() {
     }
   }
   async function instrumentPad(family, pitch) {
-    if (busy || reading || receiving || disposed || !preload.isReady()) return;
+    if (busy || reading || receiving || disposed) return;
     if (engine.status !== "playing") engine.outputStage?.setProgrammeGain(1);
     try {
       await engine.composition.pad(pitch, family);
@@ -769,6 +743,7 @@ export function initStudio() {
       importLocks.clear();
     }
     busy = value;
+    songPanel.update();
     $("render").disabled = busy || reading || receiving || !preload.isReady();
     $("cancel").hidden = !busy;
     $("progress").hidden = !busy;
@@ -976,12 +951,10 @@ export function initStudio() {
           observeContext();
           break;
         case "st-pause":
-          if (calibrating) exporter.cancel();
           engine.pause();
           renderStatus();
           break;
         case "st-stop":
-          if (calibrating) exporter.cancel();
           engine.rewind();
           renderStatus();
           break;
@@ -991,7 +964,10 @@ export function initStudio() {
         case "st-demo":
           if (!confirmReplacement("demoConfirm")) break;
           engine.rewind();
-          edit((p) => Object.assign(p, demoProject($("demo-kind").value)));
+          edit((p) => {
+            delete p.song;
+            Object.assign(p, demoProject($("demo-kind").value));
+          });
           $("title").value = current().title;
           break;
         case "st-clear":
@@ -1046,6 +1022,14 @@ export function initStudio() {
             const id = p.activePattern;
             p.patterns = p.patterns.filter((a) => a.id !== id);
             p.activePattern = p.patterns[0].id;
+            if (p.song)
+              for (const section of p.song.sections) {
+                section.patterns = section.patterns.filter(
+                  (value) => value !== id,
+                );
+                if (!section.patterns.length)
+                  section.patterns = [p.activePattern];
+              }
             p.chain = p.chain.filter((a) => a !== id);
             if (!p.chain.length) p.chain = [p.activePattern];
           });
@@ -1274,7 +1258,6 @@ export function initStudio() {
     draft.close();
     preload.dispose();
     cancelAnimationFrame(preloadFrame);
-    cancelAnimationFrame(preloadStartFrame);
     for (const timer of padTimers) clearTimeout(timer);
     padTimers.clear();
     importLocks.clear();
@@ -1297,6 +1280,29 @@ export function initStudio() {
     }
     frame = requestAnimationFrame(tick);
   }
+  const songPanel = initSongPanel(root, {
+    current,
+    edit,
+    engine,
+    async playSection(beat) {
+      engine.rewind();
+      engine.transport.position = beat;
+      const intent = engine.operation;
+      const score = current();
+      try {
+        const resumed = engine.ensureContext().resume();
+        await Promise.all([
+          resumed,
+          preload.isReady() ? null : preload.start(),
+        ]);
+        if (!disposed && intent === engine.operation && score === current())
+          await play();
+      } catch (error) {
+        if (!disposed && intent === engine.operation) fail(error);
+      }
+    },
+    locked: () => busy || reading || receiving || disposed,
+  });
   const compositionPanel = initCompositionPanel({
     kendhangNotices,
     bassNotices,
@@ -1312,7 +1318,7 @@ export function initStudio() {
     playDrum: pad,
     playInstrument: instrumentPad,
     locked: () => busy || reading || receiving || disposed,
-    padLocked: () => !preload.isReady(),
+    padLocked: () => false,
     onError: () => {
       engine.error = "audio-start";
       renderStatus();
@@ -1390,7 +1396,7 @@ export function initStudio() {
   });
   renderPreload();
   preloadFrame = requestAnimationFrame(() => {
-    preloadStartFrame = requestAnimationFrame(() => {
+    void transfer.ready.then(() => {
       if (!disposed) startPreload();
     });
   });

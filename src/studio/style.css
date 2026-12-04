@@ -479,6 +479,30 @@
   font-variant-numeric: tabular-nums;
   color: #cadcae;
 }
+.st-song label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.st-song #st-song-editor > label:first-child,
+.st-song .st-song-fields label {
+  align-items: stretch;
+  flex-direction: column;
+}
+.st-song select,
+.st-song input:not([type="checkbox"]) {
+  max-width: 100%;
+  min-width: 0;
+}
+.st-song-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+.st-song output {
+  display: block;
+}
 .st-chain #st-chain-list {
   display: flex;
   gap: 8px;

@@ -1,3 +1,10 @@
+import {
+  studioPitches,
+  samplePitch,
+  pitchRate,
+  guitarVoices,
+} from "../project/studio-harmony.js";
+import { songChain } from "../project/studio-song.js";
 import { SampleBank } from "./sample-bank.js";
 import { INSTRUMENT_BASE_GAIN } from "./instrument-levels.js";
 import { prepareBumiBuffer } from "../beatbox/bumi-presence.js";
@@ -15,19 +22,15 @@ import {
   patternClips,
   compositionClips,
 } from "../project/composition-model.js";
-import { trackGain, stepTime } from "./sequencing.js";
+import { trackGain, stepTime, admitStudioNote } from "./sequencing.js";
 import { ProjectError } from "../project/schema.js";
 import {
   KENDHANG_STROKES,
   KENDHANG_CREDITS,
   kendhangUsed,
 } from "../project/kendhang.js";
-import { BASS_PITCHES, BASS_CREDITS, bassUsed } from "../project/bass.js";
-import {
-  GUITAR_PITCHES,
-  GUITAR_CREDITS,
-  guitarUsed,
-} from "../project/guitar.js";
+import { bassUsed } from "../project/bass.js";
+import { guitarUsed } from "../project/guitar.js";
 
 // All loops occupy the full arrangement, at their original 96 BPM. Their native
 // two-bar phase continues across pattern boundaries. No time stretch or repitch.
@@ -176,7 +179,7 @@ export class CompositionBanks {
       ...(this.guitar ? [this.guitar] : []),
     ];
   }
-  async load(p, context, signal) {
+  selection(p) {
     const jobs = [
       ...new Map(
         compositionClips(p)
@@ -186,9 +189,10 @@ export class CompositionBanks {
     ]
       .filter((c) => c.enabled)
       .map((c) => [this.loops[c.variant - 1], c.role]);
-    if (p.patterns.some((a) => a.notes.some(Boolean)))
-      for (const id of this.instrument.entries.keys())
-        jobs.push([this.instrument, id]);
+    for (const id of new Set(
+      p.patterns.flatMap((a) => a.notes.filter(Boolean).map((n) => n.pitch)),
+    ))
+      jobs.push([this.instrument, id]);
     if (kendhangUsed(p))
       for (const id of KENDHANG_STROKES)
         if (p.patterns.some((a) => a.kendhang[id].some((v) => v > 0)))
@@ -196,19 +200,24 @@ export class CompositionBanks {
     if (bassUsed(p))
       for (const id of new Set(
         p.patterns.flatMap((a) =>
-          a.bassNotes.filter(Boolean).map((n) => n.pitch),
+          a.bassNotes.filter(Boolean).map((n) => samplePitch("bass", n.pitch)),
         ),
       ))
         jobs.push([this.bass, id]);
     if (guitarUsed(p))
       for (const id of new Set(
         p.patterns.flatMap((a) =>
-          a.guitarNotes.filter(Boolean).map((n) => n.pitch),
+          a.guitarNotes
+            .flatMap(guitarVoices)
+            .map((n) => samplePitch("guitar", n.pitch)),
         ),
       ))
         jobs.push([this.guitar, id]);
+    return jobs;
+  }
+  async load(p, context, signal) {
     await Promise.all(
-      jobs.map(async ([bank, id]) => {
+      this.selection(p).map(async ([bank, id]) => {
         await bank.load(id, context);
         if (signal?.aborted) throw new ProjectError("cancelled");
         if (!bank.get(id).buffer) throw new ProjectError("assetFailed");
@@ -246,6 +255,7 @@ export function compositionShot(
   when,
   prior = null,
   family = "bilah",
+  bpm = 120,
 ) {
   if (prior && prior.endTime > when && prior.when <= when)
     fadeOutVoice(
@@ -263,9 +273,11 @@ export function compositionShot(
         : family === "guitar"
           ? banks.guitar
           : banks.kendhang
-    ).get(n.pitch),
+    ).get(samplePitch(family, n.pitch)),
     when,
     n.velocity,
+    pitchRate(family, n.pitch),
+    n.duration ? (n.duration * 15) / bpm : Infinity,
   );
   v.id = family;
   v.pitch = n.pitch;
@@ -330,6 +342,12 @@ export class CompositionPlayback {
       JSON.stringify(previous.patterns.map((a) => a.notes)) !==
         JSON.stringify(p.patterns.map((a) => a.notes));
     this.project = structuredClone(p);
+    this.project.chain = songChain(this.project);
+    this.loopReserve = patterned
+      ? Math.max(
+          ...p.patterns.map((a) => a.clips.filter((c) => c.enabled).length),
+        )
+      : 0;
     const sequence = patterned ? studioView(p) : mixedStudioView(p);
     // In chain mode selection belongs to the editor, not the sounding bar.
     if (
@@ -359,6 +377,7 @@ export class CompositionPlayback {
         kendhangChanged ||
         bassChanged ||
         guitarChanged,
+      p.song ? this.project.chain : undefined,
     );
     if (patterned && this.context)
       this.applyPatternMix(
@@ -378,7 +397,15 @@ export class CompositionPlayback {
       );
       this.mixer.update(this.project, true);
     }
-    await this.banks.load(this.project, context);
+    const ids = new Set(
+      this.engine.arrangement
+        ? this.project.chain
+        : [this.project.activePattern],
+    );
+    const patterns = this.project.patterns.filter((pattern) =>
+      ids.has(pattern.id),
+    );
+    await this.banks.load({ ...this.project, patterns }, context);
   }
   own(v, type, detail = {}) {
     const e = this.engine;
@@ -430,7 +457,7 @@ export class CompositionPlayback {
     if (this.project.kendhang)
       for (const id of KENDHANG_STROKES) {
         const velocity = pattern.kendhang[id][index % 16];
-        if (!velocity || this.engine.voices.size >= 64) continue;
+        if (!velocity || !admitStudioNote(this.engine, "kendhang")) continue;
         const prior = [...this.engine.voices]
           .filter(
             (v) => v.id === "kendhang" && v.pitch === id && v.when <= when,
@@ -452,14 +479,15 @@ export class CompositionPlayback {
       }
     const n = compositionNote(this.project, index, this.engine.arrangement);
     const bassNote = this.project.bass ? pattern.bassNotes[index % 16] : null;
-    if (bassNote && this.engine.voices.size < 64)
+    if (bassNote && admitStudioNote(this.engine, "bass"))
       this.bassShot(bassNote, when, { index });
     const guitarNote = this.project.guitar
       ? pattern.guitarNotes[index % 16]
       : null;
-    if (guitarNote && this.engine.voices.size < 64)
-      this.guitarShot(guitarNote, when, { index });
-    if (!n || this.engine.voices.size >= 64) return;
+    for (const tone of guitarVoices(guitarNote))
+      if (admitStudioNote(this.engine, "guitar"))
+        this.guitarShot(tone, when, { index });
+    if (!n || !admitStudioNote(this.engine, "bilah")) return;
     const prior = [...this.engine.voices]
       .filter((v) => v.id === "bilah" && v.when <= when)
       .sort((a, b) => b.when - a.when)[0];
@@ -483,6 +511,7 @@ export class CompositionPlayback {
       when,
       prior,
       "bass",
+      this.project.timing.bpm,
     );
     this.bassChokes = (this.bassChokes ?? []).filter(
       (t) => t.when > this.context.currentTime,
@@ -511,6 +540,7 @@ export class CompositionPlayback {
       when,
       prior,
       "guitar",
+      this.project.timing.bpm,
     );
     this.guitarChokes = (this.guitarChokes ?? []).filter(
       (t) => t.when > this.context.currentTime,
@@ -627,8 +657,8 @@ export class CompositionPlayback {
         family !== "bass" &&
         family !== "guitar") ||
       (family === "kendhang" && !KENDHANG_STROKES.includes(pitch)) ||
-      (family === "bass" && !BASS_PITCHES.includes(pitch)) ||
-      (family === "guitar" && !GUITAR_PITCHES.includes(pitch))
+      (family === "bass" && !studioPitches("bass").includes(pitch)) ||
+      (family === "guitar" && !studioPitches("guitar").includes(pitch))
     )
       throw new Error("Unknown pad");
     const e = this.engine;
@@ -666,8 +696,9 @@ export class CompositionPlayback {
           : family === "guitar"
             ? this.banks.guitar
             : this.banks.kendhang;
-    const entry = bank.get(pitch);
-    if (!entry.buffer) await bank.load(pitch, context);
+    const sample = samplePitch(family, pitch);
+    const entry = bank.get(sample);
+    if (!entry.buffer) await bank.load(sample, context);
     if (
       e.disposed ||
       operation !== e.operation ||
@@ -737,8 +768,8 @@ export function compositionExportExtras({
       return (
         [
           kendhangUsed(p) ? KENDHANG_CREDITS : null,
-          bassUsed(p) ? BASS_CREDITS : null,
-          guitarUsed(p) ? GUITAR_CREDITS : null,
+          bassUsed(p) ? p.bass.credits : null,
+          guitarUsed(p) ? p.guitar.credits : null,
         ]
           .filter(Boolean)
           .join("\n\n") || null
@@ -784,7 +815,9 @@ export function compositionExportExtras({
         (bassUsed(p)
           ? new Set(
               p.patterns.flatMap((a) =>
-                a.bassNotes.filter(Boolean).map((n) => n.pitch),
+                a.bassNotes
+                  .filter(Boolean)
+                  .map((n) => samplePitch("bass", n.pitch)),
               ),
             ).size *
             57600 *
@@ -793,7 +826,9 @@ export function compositionExportExtras({
         (guitarUsed(p)
           ? new Set(
               p.patterns.flatMap((a) =>
-                a.guitarNotes.filter(Boolean).map((n) => n.pitch),
+                a.guitarNotes
+                  .flatMap(guitarVoices)
+                  .map((n) => samplePitch("guitar", n.pitch)),
               ),
             ).size *
             86400 *
@@ -819,14 +854,16 @@ export function compositionExportExtras({
         throw e;
       }
     },
-    schedule(context, master, p, extras, voices, drumMixer) {
+    schedule(context, master, p, extras, voices, drumMixer, offset = 0) {
+      const timeAt = (index) =>
+        offset + stepTime(index, p.timing.bpm, p.timing.swing);
       if (!extras) return;
       const mixer = createCompositionMixer(context, master, p);
       mixer.update(p, true, 0, compositionPatternId(p, 0));
       extras.mixer = mixer;
       if (p.loopScope !== "pattern-v1")
         for (const c of p.clips.filter((c) => c.enabled))
-          voices.push(compositionLoop(context, mixer, extras.banks, c, 0));
+          voices.push(compositionLoop(context, mixer, extras.banks, c, offset));
       let loopState = new Map();
       let prior;
       let priorBass;
@@ -835,7 +872,7 @@ export function compositionExportExtras({
       for (let i = 0; i < p.chain.length * 16; i++) {
         if (p.loopScope === "pattern-v1" && i % 16 === 0) {
           const id = compositionPatternId(p, i),
-            when = stepTime(i, p.timing.bpm, p.timing.swing);
+            when = timeAt(i);
           mixer.update(p, i === 0, when, id);
           drumMixer?.update(mixedStudioView(p, id).tracks, when, i === 0);
           const result = transitionPatternLoops(
@@ -870,7 +907,7 @@ export function compositionExportExtras({
               mixer,
               extras.banks,
               { pitch: id, velocity },
-              stepTime(i, p.timing.bpm, p.timing.swing),
+              timeAt(i),
               kendhangPrior.get(id),
               "kendhang",
             );
@@ -884,26 +921,28 @@ export function compositionExportExtras({
             mixer,
             extras.banks,
             bassNote,
-            stepTime(i, p.timing.bpm, p.timing.swing),
+            timeAt(i),
             priorBass,
             "bass",
+            p.timing.bpm,
           );
           voices.push(b);
           priorBass = b;
         }
         const guitarNote = p.guitar ? pattern.guitarNotes[i % 16] : null;
-        if (guitarNote) {
+        for (const tone of guitarVoices(guitarNote)) {
           const b = compositionShot(
             context,
             mixer,
             extras.banks,
-            guitarNote,
-            stepTime(i, p.timing.bpm, p.timing.swing),
-            priorGuitar.get(guitarNote.pitch),
+            tone,
+            timeAt(i),
+            priorGuitar.get(tone.pitch),
             "guitar",
+            p.timing.bpm,
           );
           voices.push(b);
-          priorGuitar.set(guitarNote.pitch, b);
+          priorGuitar.set(tone.pitch, b);
         }
         if (!n) continue;
         const v = compositionShot(
@@ -911,7 +950,7 @@ export function compositionExportExtras({
           mixer,
           extras.banks,
           n,
-          stepTime(i, p.timing.bpm, p.timing.swing),
+          timeAt(i),
           prior,
         );
         voices.push(v);

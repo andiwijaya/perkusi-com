@@ -1,9 +1,12 @@
-import { BASS_PITCHES, BASS_CREDITS } from "../project/bass.js";
+import { studioPitches, harmonyCredits } from "../project/studio-harmony.js";
 const copy = {
   id: {
-    title: "Bass elektrik — 3 nada",
+    title: "Bass elektrik",
     scope:
-      "Nada bass untuk pola {pattern}. Pilih E1/G1/B1, lalu isi 16 langkah. Sampel pendek 1,2 detik; nada berikut meredam nada sebelumnya. Mengubah langkah menjeda musik. Kosongkan pola juga menghapus nada bass.",
+      "Pilih nada dasar lalu ketuk langkah pada pola {pattern}. Nada bass berikutnya meredam nada sebelumnya. Durasi dihitung dalam langkah hingga sampel berakhir. Nada tambahan memakai transposisi sampel FreePats.",
+    length: "Durasi (langkah)",
+    natural: "Alami",
+    chord: "Akor",
     velocity: "Kekuatan nada bass",
     step: "Langkah",
     mix: "Mix bass — seluruh proyek",
@@ -17,9 +20,12 @@ const copy = {
     source: "Sumber FreePats — Bass Guitar YR",
   },
   en: {
-    title: "Electric bass — 3 notes",
+    title: "Electric bass",
     scope:
-      "Bass notes for pattern {pattern}. Pick E1/G1/B1, then fill the 16 steps. Short 1.2-second samples; the next note fades the previous one. Editing steps pauses playback. Clear pattern also clears its bass notes.",
+      "Choose a root and tap a step in pattern {pattern}. Each bass note damps the preceding one. Duration is in steps, up to the end of the sample. Additional pitches transpose the FreePats recordings.",
+    length: "Duration (steps)",
+    natural: "Natural",
+    chord: "Chords",
     velocity: "Bass note strength",
     step: "Step",
     mix: "Bass mix — whole project",
@@ -45,11 +51,11 @@ export function initBassPanel({
     life = new AbortController();
   let pitch = "e1";
   section.className = "bass-section kendhang-section";
-  section.innerHTML = `<h3 data-b-copy="title"></h3><p data-b-scope></p><div class="v3-note-picks" data-b-picks></div><label><span data-b-copy="velocity"></span><input data-b-velocity type="range" min="0.1" max="1" step="0.1" value="0.7"></label><div class="v3-note-grid" data-b-grid role="group"></div><p data-b-copy="mix"></p><div class="v3-mix" data-b-mix></div><details><summary data-b-copy="credits"></summary><p data-b-credits></p><ul data-b-links></ul></details>`;
+  section.innerHTML = `<h3 data-b-copy="title"></h3><p data-b-scope></p><div class="v3-note-picks" data-b-picks></div><label><span data-b-copy="velocity"></span><input data-b-velocity type="range" min="0.1" max="1" step="0.1" value="0.7"></label><label><span data-b-copy="length"></span><select data-b-duration><option value="0" data-b-copy="natural"></option>${[1, 2, 4, 8, 16].map((n) => "<option>" + n + "</option>").join("")}</select></label><div class="v3-note-grid" data-b-grid role="group"></div><p data-b-copy="mix"></p><div class="v3-mix" data-b-mix></div><details><summary data-b-copy="credits"></summary><p data-b-credits></p><ul data-b-links></ul></details>`;
   after.after(section);
   const on = (el, event, fn) =>
     el.addEventListener(event, fn, { signal: life.signal });
-  for (const id of BASS_PITCHES) {
+  for (const id of studioPitches("bass")) {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.bassPitch = id;
@@ -72,15 +78,19 @@ export function initBassPanel({
       if (locked()) return;
       edit((p) => {
         const a = p.patterns.find((a) => a.id === p.activePattern);
+        const duration = Number(
+          section.querySelector("[data-b-duration]").value,
+        );
+        const velocity = Number(
+          section.querySelector("[data-b-velocity]").value,
+        );
+        const length = duration ? { duration } : {};
+        p.bass.credits = harmonyCredits.bass;
         a.bassNotes[i] =
-          a.bassNotes[i]?.pitch === pitch
+          a.bassNotes[i]?.pitch === pitch &&
+          (a.bassNotes[i].duration ?? 0) === duration
             ? null
-            : {
-                pitch,
-                velocity: Number(
-                  section.querySelector("[data-b-velocity]").value,
-                ),
-              };
+            : { pitch, velocity, ...length };
       });
       update();
     });
@@ -109,7 +119,7 @@ export function initBassPanel({
     label.append(span, input);
     section.querySelector("[data-b-mix]").append(label);
   }
-  section.querySelector("[data-b-credits]").textContent = BASS_CREDITS;
+  section.querySelector("[data-b-credits]").textContent = harmonyCredits.bass;
   for (const [key, url] of Object.entries(notices)) {
     const li = document.createElement("li"),
       a = document.createElement("a");
@@ -156,6 +166,7 @@ export function initBassPanel({
       input.disabled = locked();
     }
     section.querySelector("[data-b-velocity]").disabled = locked();
+    section.querySelector("[data-b-duration]").disabled = locked();
   }
   return {
     update,

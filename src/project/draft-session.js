@@ -1,4 +1,4 @@
-import { MAX_PROJECT_BYTES, ProjectError } from "./schema.js";
+import { projectReadLimit, ProjectError } from "./schema.js";
 
 export function withDraftLock(key, work, locks = globalThis.navigator?.locks) {
   return locks ? locks.request(`${key}.write`, work) : work();
@@ -8,9 +8,9 @@ function sameDraft(a, b) {
   return a?.key === b?.key && a?.raw === b?.raw;
 }
 
-function readPending(storage, key) {
+function readPending(storage, key, catalog) {
   const text = storage.getItem(key);
-  if (!text || text.length > 4 * MAX_PROJECT_BYTES + 1024) return null;
+  if (!text || text.length > 4 * projectReadLimit(catalog) + 1024) return null;
   try {
     const pending = JSON.parse(text);
     return typeof pending?.raw === "string" && pending.raw.length > 0
@@ -62,7 +62,7 @@ export function createDraftSession(store, onError) {
     for (const name of slots) {
       await locks.request(name, { ifAvailable: true }, (owner) => {
         if (!owner) return;
-        const pending = readPending(storage, name);
+        const pending = readPending(storage, name, store.catalog);
         if (pending && sameDraft(store.draftSnapshot(), pending.source)) {
           let project;
           try {
@@ -120,7 +120,7 @@ export function createDraftSession(store, onError) {
         () => {
           queued = false;
           if (stopped) return;
-          const pending = readPending(storage, slot);
+          const pending = readPending(storage, slot, store.catalog);
           if (!pending) return;
           if (!sameDraft(store.draftSnapshot(), pending.source)) {
             storage.removeItem(slot);

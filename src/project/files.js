@@ -1,4 +1,4 @@
-import { MAX_PROJECT_BYTES, ProjectError, parseProject } from "./schema.js";
+import { projectReadLimit, ProjectError, parseProject } from "./schema.js";
 
 export function safeFilename(title, extension) {
   if (!["wav", "perkusi.json"].includes(extension))
@@ -20,7 +20,7 @@ export async function readProjectFile(file, catalog) {
   if (
     !Number.isFinite(file.size) ||
     file.size <= 0 ||
-    file.size > MAX_PROJECT_BYTES
+    file.size > projectReadLimit(catalog)
   )
     throw new ProjectError("projectTooLarge");
   let text;

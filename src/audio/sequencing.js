@@ -38,6 +38,23 @@ export function trackGain(track, tracks) {
     ? 0
     : track.volume;
 }
+
+// Reserve room for loop joins at bar boundaries. Earlier notes in the same
+// step retain their slot; each omitted score event is counted by instrument.
+export function admitStudioNote(engine, family) {
+  const counts = (engine.stats.studioNotes ??= {
+    requested: 0,
+    scheduled: 0,
+    dropped: {},
+  });
+  counts.requested++;
+  if (engine.voices.size >= 64 - (engine.composition?.loopReserve ?? 0)) {
+    counts.dropped[family] = (counts.dropped[family] ?? 0) + 1;
+    return false;
+  }
+  counts.scheduled++;
+  return true;
+}
 export function createTrackMixer(context, output, tracks) {
   const nodes = new Map(
     tracks.map((t) => {

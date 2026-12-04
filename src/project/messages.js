@@ -6,6 +6,7 @@ export function copySaveErrorCode(code) {
 
 export const projectMessages = {
   id: {
+    songLimit: "Lagu dapat memuat hingga 256 birama dan 10 menit.",
     heading: "Simpan iramamu. Bawa pulang musiknya.",
     intro: "1. Beri nama  2. Simpan proyek  3. Buat WAV untuk dibagikan.",
     localNote:
@@ -112,6 +113,7 @@ export const projectMessages = {
     deliveryFailed: "Unduhan belum bisa dimulai. Coba lagi lewat tombol Unduh.",
   },
   en: {
+    songLimit: "A song can contain up to 256 bars and ten minutes.",
     heading: "Keep your groove. Take the music with you.",
     intro: "1. Name it  2. Save the project  3. Make a WAV to share.",
     localNote:

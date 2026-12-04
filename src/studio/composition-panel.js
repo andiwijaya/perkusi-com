@@ -12,7 +12,8 @@ import { initGuitarPanel } from "./guitar-panel.js";
 const copy = {
   id: {
     title: "Loop pola & Bilah",
-    help: "Ketuk nada untuk memilih, lalu isi 16 langkah di bawahnya. Loop Beatbox berulang dalam frasa 2 bar, selalu 96 BPM. Pilih rantai 2/4/6/8 bar untuk frasa lengkap; WAV memuat satu putaran rantai. Perubahan pilihan suara menjeda musik; ketuk Mainkan untuk melanjutkan.",
+    projectTooLarge: "File proyek kosong atau melebihi batas ukuran. Proyek dengan bagian lagu mendukung hingga 256 KiB dan proyek lain hingga 64 KiB.",
+    help: "Ketuk nada untuk memilih, lalu isi 16 langkah di bawahnya. Loop Beatbox berulang setiap dua birama pada 96 BPM. Dalam Mode Lagu, WAV mencakup semua bagian dari awal sampai akhir.",
     identity:
       "Nusantara Fusion: perkusi tangan dan warna metal sintetis orisinal, terinspirasi musik Indonesia masa kini. Bilah adalah sampler metal bernada D minor. Bukan rekaman tradisional atau klaim laras gamelan autentik.",
     notes: "Nada",
@@ -36,7 +37,8 @@ const copy = {
   },
   en: {
     title: "Pattern loops & Bilah",
-    help: "Pick a note, then fill the 16 steps below. Beatbox loops repeat in two-bar phrases, always at 96 BPM. Choose a 2/4/6/8-bar chain for complete phrases; WAV contains one chain pass. Changing sound selections pauses the music; press Play to continue.",
+    projectTooLarge: "The project file is empty or exceeds its size limit. Projects with song sections support up to 256 KiB and other projects up to 64 KiB.",
+    help: "Pick a note, then fill the 16 steps below. Beatbox loops repeat every two bars at 96 BPM. In Song Mode the WAV includes every section from start to finish.",
     identity:
       "Nusantara Fusion: original synthetic hand percussion and metallic colors, inspired by contemporary Indonesian music. Bilah is a D minor struck-metal sampler. These are not traditional recordings or an authentic gamelan tuning claim.",
     notes: "Notes",

@@ -1,3 +1,4 @@
+import { harmonyCredits } from "../src/project/studio-harmony.js";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -193,7 +194,29 @@ for (const [pi, p] of composition.patterns.entries()) {
 }
 composition.instrument.pan = -0.4;
 composition.guitar.pan = 0.5;
+const song = structuredClone(composition);
+song.title = "Song chords and sustained notes";
+song.song = {
+  version: 1,
+  loop: true,
+  sections: [
+    { name: "Intro", patterns: ["p1", "p2"], repeat: 2 },
+    { name: "Outro", patterns: ["p2", "p1"], repeat: 2 },
+  ],
+};
+song.chain = ["p1", "p2", "p1", "p2", "p2", "p1", "p2", "p1"];
+song.guitar.credits = harmonyCredits.guitar;
+song.bass.credits = harmonyCredits.bass;
+for (const pattern of song.patterns) {
+  pattern.guitarNotes[15] = {
+    pitches: ["c3", "e3", "g3"],
+    duration: 4,
+    velocity: 0.6,
+  };
+  pattern.bassNotes[13] = { pitch: "c2", duration: 2, velocity: 0.7 };
+}
 const cases = [
+  { name: "studio-song-chords", tool: "studio", project: song },
   { name: "beatbox-first", tool: "beatbox", project: beatbox() },
   { name: "beatbox-variants-8bars", tool: "beatbox", project: beatbox(true) },
   { name: "studio-first", tool: "studio", project: first },

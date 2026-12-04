@@ -1,15 +1,25 @@
 import { ProjectError } from "../project/schema.js";
 
-export function wavHeader(frames, sampleRate, channels = 1) {
+export function wavHeader(
+  frames,
+  sampleRate,
+  channels = 1,
+  headerOnly = false,
+) {
   if (
     !Number.isInteger(frames) ||
     frames <= 0 ||
-    frames > (channels === 2 ? 1536000 : 960000) ||
+    frames >
+      (headerOnly && channels === 2
+        ? 600 * 48000
+        : channels === 2
+          ? 1536000
+          : 960000) ||
     ![1, 2].includes(channels) ||
     sampleRate !== 48000
   )
     throw new ProjectError("exportLimit");
-  const data = new ArrayBuffer(44 + frames * channels * 2),
+  const data = new ArrayBuffer(headerOnly ? 44 : 44 + frames * channels * 2),
     view = new DataView(data);
   const text = (at, s) =>
     [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));

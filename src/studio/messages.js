@@ -91,8 +91,8 @@ const pairs = {
   solo: ["Solo", "Solo"],
   chain: ["Rantai pola", "Pattern chain"],
   chainHint: [
-    "Tambahkan pola terpilih sampai 8 bar. WAV memakai rantai ini dari awal, termasuk mix, tempo, dan swing saat dibuat.",
-    "Add the selected pattern up to 8 bars. WAV uses this chain from the beginning, with the mix, tempo, and swing when created.",
+    "Tambahkan pola terpilih hingga 8 birama. Aktifkan Mode Lagu di bawah untuk menyusun bagian dan pengulangan yang lebih panjang.",
+    "Add the selected pattern for up to 8 bars. Enable Song mode below to arrange longer sections and repetitions.",
   ],
   addChain: ["Tambah ke rantai", "Add to chain"],
   removeChain: ["Hapus dari rantai", "Remove from chain"],
@@ -110,8 +110,8 @@ const pairs = {
     "Save in this browser or download .perkusi.json for backup. No uploads. Beatbox saves remain separate and safe.",
   ],
   fileHint: [
-    "Impor .perkusi.json Beatbox atau Studio, maksimal 64 KB. Proyek lama dibuka sebagai salinan V3; file asal tetap aman. Loop Beatbox tetap 96 BPM.",
-    "Import a Beatbox or Studio .perkusi.json file, up to 64 KB. Older projects open as V3 copies; the original file is kept. Beatbox loops stay at 96 BPM.",
+    "Impor .perkusi.json hingga 256 KiB untuk proyek dengan bagian lagu atau 64 KiB untuk proyek lainnya. Proyek lama dibuka sebagai salinan V3. Loop Beatbox memakai 96 BPM.",
+    "Import .perkusi.json files up to 256 KiB for projects with song sections or 64 KiB for other projects. Older projects open as V3 copies. Beatbox loops use 96 BPM.",
   ],
   save: ["Simpan proyek baru", "Save a new project"],
   choose: ["Pilih proyek tersimpan", "Choose a saved project"],
@@ -129,15 +129,15 @@ const pairs = {
   downloadProject: ["Unduh proyek", "Download project"],
   importProject: ["Impor proyek", "Import project"],
   file: ["Pilih file proyek", "Choose a project file"],
-  render: ["Buat WAV rantai", "Make chain WAV"],
+  render: ["Buat WAV", "Make WAV"],
   cancel: ["Batalkan", "Cancel"],
   download: ["Unduh WAV", "Download WAV"],
   share: ["Bagikan WAV", "Share WAV"],
   shareDownload: ["Unduh untuk berbagi", "Download to share"],
   readyFile: ["Snapshot WAV yang siap:", "Ready WAV snapshot:"],
   wavChanged: [
-    "Beat berubah. Tekan Buat WAV rantai lagi untuk mengunduh versi terbaru.",
-    "The beat changed. Press Make chain WAV again to download the latest version.",
+    "Proyek berubah. Tekan Buat WAV untuk mengunduh versi terbaru.",
+    "The project changed. Press Make WAV to download the latest version.",
   ],
   idle: [
     "Siap. Pilih demo atau buat pola pertama.",
@@ -148,6 +148,10 @@ const pairs = {
     "Preparing the kit. One moment.",
   ],
   playing: ["Memutar", "Playing"],
+  ended: [
+    "Lagu selesai. Putar lagi dari awal.",
+    "Song finished. Play again from the beginning.",
+  ],
   paused: [
     "Dijeda. Ketuk Putar untuk melanjutkan.",
     "Paused. Tap Play to resume.",
@@ -210,8 +214,8 @@ const pairs = {
   ],
   help: ["Panduan & pintasan", "Help & shortcuts"],
   helpCopy: [
-    "Klik kotak untuk menambah ketukan. Buat/gandakan pola untuk variasi, lalu tambahkan ke rantai. Bisukan atau Solo track; Pan mengatur kiri/kanan. Swing menunda langkah ganjil di antara ketukan. WAV stereo memuat satu putaran rantai; hentikan/jeda tidak mengubah pola.",
-    "Click cells to add hits. Create/duplicate patterns for variations and add them to the chain. Mute/Solo tracks; Pan places them left/right. Swing delays the offbeat steps. Stereo WAV contains one chain pass; stopping/pausing does not change patterns.",
+    "Klik kotak untuk menambah ketukan. Gandakan pola untuk membuat variasi, lalu susun pola menjadi rantai atau bagian lagu. Gunakan Solo untuk mendengar satu jalur dan Pan untuk mengatur posisi kiri atau kanan. Swing menunda langkah di antara ketukan. WAV stereo memuat satu putaran rantai atau seluruh lagu.",
+    "Click cells to add hits. Duplicate patterns to make variations, then arrange them into a chain or song sections. Use Solo to hear a track on its own and Pan to position it left or right. Swing delays the offbeat steps. The stereo WAV contains one chain pass or the complete song.",
   ],
   shortcuts: [
     "1–8: pad · Spasi di luar kontrol: Putar/Jeda · Ctrl/Cmd+Z: Undo · Ctrl/Cmd+Shift+Z: Redo. Input teks memakai pintasan normalnya.",

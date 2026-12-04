@@ -11,6 +11,12 @@ import {
 } from "./kendhang.js";
 import { BASS_PITCHES, BASS_CREDITS, bassUsed } from "./bass.js";
 import { GUITAR_PITCHES, GUITAR_CREDITS, guitarUsed } from "./guitar.js";
+import {
+  harmonyCredits,
+  studioPitches,
+  validatePitchedStep,
+} from "./studio-harmony.js";
+import { validateSong, SONG_PROJECT_BYTES } from "./studio-song.js";
 import { PROGRAMME_MAX_GAIN } from "../audio/programme-level.js";
 export const CLIP_ROLES = [
   "kick",
@@ -106,6 +112,7 @@ export function studioView(p) {
   delete base.bass;
   delete base.guitar;
   delete base.playback;
+  delete base.song;
   return {
     ...base,
     schemaVersion: 2,
@@ -155,6 +162,7 @@ export function validateComposition(v, catalog) {
     ...(Object.hasOwn(v, "bass") ? ["bass"] : []),
     ...(Object.hasOwn(v, "guitar") ? ["guitar"] : []),
     ...(Object.hasOwn(v, "playback") ? ["playback"] : []),
+    ...(Object.hasOwn(v, "song") ? ["song"] : []),
   ]);
   if (v.schemaVersion !== 3 || v.mode !== "composition")
     throw new ProjectError("unsupportedVersion");
@@ -236,7 +244,7 @@ export function validateComposition(v, catalog) {
     if (
       v.bass.id !== "electric-bass-short" ||
       v.bass.version !== "1.0.0" ||
-      v.bass.credits !== BASS_CREDITS
+      ![BASS_CREDITS, harmonyCredits.bass].includes(v.bass.credits)
     )
       throw new ProjectError("unknownPack");
     validateMix(v.bass);
@@ -254,7 +262,7 @@ export function validateComposition(v, catalog) {
     if (
       v.guitar.id !== "nylon-guitar-short" ||
       v.guitar.version !== "1.0.0" ||
-      v.guitar.credits !== GUITAR_CREDITS
+      ![GUITAR_CREDITS, harmonyCredits.guitar].includes(v.guitar.credits)
     )
       throw new ProjectError("unknownPack");
     validateMix(v.guitar);
@@ -276,31 +284,27 @@ export function validateComposition(v, catalog) {
       if (!Array.isArray(p.bassNotes) || p.bassNotes.length !== 16)
         throw new ProjectError("invalidProject");
       for (const n of p.bassNotes)
-        if (n !== null) {
-          object(n, ["pitch", "velocity"]);
-          if (
-            !BASS_PITCHES.includes(n.pitch) ||
-            !Number.isFinite(n.velocity) ||
-            n.velocity <= 0 ||
-            n.velocity > 1
-          )
-            throw new ProjectError("invalidProject");
-        }
+        if (n !== null)
+          validatePitchedStep(
+            n,
+            "bass",
+            v.bass.credits === harmonyCredits.bass
+              ? studioPitches("bass")
+              : BASS_PITCHES,
+          );
     }
     if (Object.hasOwn(v, "guitar")) {
       if (!Array.isArray(p.guitarNotes) || p.guitarNotes.length !== 16)
         throw new ProjectError("invalidProject");
       for (const n of p.guitarNotes)
-        if (n !== null) {
-          object(n, ["pitch", "velocity"]);
-          if (
-            !GUITAR_PITCHES.includes(n.pitch) ||
-            !Number.isFinite(n.velocity) ||
-            n.velocity <= 0 ||
-            n.velocity > 1
-          )
-            throw new ProjectError("invalidProject");
-        }
+        if (n !== null)
+          validatePitchedStep(
+            n,
+            "guitar",
+            v.guitar.credits === harmonyCredits.guitar
+              ? studioPitches("guitar")
+              : GUITAR_PITCHES,
+          );
     }
     if (Object.hasOwn(v, "kendhang")) {
       object(p.kendhang, KENDHANG_STROKES);
@@ -327,6 +331,8 @@ export function validateComposition(v, catalog) {
       }
   }
   const base = validateStudioProject(studioView(v), catalog);
+  if (Object.hasOwn(v, "song"))
+    validateSong(v.song, base.patterns, base.timing.bpm);
   const result = {
     ...structuredClone(v),
     title: cleanTitle(v.title),
@@ -338,7 +344,7 @@ export function validateComposition(v, catalog) {
   };
   if (
     new TextEncoder().encode(JSON.stringify(result)).length + 1 >
-    MAX_PROJECT_BYTES
+    (v.song ? SONG_PROJECT_BYTES : MAX_PROJECT_BYTES)
   )
     throw new ProjectError("projectTooLarge");
   return result;
@@ -359,6 +365,7 @@ export function reverseReasons(p) {
   if (p.pack.id !== "ruang") reasons.push("kit");
   if (p.timing.bpm !== 96 || p.timing.swing !== 0) reasons.push("tempo");
   if (
+    p.song ||
     ![4, 8].includes(p.chain.length) ||
     p.patterns.length !== 1 ||
     p.patterns[0].id !== "p1" ||

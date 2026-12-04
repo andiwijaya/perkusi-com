@@ -280,7 +280,7 @@ test("preload indicator is between intro and laptop note, with progress and acce
     const html = renderStudio(locale);
     assert(html.indexOf('class="st-intro"') < html.indexOf('id="st-preload"'));
     assert(html.indexOf('id="st-preload"') < html.indexOf('id="st-desktop"'));
-    assert(html.includes('max="49" value="0"'));
+    assert(html.includes('id="st-preload-progress" max="1" value="0"'));
     assert(html.includes('id="st-preload-status"'));
     assert(html.includes('aria-atomic="true"'));
   }

@@ -1,3 +1,4 @@
+import { arrangementGain } from "./score-level.js";
 import { mixedStudioView } from "../project/composition-model.js";
 import { SampleBank } from "./sample-bank.js";
 import { encodeWav, throwIfCancelled, wavWithCredits } from "./wav.js";
@@ -67,6 +68,7 @@ export class StudioWavExporter {
     bankOptions,
     extensions = null,
     matchProgramme = false,
+    renderSong = null,
     contextFactory = (frames) => new OfflineAudioContext(2, frames, 48000),
   }) {
     Object.assign(this, {
@@ -78,6 +80,7 @@ export class StudioWavExporter {
       contextFactory,
       extensions,
       matchProgramme,
+      renderSong,
     });
     this.active = null;
     this.disposed = false;
@@ -101,6 +104,25 @@ export class StudioWavExporter {
         playbackGain > PROGRAMME_MAX_GAIN)
     )
       throw new ProjectError("exportFailed");
+    if (
+      project.song &&
+      project.song.enabled !== false &&
+      this.renderSong &&
+      !pcmOptions
+    ) {
+      const valid = validateProject(project, this.catalog);
+      this.active = new AbortController();
+      try {
+        return await this.renderSong(
+          valid,
+          onProgress,
+          this.active.signal,
+          playbackGain,
+        );
+      } finally {
+        this.active = null;
+      }
+    }
     const budget = studioExportBudget(
         project,
         this.catalog,
@@ -242,17 +264,23 @@ export class StudioWavExporter {
       throwIfCancelled(signal);
       const pcm = await context.startRendering();
       throwIfCancelled(signal);
-      const calibration = this.matchProgramme
-        ? calibratePCM(
-            [pcm.getChannelData(0), pcm.getChannelData(1)],
-            rate,
-            budget.valid.master.volume,
-          )
-        : { gain: 1, metrics: null };
-      // Live mix edits retain the sounding programme gain. Re-measuring that
-      // quieter/louder mix must not change the level of its downloaded WAV.
-      if (this.matchProgramme && !pcmOptions && playbackGain !== undefined)
-        calibration.gain = playbackGain;
+      const fixedGain =
+        !pcmOptions && this.matchProgramme
+          ? (playbackGain ??
+            (this.renderSong && extras
+              ? arrangementGain(budget.valid, bank, extras.banks)
+              : undefined))
+          : undefined;
+      const calibration =
+        typeof fixedGain === "number"
+          ? { gain: fixedGain, metrics: null }
+          : this.matchProgramme
+            ? calibratePCM(
+                [pcm.getChannelData(0), pcm.getChannelData(1)],
+                rate,
+                budget.valid.master.volume,
+              )
+            : { gain: 1, metrics: null };
       if (this.matchProgramme && !pcmOptions?.uncalibrated)
         for (let c = 0; c < 2; c++) {
           const a = pcm.getChannelData(c);
