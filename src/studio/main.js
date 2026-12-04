@@ -141,6 +141,9 @@ export function initStudio() {
     busy = false,
     reading = false,
     receiving = false,
+    initializing = true,
+    paintedStep,
+    paintedBar,
     readyFile = null,
     readyKey = "",
     lastPlayback = null,
@@ -156,7 +159,7 @@ export function initStudio() {
   let savedItems = [];
   const padTimers = new Set();
   let livePads = null;
-  let preload, observedContext, preloadFrame;
+  let preload, observedContext;
   const importLocks = new Map();
   const life = new AbortController(),
     listen = (target, event, fn) =>
@@ -408,7 +411,7 @@ export function initStudio() {
     }
   }
   function sync(forcePlayback = false) {
-    if (disposed) return;
+    if (disposed || initializing) return;
     const p = current(),
       pattern = p.patterns.find((a) => a.id === p.activePattern);
     if (document.activeElement !== $("title")) $("title").value = p.title;
@@ -524,22 +527,26 @@ export function initStudio() {
         " s",
     );
     updateSaves();
+    paintedStep = undefined;
     renderStatus();
   }
   function renderStatus() {
-    const s = engine.snapshot();
+    if (initializing) return;
+    const { status, error, transport } = engine;
+    const now = engine.context?.currentTime ?? 0;
+    const beat = transport.beatsAt(now);
     $("preload-retry").disabled = busy || reading || receiving;
     text(
       $("status"),
-      s.error
+      error
         ? c.errorAudio
-        : s.status === "playing"
+        : status === "playing"
           ? c.playing
-          : s.status === "ended"
+          : status === "ended"
             ? c.ended
-            : s.status === "loading"
+            : status === "loading"
               ? c.loadingAudio
-              : ["paused", "suspended", "interrupted"].includes(s.status)
+              : ["paused", "suspended", "interrupted"].includes(status)
                 ? c.paused
                 : c.idle,
     );
@@ -548,21 +555,29 @@ export function initStudio() {
       reading ||
       receiving ||
       !preload.isReady() ||
-      s.status === "loading";
+      status === "loading";
     $("render").disabled = busy || reading || receiving || !preload.isReady();
-    $("pause").disabled = !["loading", "playing"].includes(s.status);
+    $("pause").disabled = !["loading", "playing"].includes(status);
     text(
       $("position"),
-      `${Math.floor(s.beat / 4) + 1} : ${Math.floor(s.beat % 4) + 1}`,
+      `${Math.floor(beat / 4) + 1} : ${Math.floor(beat % 4) + 1}`,
     );
     const step =
-      s.status === "playing" &&
-      s.sequence.playhead >= 0 &&
-      engine.context.currentTime >=
-        engine.transport.origin +
-          engine.transport.position * engine.transport.beatSeconds
-        ? s.sequence.playhead % 16
+      status === "playing" &&
+      transport.running &&
+      now >= transport.timeAt(transport.position)
+        ? engine.sequenceStepAt(now) % 16
         : -1;
+    songPanel.position(beat, status === "playing");
+    const bar =
+      (!current().song || current().song.enabled === false) &&
+      engine.arrangement &&
+      step >= 0
+        ? Math.floor(beat / 4) % current().chain.length
+        : -1;
+    if (step === paintedStep && bar === paintedBar) return;
+    paintedStep = step;
+    paintedBar = bar;
     root.querySelectorAll("[data-st-head]").forEach((el) => {
       const current = Number(el.dataset.stHead) === step;
       el.classList.toggle("st-playhead", current);
@@ -593,13 +608,6 @@ export function initStudio() {
           Number(el.dataset.stStep.split(":")[1]) === step,
         ),
       );
-    songPanel.position(s.beat, s.status === "playing");
-    const bar =
-      (!current().song || current().song.enabled === false) &&
-      engine.arrangement &&
-      step >= 0
-        ? Math.floor(s.beat / 4) % current().chain.length
-        : -1;
     root
       .querySelectorAll("[data-st-chain-slot]")
       .forEach((el) =>
@@ -1257,7 +1265,6 @@ export function initStudio() {
     disposed = true;
     draft.close();
     preload.dispose();
-    cancelAnimationFrame(preloadFrame);
     for (const timer of padTimers) clearTimeout(timer);
     padTimers.clear();
     importLocks.clear();
@@ -1332,9 +1339,9 @@ export function initStudio() {
     );
   }
   $("demo-kind").value = "fusion";
-  root
-    .querySelectorAll("button,input,select")
-    .forEach((el) => (el.disabled = false));
+  const initialControls = root.querySelectorAll(
+    "button:disabled,input:disabled,select:disabled",
+  );
   localize();
   readSaves();
   const transfer = initModeTransfer({
@@ -1380,6 +1387,10 @@ export function initStudio() {
     },
     onReceiving(value) {
       receiving = value;
+      if (initializing && !value) {
+        initializing = false;
+        initialControls.forEach((el) => (el.disabled = false));
+      }
       $("title").disabled = value;
       sync();
       if (!value && !disposed) root.dataset.ready = "true";
@@ -1395,10 +1406,8 @@ export function initStudio() {
     locked: () => busy || reading || receiving || disposed,
   });
   renderPreload();
-  preloadFrame = requestAnimationFrame(() => {
-    void transfer.ready.then(() => {
-      if (!disposed) startPreload();
-    });
+  void transfer.ready.then(() => {
+    if (!disposed) startPreload();
   });
   trackEvent("studio_open");
   frame = requestAnimationFrame(tick);

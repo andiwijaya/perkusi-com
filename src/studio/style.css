@@ -793,6 +793,10 @@
   height: 24px;
 }
 @media (max-width: 600px) {
+  .studio-page :is(.st-patterns, .st-mixer, .composition-panel, .st-project) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 900px;
+  }
   .v3-mix strong {
     width: 100%;
   }

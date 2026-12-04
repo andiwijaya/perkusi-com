@@ -41,13 +41,6 @@ else {
     import("./beatbox/main.js").then(({ initBeatbox }) => initBeatbox());
   }
 
-  if (document.body.dataset.page === "studio") {
-    // A bfcache-restored document must rebuild its disposed owner from the draft.
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) location.reload();
-    });
-    import("./studio/main.js").then(({ initStudio }) => initStudio());
-  }
   if (document.body.dataset.page === "pads") {
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) location.reload();
