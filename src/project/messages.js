@@ -27,7 +27,8 @@ export const projectMessages = {
     separateLoadConfirm:
       "Buka “{title}” di tab ini? Proyek aktif di tab ini akan diganti. Draft bersama di browser tetap aman.",
     separateDraft:
-      "Kamu sedang mengedit salinan di tab ini. Simpan proyek baru agar edit bisa dibuka lagi setelah tab ditutup.",
+      "Salinan ini hanya ada di tab ini. Simpan sebagai proyek untuk membukanya lagi nanti.",
+    dismissDraftNotice: "Tutup pemberitahuan",
     copySaveUnavailable:
       "Salinan belum tersimpan. Edit masih ada di tab ini. Biarkan tab tetap terbuka, periksa ruang dan izin penyimpanan browser, lalu coba Simpan proyek baru lagi.",
     copySaveFull:
@@ -134,7 +135,8 @@ export const projectMessages = {
     separateLoadConfirm:
       "Open “{title}” in this tab? It will replace this tab's active project. The shared browser draft stays safe.",
     separateDraft:
-      "You're editing a copy in this tab. Use Save a new project to keep your changes after closing the tab.",
+      "This copy is only in this tab. Save it as a project to open it again later.",
+    dismissDraftNotice: "Dismiss notification",
     copySaveUnavailable:
       "The copy could not be saved. Your edits are still in this tab. Keep it open, check available browser storage and site permissions, then try Save a new project again.",
     copySaveFull:

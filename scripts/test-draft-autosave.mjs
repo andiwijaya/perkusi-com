@@ -396,6 +396,68 @@ async function probeConcurrentEdit(tool) {
 
 const notice = ".draft-notice";
 
+async function dismissDemoNotice(locale, width) {
+  await scenario("studio", locale, width, async ({ ctx, key, seed }) => {
+    const page = await ctx.newPage();
+    await page.goto(`${base}/${locale === "en" ? "en/" : ""}`);
+    await page.locator('[data-studio-demo="cublak-cublak-suweng"]').tap();
+    await ready(page, "studio");
+    const banner = page.locator(notice);
+    const close = banner.getByRole("button", {
+      name: locale === "id" ? "Tutup pemberitahuan" : "Dismiss notification",
+    });
+    const bounds = await close.boundingBox();
+    assert(bounds && bounds.width >= 44 && bounds.height >= 44);
+    assert(bounds.x >= 0 && bounds.x + bounds.width <= width);
+    assert(
+      bounds.y >= 0 && bounds.y + bounds.height <= page.viewportSize().height,
+    );
+    const demoTitle = await page.locator(titles.studio).inputValue();
+    const copy = () =>
+      page.evaluate((key) => sessionStorage.getItem(key + ".copy"), key);
+    const before = await copy();
+    assert.equal(JSON.parse(before).title, demoTitle);
+    assert.equal(new URL(page.url()).searchParams.get("draft"), "copy");
+    const url = page.url();
+    const scroll = await page.evaluate(() => window.scrollY);
+    const screenshot = (state) =>
+      page.screenshot({
+        path: join(out, `demo-${locale}-${width}-${state}.png`),
+      });
+    await screenshot("open");
+    await close.tap();
+    assert.equal(await banner.isVisible(), false);
+    assert.equal(await page.evaluate(() => window.scrollY), scroll);
+    assert.equal(page.url(), url);
+    assert.equal(await copy(), before);
+    assert.equal(await raw(page, key), seed[key]);
+    assert.equal(await raw(page, library.studio.key), seed[library.studio.key]);
+    await screenshot("dismissed");
+
+    const editedTitle = demoTitle + " edit";
+    await page.locator(titles.studio).fill(editedTitle);
+    assert.equal(JSON.parse(await copy()).title, editedTitle);
+    assert.equal(await banner.isVisible(), false);
+    const back = page.getByRole("button", {
+      name: locale === "id" ? "Buka draft terbaru" : "Open latest draft",
+    });
+    await back.scrollIntoViewIfNeeded();
+    page.once("dialog", (dialog) => dialog.accept());
+    await back.tap();
+    await page.waitForURL((url) => !url.searchParams.has("draft"));
+    await ready(page, "studio");
+    assert.equal(
+      await page.locator(titles.studio).inputValue(),
+      JSON.parse(seed[key]).title,
+    );
+    assert.equal(await back.isVisible(), false);
+    record(`studio-demo-dismiss-${locale}-${width}`, "PASS", {
+      demoTitle,
+      closeTarget: bounds,
+    });
+  });
+}
+
 async function waitForTitle(page, key, title) {
   await page.waitForFunction(
     ({ key, title }) => JSON.parse(localStorage.getItem(key))?.title === title,
@@ -573,7 +635,9 @@ async function conflictingEdit(tool, locale, width) {
 }
 
 async function assertCopy(page, tool, key, expected) {
-  await page.locator(`${notice} button`).waitFor({ state: "visible" });
+  await page
+    .locator(`${notice} .draft-notice-actions button`)
+    .waitFor({ state: "visible" });
   assert.equal(new URL(page.url()).searchParams.get("draft"), "copy");
   const actual = await page.evaluate(
     (key) => JSON.parse(sessionStorage.getItem(`${key}.copy`)),
@@ -1016,7 +1080,9 @@ async function olderCopy(tool) {
     await loadNamed(page, tool, option.id, initial.title, {
       button: library[tool].separate,
     });
-    await page.locator(`${notice} button`).waitFor({ state: "visible" });
+    await page
+      .locator(`${notice} .draft-notice-actions button`)
+      .waitFor({ state: "visible" });
     assert.equal(await page.locator(titles[tool]).inputValue(), initial.title);
     assert.deepEqual(
       await page.evaluate(
@@ -1220,7 +1286,11 @@ async function controlRecovery(tool, exit) {
       );
       await page.locator("#st-undo").click();
     }
-    assert.deepEqual(JSON.parse(await raw(page, key)), expected);
+    // A tab can leave while the draft write is still waiting for its lock.
+    assert.equal(
+      await page.locator(selector).getAttribute("aria-pressed"),
+      "false",
+    );
     const restored = await reopen(page, exit, open, tool);
     assert.deepEqual(JSON.parse(await raw(restored, key)), expected);
     assert.equal(
@@ -1282,6 +1352,14 @@ try {
       await transferThenEdit(tool);
     }
   } else {
+    if (!probe) {
+      for (const [locale, width] of [
+        ["id", 360],
+        ["id", 390],
+        ["en", 430],
+      ])
+        await dismissDemoNotice(locale, width);
+    }
     for (const [locale, width] of probe
       ? [["id", 1440]]
       : [

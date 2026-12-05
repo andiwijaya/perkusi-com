@@ -14,17 +14,47 @@
   pointer-events: none;
 }
 
+.draft-notice:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.5rem;
+}
 .draft-notice p {
-  margin: 0 0 0.3rem;
+  align-self: center;
+  margin: 0;
+}
+.draft-notice .draft-notice-close {
+  align-self: start;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #907750;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff4e2;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.draft-notice-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
 }
 .draft-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #ffe0ab;
   text-decoration: underline;
   pointer-events: auto;
 }
 
-.draft-notice button {
-  margin-inline-start: 0.75rem;
+.draft-notice-actions button {
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;

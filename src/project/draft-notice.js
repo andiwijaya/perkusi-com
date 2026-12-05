@@ -8,9 +8,15 @@ export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
   const statusNext = projectStatus.nextSibling;
   const notice = document.createElement("aside");
   notice.className = "draft-notice";
-  notice.setAttribute("role", "status");
   notice.hidden = true;
   const message = document.createElement("p");
+  message.setAttribute("role", "status");
+  const dismiss = document.createElement("button");
+  dismiss.type = "button";
+  dismiss.className = "draft-notice-close";
+  dismiss.textContent = "×";
+  const actions = document.createElement("div");
+  actions.className = "draft-notice-actions";
   const save = document.createElement("a");
   const back = document.createElement("button");
   back.type = "button";
@@ -23,7 +29,13 @@ export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
     saveButton.scrollIntoView({ block: "center" });
     saveButton.focus({ preventScroll: true });
   });
-  notice.append(message, save, back);
+  dismiss.addEventListener("click", () => {
+    notice.hidden = true;
+    if (issue === "separateDraft") saveActions.append(back);
+    root.focus({ preventScroll: true });
+  });
+  actions.append(save, back);
+  notice.append(message, dismiss, actions);
   root.append(notice);
   let issue;
   const copy = () =>
@@ -32,6 +44,8 @@ export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
     if (!issue) return;
     const text = copy();
     message.textContent = text[issue];
+    dismiss.setAttribute("aria-label", text.dismissDraftNotice);
+    dismiss.title = text.dismissDraftNotice;
     save.textContent = text.save;
     back.textContent = text.returnToDraft;
   }
@@ -47,12 +61,14 @@ export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
     },
     show(code) {
       issue = code;
+      actions.append(back);
       back.hidden = code !== "separateDraft";
       notice.hidden = false;
       localize();
     },
     hide() {
       issue = undefined;
+      back.hidden = true;
       notice.hidden = true;
     },
   };
