@@ -47,6 +47,11 @@ const pairs = {
   demoKind: ["Demo groove", "Demo groove"],
   ruang: ["Ruang · hangat & organik", "Ruang · warm & organic"],
   "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
+  "jazz-club": ["Drum Jazz", "Jazz drums"],
+  jazzOrigin: [
+    "Sampel ride, snare brush, dan drum akustik diolah dari rekaman CC0.",
+    "Ride, brushed snare and acoustic drum samples are edited from CC0 recordings.",
+  ],
   baliOrigin: [
     "Sampel gamelan Bwana Kumala, University of North Texas, direkam Chris Polcyn pada 2006.",
     "Bwana Kumala gamelan samples, University of North Texas, recorded by Chris Polcyn in 2006.",

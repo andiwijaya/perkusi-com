@@ -204,6 +204,11 @@ const pairs = {
   "studioDemo.open": ["Buka demo", "Open demo"],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.jazz-master.title": ["Jazz Master", "Jazz Master"],
+  "studioDemo.jazz-master.copy": [
+    "Walking bass, akor gitar nilon, dan swing dengan ride serta snare brush.",
+    "Walking bass, nylon guitar chords, and swing on ride and brushed snare.",
+  ],
   "studioDemo.bali-groove.title": ["Bali Groove", "Bali Groove"],
   "studioDemo.bali-groove.copy": [
     "Pola gangsa saling mengisi, dengan gong dalam dan aksen ceng-ceng.",

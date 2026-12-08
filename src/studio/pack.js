@@ -2,24 +2,27 @@ import v3 from "../../internal/v3-sounds/manifest.json";
 import manifest from "../../internal/studio-kits/manifest.json";
 import { validatePack } from "../audio/sample-bank.js";
 import { validateStudioCatalog } from "../audio/studio-catalog.js";
-import { baliKit, compositionRegistry } from "../project/studio-registry.js";
+import {
+  baliKit,
+  compositionRegistry,
+  jazzKit,
+} from "../project/studio-registry.js";
 validateStudioCatalog(manifest);
 export const studioCatalog = compositionRegistry;
-const assets = import.meta.glob("../../internal/studio-kits/audio/*.wav", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const extraAssets = import.meta.glob("../../internal/v3-sounds/audio/*.wav", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const baliAssets = import.meta.glob("../../internal/bali-groove/audio/*.wav", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+const assets = import.meta.glob(
+  [
+    "../../internal/studio-kits/audio/*.wav",
+    "../../internal/v3-sounds/audio/*.wav",
+    "../../internal/bali-groove/audio/*.wav",
+    "../../internal/jazz-master/audio/*.wav",
+  ],
+  { eager: true, query: "?url", import: "default" },
+);
+const kitDirectories = {
+  fusion: "v3-sounds",
+  [baliKit.id]: "bali-groove",
+  [jazzKit.id]: "jazz-master",
+};
 export function instrumentPack() {
   return validatePack({
     schemaVersion: 1,
@@ -32,13 +35,14 @@ export function instrumentPack() {
     key: null,
     stems: v3.instrument.assets.map((a) => ({
       ...a,
-      url: extraAssets["../../internal/v3-sounds/" + a.assetPath],
+      url: assets["../../internal/v3-sounds/" + a.assetPath],
     })),
   });
 }
 export function studioPack(variant = 1) {
   const kit = studioCatalog.kits[variant - 1];
   if (!kit) throw new Error("Unknown studio kit");
+  const directory = kitDirectories[kit.id] ?? "studio-kits";
   return validatePack({
     schemaVersion: 1,
     id: "studio-kits",
@@ -52,12 +56,7 @@ export function studioPack(variant = 1) {
       ...a,
       id: a.id,
       variant,
-      url:
-        kit.id === baliKit.id
-          ? baliAssets["../../internal/bali-groove/" + a.assetPath]
-          : kit.id === "fusion"
-            ? extraAssets["../../internal/v3-sounds/" + a.assetPath]
-            : assets["../../internal/studio-kits/" + a.assetPath],
+      url: assets[`../../internal/${directory}/${a.assetPath}`],
     })),
   });
 }

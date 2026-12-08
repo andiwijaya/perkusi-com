@@ -34,12 +34,14 @@ import { messages } from "../i18n/messages.js";
 import {
   baliGrooveDemoId,
   cublakDemoId,
+  jazzMasterDemoId,
   kendangMasterDemoId,
   studioDemos,
 } from "./demos.js";
-import { baliKit } from "../project/studio-registry.js";
+import { baliKit, jazzKit } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
 import { baliGrooveDemo } from "./demos/bali-groove.js";
+import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
@@ -78,6 +80,7 @@ import {
 const demoProjects = {
   [baliGrooveDemoId]: baliGrooveDemo,
   [cublakDemoId]: () => cublakDemo,
+  [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
 };
 
@@ -443,26 +446,28 @@ export function initStudio() {
     if (disposed || initializing) return;
     const p = current(),
       pattern = p.patterns.find((a) => a.id === p.activePattern);
-    const isBaliKit = p.pack.id === baliKit.id;
-    const roleNames = isBaliKit
-      ? baliKit.assets.map((asset) => asset.label)
-      : studioRoleNames[locale];
+    const kitIndex = studioCatalog.kits.findIndex(
+      (kit) => kit.id === p.pack.id,
+    );
+    const kit = studioCatalog.kits[kitIndex];
+    const roleNames = STUDIO_ROLES.map(
+      (role, i) =>
+        kit.assets.find((asset) => asset.id === role)?.label ??
+        studioRoleNames[locale][i],
+    );
     if (document.activeElement !== $("title")) $("title").value = p.title;
     text($("opened-title"), p.title);
     $("cublak-credit").hidden = p.title !== cublakDemo.title;
-    $("bali-credit").hidden = !isBaliKit;
+    $("bali-credit").hidden = kit.id !== baliKit.id;
+    $("jazz-credit").hidden = kit.id !== jazzKit.id;
     text(
       root.querySelector("[data-st-kit-heading]"),
-      isBaliKit ? c[baliKit.id] : "Drum",
+      kit.credits ? c[kit.id] : "Drum",
     );
     for (const el of root.querySelectorAll("[data-st-role]")) {
       text(el, roleNames[Number(el.dataset.stRole)]);
     }
-    playback.configure(
-      p,
-      studioCatalog.kits.findIndex((k) => k.id === p.pack.id) + 1,
-      forcePlayback,
-    );
+    playback.configure(p, kitIndex + 1, forcePlayback);
     preload.select(p);
     if (engine.transport.running)
       lastPlayback = {

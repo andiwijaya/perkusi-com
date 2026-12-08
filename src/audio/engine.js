@@ -65,6 +65,8 @@ export class AudioEngine {
         new Map([[stem.variant ?? 1, { bank: this.bank, stem }]]),
       ]),
     );
+    const variantLimit =
+      sequenceCatalog?.kind === "studio" ? sequenceCatalog.kits.length : 4;
     for (const alternate of variantPacks) {
       if (
         alternate.bpm !== pack.bpm ||
@@ -83,7 +85,7 @@ export class AudioEngine {
           !Number.isInteger(stem.variant) ||
           stem.variant < 1 ||
           choices.has(stem.variant) ||
-          choices.size >= 4
+          choices.size >= variantLimit
         )
           throw new Error("Invalid variant identity");
         choices.set(stem.variant, { bank, stem });
