@@ -171,11 +171,12 @@ export function initSongPanel(
   });
   function position(beat, running) {
     const song = current().song;
+    const bar = Math.floor(beat / 4);
     const slot =
       songEnabled(current()) && running && engine.arrangement
         ? songPosition(
             song,
-            Math.floor(beat / 4) % engine.sequence.chain.length,
+            song.loop ? bar % engine.sequence.chain.length : bar,
           )
         : null;
     const value = slot ? `${slot.name} · ${copy().bars} ${slot.bar + 1}` : "";
