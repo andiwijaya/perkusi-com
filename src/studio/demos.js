@@ -11,7 +11,9 @@ export const dentumFajarDemoId = "dentum-fajar";
 export const hilalGrooveDemoId = "hilal-groove";
 export const velvetVoltageDemoId = "velvet-voltage";
 export const magicStringDemoId = "magic-string";
+export const ngarakRameDemoId = "ngarak-rame";
 export const studioDemos = [
+  ngarakRameDemoId,
   magicStringDemoId,
   velvetVoltageDemoId,
   hilalGrooveDemoId,

@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
+  "studioDemo.ngarak-rame.copy": [
+    "Arak-arakan Betawi 150 BPM dengan sahutan rebana, kerincing, dan petikan oud.",
+    "A 150 BPM Betawi wedding procession reimagined with interlocking rebana, jingles, and oud.",
+  ],
   "studioDemo.magic-string.title": ["Magic String", "Magic String"],
   "studioDemo.magic-string.copy": [
     "Solo gitar klasik nylon dengan bass petik, arpeggio, dan harmoni jazz.",

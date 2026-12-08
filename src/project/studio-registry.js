@@ -5,6 +5,7 @@ import jazzKit from "../../internal/jazz-master/manifest.json" with { type: "jso
 import sulingKit from "../../internal/goyang-senja/manifest.json" with { type: "json" };
 import roomDrums from "../../internal/dentum-fajar/manifest.json" with { type: "json" };
 import hilalSounds from "../../internal/hilal-groove/manifest.json" with { type: "json" };
+import rebanaSounds from "../../internal/ngarak-rame/manifest.json" with { type: "json" };
 
 const [kick, , hat, , crash] = jazzKit.assets;
 const { snare, highTom, floorTom, gangsa, gong } = roomDrums.assets;
@@ -34,6 +35,24 @@ export const oudDarbukaKit = {
   ],
 };
 
+const [oudD, oudEb, oudFs, , oudA] = oudNotes;
+export const rebanaOudKit = {
+  ...rebanaSounds,
+  assets: [
+    ...rebanaSounds.assets,
+    {
+      ...tambourine,
+      id: "open-hat",
+      label: "Kerincing",
+      directory: "goyang-senja",
+    },
+    { ...oudD, id: "clap", gainTrim: 0.145, directory: "hilal-groove" },
+    { ...oudEb, id: "tom", directory: "hilal-groove" },
+    { ...oudFs, id: "rim", directory: "hilal-groove" },
+    { ...oudA, directory: "hilal-groove" },
+  ],
+};
+
 export { baliKit, jazzKit, sulingKit };
 export const compositionRegistry = {
   ...manifest,
@@ -47,5 +66,6 @@ export const compositionRegistry = {
     sulingKit,
     drumGamelanKit,
     oudDarbukaKit,
+    rebanaOudKit,
   ],
 };

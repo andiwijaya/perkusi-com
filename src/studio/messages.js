@@ -49,6 +49,11 @@ const pairs = {
   "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
   "jazz-club": ["Drum Jazz", "Jazz drums"],
   "oud-darbuka": ["Oud & Darbuka", "Oud & Darbuka"],
+  "rebana-oud": ["Rebana & Oud", "Rebana & Oud"],
+  rebanaOudOrigin: [
+    "Aransemen terinspirasi rebana ngarak Betawi. Sampel rebana Melayu direkam oleh rivv3t, oud oleh hammondman, dan tamborin untuk kerincing oleh dfeltch.",
+    "An arrangement inspired by Betawi rebana ngarak. Malay rebana recorded by rivv3t, oud by hammondman, and tambourine jingles by dfeltch.",
+  ],
   oudDarbukaOrigin: [
     "Oud dari rekaman hammondman ditala ke warna Hijaz. Pukulan darbuka berasal dari hollandm, dan tamborin dari dfeltch.",
     "Oud recordings by hammondman are tuned for the Hijaz melody. Darbuka hits are by hollandm, and tambourine by dfeltch.",

@@ -1,0 +1,73 @@
+{
+  "id": "rebana-oud",
+  "name": "Rebana & Oud",
+  "credits": "Malaysian rebana by rivv3t, oud by hammondman and tambourine by dfeltch, CC0.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceRecipe": "scripts/make-ngarak-rebana.py",
+  "processing": "Decode the public HQ preview, average channels, trim to the attack, resample to mono 48 kHz, band-pass, fade the edges, peak-scale and quantize to PCM16.",
+  "assets": [
+    {
+      "id": "kick",
+      "label": "Rebana Dasar",
+      "assetPath": "audio/rebana-dasar.wav",
+      "sha256": "ca0c9a976f129eaa2959827f4d878c64a4842e0176bdaf40cc2cdbe1be03c19a",
+      "bytes": 32684,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 16320,
+      "durationSeconds": 0.34,
+      "gainTrim": 0.16,
+      "licenseId": "CC0-1.0",
+      "sourceTitle": "rebana1.wav",
+      "sourcePage": "https://freesound.org/people/rivv3t/sounds/88591/",
+      "sourcePreview": "https://cdn.freesound.org/previews/88/88591_25702-hq.mp3",
+      "sourceSha256": "58461903624d616538b0de678b914ca13577ec59e915fa69c5cfe4d29dc577d8",
+      "eqBandHz": [
+        52,
+        4600
+      ]
+    },
+    {
+      "id": "snare",
+      "label": "Rebana Tepi",
+      "assetPath": "audio/rebana-tepi.wav",
+      "sha256": "a8672066d23b4c7db9ab3c9b19ac3ed5481875aaff6583d436c6ebb9dfd8c08d",
+      "bytes": 21164,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 10560,
+      "durationSeconds": 0.22,
+      "gainTrim": 0.205,
+      "licenseId": "CC0-1.0",
+      "sourceTitle": "rebana4.wav",
+      "sourcePage": "https://freesound.org/people/rivv3t/sounds/88594/",
+      "sourcePreview": "https://cdn.freesound.org/previews/88/88594_25702-hq.mp3",
+      "sourceSha256": "0044514c0615504bb6b0661deeae4f7001932feddfff7c0b8f09cf2cd6b11b8c",
+      "eqBandHz": [
+        170,
+        7200
+      ]
+    },
+    {
+      "id": "closed-hat",
+      "label": "Rebana Sela",
+      "assetPath": "audio/rebana-sela.wav",
+      "sha256": "bdfad7fcbac49b7332e6ff7ec76c9896cc8f23d94f9b50213c8b626b923e945e",
+      "bytes": 16364,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 8160,
+      "durationSeconds": 0.17,
+      "gainTrim": 0.086,
+      "licenseId": "CC0-1.0",
+      "sourceTitle": "rebana3.wav",
+      "sourcePage": "https://freesound.org/people/rivv3t/sounds/88593/",
+      "sourcePreview": "https://cdn.freesound.org/previews/88/88593_25702-hq.mp3",
+      "sourceSha256": "ed0f66942eeeb008a84259b3feb8d515a945b18c86a19c66f4311a08c24bb45f",
+      "eqBandHz": [
+        145,
+        5600
+      ]
+    }
+  ]
+}

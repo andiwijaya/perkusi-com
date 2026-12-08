@@ -8,6 +8,7 @@ import {
   drumGamelanKit,
   jazzKit,
   oudDarbukaKit,
+  rebanaOudKit,
   sulingKit,
 } from "../project/studio-registry.js";
 validateStudioCatalog(manifest);
@@ -21,6 +22,7 @@ const assets = import.meta.glob(
     "../../internal/goyang-senja/audio/*.wav",
     "../../internal/dentum-fajar/audio/*.wav",
     "../../internal/hilal-groove/audio/*.wav",
+    "../../internal/ngarak-rame/audio/*.wav",
   ],
   { eager: true, query: "?url", import: "default" },
 );
@@ -31,6 +33,7 @@ const kitDirectories = {
   [sulingKit.id]: "goyang-senja",
   [drumGamelanKit.id]: "dentum-fajar",
   [oudDarbukaKit.id]: "hilal-groove",
+  [rebanaOudKit.id]: "ngarak-rame",
 };
 export function instrumentPack() {
   return validatePack({

@@ -40,6 +40,7 @@ import {
   jazzMasterDemoId,
   kendangMasterDemoId,
   magicStringDemoId,
+  ngarakRameDemoId,
   pepperJuiceDemoId,
   studioDemos,
   studioDemoWhatsAppHref,
@@ -50,6 +51,7 @@ import {
   drumGamelanKit,
   jazzKit,
   oudDarbukaKit,
+  rebanaOudKit,
   sulingKit,
 } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
@@ -60,6 +62,7 @@ import { hilalGrooveDemo } from "./demos/hilal-groove.js";
 import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { magicStringDemo } from "./demos/magic-string.js";
+import { ngarakRameDemo } from "./demos/ngarak-rame.js";
 import { pepperJuiceDemo } from "./demos/pepper-juice.js";
 import { velvetVoltageDemo } from "./demos/velvet-voltage.js";
 import { initLivePads } from "./live-pads.js";
@@ -105,6 +108,7 @@ const demoProjects = {
   [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
   [magicStringDemoId]: magicStringDemo,
+  [ngarakRameDemoId]: ngarakRameDemo,
   [pepperJuiceDemoId]: pepperJuiceDemo,
   [velvetVoltageDemoId]: velvetVoltageDemo,
 };
@@ -488,6 +492,7 @@ export function initStudio() {
     $("suling-credit").hidden = kit.id !== sulingKit.id;
     $("drum-gamelan-credit").hidden = kit.id !== drumGamelanKit.id;
     $("oud-darbuka-credit").hidden = kit.id !== oudDarbukaKit.id;
+    $("rebana-oud-credit").hidden = kit.id !== rebanaOudKit.id;
     text(
       root.querySelector("[data-st-kit-heading]"),
       kit.credits ? c[kit.id] : "Drum",
