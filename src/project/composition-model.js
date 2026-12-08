@@ -12,6 +12,7 @@ import {
 import { BASS_PITCHES, BASS_CREDITS, bassUsed } from "./bass.js";
 import { GUITAR_PITCHES, GUITAR_CREDITS, guitarUsed } from "./guitar.js";
 import {
+  electricGuitarPitches,
   harmonyCredits,
   studioPitches,
   validatePitchedStep,
@@ -262,7 +263,11 @@ export function validateComposition(v, catalog) {
     if (
       v.guitar.id !== "nylon-guitar-short" ||
       v.guitar.version !== "1.0.0" ||
-      ![GUITAR_CREDITS, harmonyCredits.guitar].includes(v.guitar.credits)
+      ![
+        GUITAR_CREDITS,
+        harmonyCredits.guitar,
+        harmonyCredits.electricGuitar,
+      ].includes(v.guitar.credits)
     )
       throw new ProjectError("unknownPack");
     validateMix(v.guitar);
@@ -296,15 +301,16 @@ export function validateComposition(v, catalog) {
     if (Object.hasOwn(v, "guitar")) {
       if (!Array.isArray(p.guitarNotes) || p.guitarNotes.length !== 16)
         throw new ProjectError("invalidProject");
+      const pitches =
+        v.guitar.credits === GUITAR_CREDITS
+          ? GUITAR_PITCHES
+          : studioPitches("guitar");
+      const allowed =
+        v.guitar.credits === harmonyCredits.electricGuitar
+          ? [...pitches, ...electricGuitarPitches]
+          : pitches;
       for (const n of p.guitarNotes)
-        if (n !== null)
-          validatePitchedStep(
-            n,
-            "guitar",
-            v.guitar.credits === harmonyCredits.guitar
-              ? studioPitches("guitar")
-              : GUITAR_PITCHES,
-          );
+        if (n !== null) validatePitchedStep(n, "guitar", allowed);
     }
     if (Object.hasOwn(v, "kendhang")) {
       object(p.kendhang, KENDHANG_STROKES);

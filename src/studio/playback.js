@@ -6,7 +6,7 @@ import { originalGroovePack } from "../beatbox/pack.js";
 import { studioCatalog, studioPack, instrumentPack } from "./pack.js";
 import { kendhangPack } from "./kendhang-pack.js";
 import { bassPack } from "./bass-pack.js";
-import { guitarPack } from "./guitar-pack.js";
+import { studioGuitarPack } from "./guitar-pack.js";
 
 // Shared construction, not a second engine. Each page owns its own context,
 // banks and disposal; constructing this factory does not load or play audio.
@@ -33,7 +33,7 @@ export function createStudioPlayback({
     instrumentPack,
     kendhangPack,
     bassPack,
-    guitarPack,
+    guitarPack: studioGuitarPack,
   });
   return { engine, playback };
 }

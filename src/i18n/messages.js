@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.velvet-voltage.title": ["Velvet Voltage", "Velvet Voltage"],
+  "studioDemo.velvet-voltage.copy": [
+    "Solo gitar elektrik bernuansa jazz fusion, dengan bend, frase kromatis, dan groove bass.",
+    "An electric jazz-fusion guitar solo with bends, chromatic runs, and a bass groove.",
+  ],
   "studioDemo.hilal-groove.title": ["Hilal Groove", "Hilal Groove"],
   "studioDemo.hilal-groove.copy": [
     "Petikan oud bernuansa Hijaz, darbuka dalam irama Maqsum, dan bass elektrik.",

@@ -1,4 +1,5 @@
 import {
+  electricGuitarPitches,
   studioPitches,
   samplePitch,
   pitchRate,
@@ -659,7 +660,9 @@ export class CompositionPlayback {
         family !== "guitar") ||
       (family === "kendhang" && !KENDHANG_STROKES.includes(pitch)) ||
       (family === "bass" && !studioPitches("bass").includes(pitch)) ||
-      (family === "guitar" && !studioPitches("guitar").includes(pitch))
+      (family === "guitar" &&
+        !studioPitches("guitar").includes(pitch) &&
+        !electricGuitarPitches.includes(pitch))
     )
       throw new Error("Unknown pad");
     const e = this.engine;

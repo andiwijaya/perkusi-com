@@ -28,7 +28,7 @@ import { withKendhang, emptyKendhang } from "../project/kendhang.js";
 import { withBass, emptyBassNotes } from "../project/bass.js";
 import { withGuitar, emptyGuitarNotes } from "../project/guitar.js";
 import { bassPack, bassNotices } from "./bass-pack.js";
-import { guitarPack, guitarNotices } from "./guitar-pack.js";
+import { studioGuitarPack, studioGuitarNotices } from "./guitar-pack.js";
 import { studioMessages, studioRoleNames } from "./messages.js";
 import { messages } from "../i18n/messages.js";
 import {
@@ -42,6 +42,7 @@ import {
   pepperJuiceDemoId,
   studioDemos,
   studioDemoWhatsAppHref,
+  velvetVoltageDemoId,
 } from "./demos.js";
 import {
   baliKit,
@@ -58,6 +59,7 @@ import { hilalGrooveDemo } from "./demos/hilal-groove.js";
 import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { pepperJuiceDemo } from "./demos/pepper-juice.js";
+import { velvetVoltageDemo } from "./demos/velvet-voltage.js";
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
 import { createScorePreload } from "./score-preload.js";
@@ -101,6 +103,7 @@ const demoProjects = {
   [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
   [pepperJuiceDemoId]: pepperJuiceDemo,
+  [velvetVoltageDemoId]: velvetVoltageDemo,
 };
 
 function demoProject(id) {
@@ -152,7 +155,7 @@ export function initStudio() {
       instrumentPack,
       kendhangPack,
       bassPack,
-      guitarPack,
+      guitarPack: studioGuitarPack,
     }),
     outputStageFactory: createBeatboxOutputStage,
     matchProgramme: true,
@@ -1415,7 +1418,7 @@ export function initStudio() {
   const compositionPanel = initCompositionPanel({
     kendhangNotices,
     bassNotices,
-    guitarNotices,
+    guitarNotices: studioGuitarNotices,
     root,
     current,
     edit,

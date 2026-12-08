@@ -28,14 +28,41 @@ const tuning = {
     d4: ["g3", 7],
   },
 };
+const electricTuning = {
+  "d#4": ["electric-e4", -1],
+  e4: ["electric-e4", 0],
+  f4: ["electric-e4", 1],
+  "f#4": ["electric-e4", 2],
+  g4: ["electric-e4", 3],
+  "g#4": ["electric-b4", -3],
+  a4: ["electric-b4", -2],
+  "a#4": ["electric-b4", -1],
+  b4: ["electric-b4", 0],
+  c5: ["electric-b4", 1],
+  "c#5": ["electric-d5", -1],
+  d5: ["electric-d5", 0],
+  "d#5": ["electric-d5", 1],
+  e5: ["electric-d5", 2],
+  f5: ["electric-d5", 3],
+  "f#5": ["electric-d5", 4],
+  g5: ["electric-d5", 5],
+  "a4-bend": ["electric-a4-bend", 0],
+  "e5-bend": ["electric-e5-bend", 0],
+};
+export const electricGuitarPitches = Object.freeze(Object.keys(electricTuning));
 export const studioPitches = (family) => Object.keys(tuning[family]);
+const tunedPitch = (family, pitch) =>
+  tuning[family]?.[pitch] ??
+  (family === "guitar" ? electricTuning[pitch] : undefined);
 export const samplePitch = (family, pitch) =>
-  tuning[family]?.[pitch]?.[0] ?? pitch;
+  tunedPitch(family, pitch)?.[0] ?? pitch;
 export const pitchRate = (family, pitch) =>
-  2 ** ((tuning[family]?.[pitch]?.[1] ?? 0) / 12);
+  2 ** ((tunedPitch(family, pitch)?.[1] ?? 0) / 12);
+const nylonCredits =
+  "Nylon guitar: Roberto / FreePats, 2019-06-18, CC0-1.0. https://freepats.zenvoid.org/Guitar/acoustic-guitar.html . Short B2/E3/G3 recordings; additional pitches are transposed at playback, with note gates and same-pitch retrigger fades.";
 export const harmonyCredits = {
-  guitar:
-    "Nylon guitar: Roberto / FreePats, 2019-06-18, CC0-1.0. https://freepats.zenvoid.org/Guitar/acoustic-guitar.html . Short B2/E3/G3 recordings; additional pitches are transposed at playback, with note gates and same-pitch retrigger fades.",
+  guitar: nylonCredits,
+  electricGuitar: `${nylonCredits} Electric guitar: FreePats FSBS Electric Guitar Clean #2 (Jazz), 2026-08-07, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html . Three short electric samples, transposed notes, and two prepared bend-and-vibrato articulations.`,
   bass: "Bass Guitar YR: Andrea Biasior / FreePats, 2019-09-30, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html . Short E1/G1/B1 recordings; additional pitches are transposed at playback with monophonic note gates.",
 };
 export const notePitches = (note) =>
