@@ -202,6 +202,11 @@ const pairs = {
   "home.toolsTitle": ["Pilih alat musikmu.", "Choose your music tool."],
   "studioDemo.title": ["Demo Rhythm Studio", "Rhythm Studio demos"],
   "studioDemo.open": ["Buka demo", "Open demo"],
+  "studioDemo.whatsapp": ["Bagikan ke WhatsApp", "Share on WhatsApp"],
+  "studioDemo.whatsappMessage": [
+    "Putar {title} di Rhythm Studio",
+    "Play {title} in Rhythm Studio",
+  ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
   "studioDemo.goyang-senja.title": ["Goyang Senja", "Goyang Senja"],

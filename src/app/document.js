@@ -11,7 +11,11 @@ import {
 } from "./routes.js";
 import { renderBeatbox } from "../beatbox/page.js";
 import { renderStudio } from "../studio/page.js";
-import { studioDemos, studioDemoHref } from "../studio/demos.js";
+import {
+  studioDemos,
+  studioDemoHref,
+  studioDemoWhatsAppHref,
+} from "../studio/demos.js";
 import { renderPadStation } from "../pads/page.js";
 import {
   renderTutorialGuide,
@@ -97,7 +101,7 @@ export function renderDocument(page, locale) {
     const demoCards = studioDemos
       .map((id) => {
         const key = `studioDemo.${id}`;
-        return `<li><a class="studio-demo-card" href="${studioDemoHref(id, locale)}" data-studio-demo="${id}" aria-labelledby="demo-${id}-action demo-${id}-title">${tag("h3", `${key}.title`, `id="demo-${id}-title"`)}${tag("p", `${key}.copy`)}${tag("span", "studioDemo.open", `class="studio-demo-action" id="demo-${id}-action"`)}</a></li>`;
+        return `<li class="studio-demo-card"><a class="studio-demo-open" href="${studioDemoHref(id, locale)}" data-studio-demo="${id}" aria-labelledby="demo-${id}-action demo-${id}-title">${tag("h3", `${key}.title`, `id="demo-${id}-title"`)}${tag("p", `${key}.copy`)}${tag("span", "studioDemo.open", `class="studio-demo-action" id="demo-${id}-action"`)}</a><a class="demo-whatsapp" href="${escapeHtml(studioDemoWhatsAppHref(id, locale))}" data-studio-demo-whatsapp="${id}" target="_blank" rel="noopener noreferrer" aria-labelledby="demo-${id}-share demo-${id}-title">${tag("span", "studioDemo.whatsapp", `id="demo-${id}-share"`)}</a></li>`;
       })
       .join("");
     const demoSection = `<section id="demo" class="studio-demos wrap" aria-labelledby="studio-demos-title"><div class="studio-demo-heading">${tag("h2", "studioDemo.title", 'id="studio-demos-title"')}<div class="studio-demo-controls" hidden>${tag("button", "studioDemo.previous", 'type="button" aria-controls="studio-demo-list"')}${tag("button", "studioDemo.next", 'type="button" aria-controls="studio-demo-list"')}</div></div><ul id="studio-demo-list" class="studio-demo-list" role="list">${demoCards}</ul></section>`;

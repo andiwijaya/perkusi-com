@@ -39,6 +39,7 @@ import {
   kendangMasterDemoId,
   pepperJuiceDemoId,
   studioDemos,
+  studioDemoWhatsAppHref,
 } from "./demos.js";
 import { baliKit, jazzKit, sulingKit } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
@@ -667,6 +668,21 @@ export function initStudio() {
         ),
       );
   }
+  function renderDemoShare() {
+    const id = $("demo-kind").value;
+    const link = $("demo-share");
+    if (!studioDemos.includes(id)) {
+      link.hidden = true;
+      link.removeAttribute("href");
+      return;
+    }
+    link.href = studioDemoWhatsAppHref(id, locale);
+    link.setAttribute(
+      "aria-label",
+      `${messages[locale]["studioDemo.whatsapp"]} · ${messages[locale][`studioDemo.${id}.title`]}`,
+    );
+    link.hidden = false;
+  }
   function localize() {
     locale = document.documentElement.lang === "en" ? "en" : "id";
     c = studioMessages[locale];
@@ -703,6 +719,7 @@ export function initStudio() {
           c[option.value] ||
             messages[locale][`studioDemo.${option.value}.title`],
         );
+    renderDemoShare();
     for (const el of root.querySelectorAll("[data-st-label]"))
       el.setAttribute("aria-label", c[el.dataset.stLabel]);
     $("file").setAttribute("aria-label", c.file);
@@ -1269,6 +1286,13 @@ export function initStudio() {
     const el = event.target;
     if (reading && el.id !== "st-file") return;
     if (el.id === "st-kit") edit((p) => (p.pack.id = el.value));
+    if (el.id === "st-demo-kind") {
+      renderDemoShare();
+      window.history.replaceState(
+        { ...window.history.state, perkusiDemoSelection: el.value },
+        "",
+      );
+    }
     if (el.id === "st-bpm") {
       if (el.valueAsNumber !== current().timing.bpm) {
         edit((p) => (p.timing.bpm = el.valueAsNumber));
@@ -1403,7 +1427,10 @@ export function initStudio() {
       ).map((id) => new Option(id, id)),
     );
   }
-  $("demo-kind").value = "fusion";
+  const rememberedDemo = window.history.state?.perkusiDemoSelection;
+  $("demo-kind").value =
+    requestedDemo ??
+    (studioDemos.includes(rememberedDemo) ? rememberedDemo : "fusion");
   const initialControls = root.querySelectorAll(
     "button:disabled,input:disabled,select:disabled",
   );
@@ -1432,11 +1459,14 @@ export function initStudio() {
           showSeparate();
           const url = new URL(location.href);
           url.searchParams.delete("demo");
-          window.history.replaceState(window.history.state, "", url);
+          window.history.replaceState(
+            { ...window.history.state, perkusiDemoSelection: requestedDemo },
+            "",
+            url,
+          );
         } catch {
           draftFailed(new ProjectError("draftAutosaveUnavailable"));
         }
-        $("demo-kind").value = requestedDemo;
         apply(project);
         return;
       }
