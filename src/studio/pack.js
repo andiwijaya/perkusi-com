@@ -2,19 +2,20 @@ import v3 from "../../internal/v3-sounds/manifest.json";
 import manifest from "../../internal/studio-kits/manifest.json";
 import { validatePack } from "../audio/sample-bank.js";
 import { validateStudioCatalog } from "../audio/studio-catalog.js";
+import { baliKit, compositionRegistry } from "../project/studio-registry.js";
 validateStudioCatalog(manifest);
-export const studioCatalog = {
-  ...manifest,
-  kind: "studio",
-  composition: true,
-  kits: [...manifest.kits, ...v3.kits],
-};
+export const studioCatalog = compositionRegistry;
 const assets = import.meta.glob("../../internal/studio-kits/audio/*.wav", {
   eager: true,
   query: "?url",
   import: "default",
 });
 const extraAssets = import.meta.glob("../../internal/v3-sounds/audio/*.wav", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const baliAssets = import.meta.glob("../../internal/bali-groove/audio/*.wav", {
   eager: true,
   query: "?url",
   import: "default",
@@ -52,9 +53,11 @@ export function studioPack(variant = 1) {
       id: a.id,
       variant,
       url:
-        variant === 3
-          ? extraAssets["../../internal/v3-sounds/" + a.assetPath]
-          : assets["../../internal/studio-kits/" + a.assetPath],
+        kit.id === baliKit.id
+          ? baliAssets["../../internal/bali-groove/" + a.assetPath]
+          : kit.id === "fusion"
+            ? extraAssets["../../internal/v3-sounds/" + a.assetPath]
+            : assets["../../internal/studio-kits/" + a.assetPath],
     })),
   });
 }

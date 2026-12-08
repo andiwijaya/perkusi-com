@@ -46,7 +46,7 @@ export function renderPadGroups(
     (role, i) =>
       `<button type="button" class="st-pad" data-st-pad="${role}" aria-keyshortcuts="${i + 1}"><b aria-hidden="true">${i + 1}</b><span data-st-role="${i}">${studioRoleNames[locale][i]}</span></button>`,
   ).join("");
-  const html = `<h3>Drum</h3>${groupStatus("drum")}<div class="st-pads">${drums}</div>${renderInstrumentPads(locale, groupStatus)}`;
+  const html = `<h3 data-st-kit-heading>Drum</h3>${groupStatus("drum")}<div class="st-pads">${drums}</div>${renderInstrumentPads(locale, groupStatus)}`;
   return disabled ? html.replace(/<button\b/g, "<button disabled") : html;
 }
 export function shortcutAction(

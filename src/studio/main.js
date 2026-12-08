@@ -31,8 +31,15 @@ import { bassPack, bassNotices } from "./bass-pack.js";
 import { guitarPack, guitarNotices } from "./guitar-pack.js";
 import { studioMessages, studioRoleNames } from "./messages.js";
 import { messages } from "../i18n/messages.js";
-import { cublakDemoId, kendangMasterDemoId, studioDemos } from "./demos.js";
+import {
+  baliGrooveDemoId,
+  cublakDemoId,
+  kendangMasterDemoId,
+  studioDemos,
+} from "./demos.js";
+import { baliKit } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
+import { baliGrooveDemo } from "./demos/bali-groove.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
@@ -69,6 +76,7 @@ import {
 } from "../app/legacy-recovery-link.js";
 
 const demoProjects = {
+  [baliGrooveDemoId]: baliGrooveDemo,
   [cublakDemoId]: () => cublakDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
 };
@@ -435,9 +443,21 @@ export function initStudio() {
     if (disposed || initializing) return;
     const p = current(),
       pattern = p.patterns.find((a) => a.id === p.activePattern);
+    const isBaliKit = p.pack.id === baliKit.id;
+    const roleNames = isBaliKit
+      ? baliKit.assets.map((asset) => asset.label)
+      : studioRoleNames[locale];
     if (document.activeElement !== $("title")) $("title").value = p.title;
     text($("opened-title"), p.title);
     $("cublak-credit").hidden = p.title !== cublakDemo.title;
+    $("bali-credit").hidden = !isBaliKit;
+    text(
+      root.querySelector("[data-st-kit-heading]"),
+      isBaliKit ? c[baliKit.id] : "Drum",
+    );
+    for (const el of root.querySelectorAll("[data-st-role]")) {
+      text(el, roleNames[Number(el.dataset.stRole)]);
+    }
     playback.configure(
       p,
       studioCatalog.kits.findIndex((k) => k.id === p.pack.id) + 1,
@@ -477,20 +497,14 @@ export function initStudio() {
         const el = root.querySelector(`[data-st-step="${role}:${s}"]`),
           value = pattern.steps[role][s];
         el.setAttribute("aria-pressed", String(value > 0));
-        el.setAttribute(
-          "aria-label",
-          `${studioRoleNames[locale][i]} · ${c.step} ${s + 1}`,
-        );
+        el.setAttribute("aria-label", `${roleNames[i]} · ${c.step} ${s + 1}`);
         el.querySelector(".st-velocity").style.width = value * 70 + "%";
       }
       const track = p.tracks[i];
       for (const field of ["volume", "pan"]) {
         const input = root.querySelector(`[data-st-${field}="${role}"]`);
         input.value = track[field];
-        input.setAttribute(
-          "aria-label",
-          `${studioRoleNames[locale][i]} · ${c[field]}`,
-        );
+        input.setAttribute("aria-label", `${roleNames[i]} · ${c[field]}`);
         text(
           root.querySelector(`[data-st-${field}-value="${role}"]`),
           field === "volume"
@@ -501,14 +515,11 @@ export function initStudio() {
       for (const field of ["mute", "solo"]) {
         const el = root.querySelector(`[data-st-${field}="${role}"]`);
         el.setAttribute("aria-pressed", String(track[field]));
-        el.setAttribute(
-          "aria-label",
-          `${studioRoleNames[locale][i]} · ${c[field]}`,
-        );
+        el.setAttribute("aria-label", `${roleNames[i]} · ${c[field]}`);
       }
       root
         .querySelector(`[data-st-pad="${role}"]`)
-        .setAttribute("aria-label", `${studioRoleNames[locale][i]} · ${i + 1}`);
+        .setAttribute("aria-label", `${roleNames[i]} · ${i + 1}`);
     }
     const oldFocus = document.activeElement?.dataset?.stChainRemove;
     $("chain-list").replaceChildren(
@@ -673,11 +684,6 @@ export function initStudio() {
     root
       .querySelectorAll("[data-st-copy]")
       .forEach((el) => text(el, c[el.dataset.stCopy]));
-    root
-      .querySelectorAll("[data-st-role]")
-      .forEach((el) =>
-        text(el, studioRoleNames[locale][Number(el.dataset.stRole)]),
-      );
     for (const id of ["kit", "demo-kind"])
       for (const option of $(id).options)
         text(
@@ -1379,9 +1385,10 @@ export function initStudio() {
   });
   for (const kind of ["kit", "demo-kind"]) {
     $(kind).replaceChildren(
-      ...(kind === "kit" ? ["ruang", "arus", "fusion"] : studioDemos).map(
-        (id) => new Option(id, id),
-      ),
+      ...(kind === "kit"
+        ? studioCatalog.kits.map((kit) => kit.id)
+        : studioDemos
+      ).map((id) => new Option(id, id)),
     );
   }
   $("demo-kind").value = "fusion";

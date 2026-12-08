@@ -15,7 +15,7 @@ export function createStudioPlayback({
   preloadAll = false,
 } = {}) {
   const engine = new AudioEngine(studioPack(1), {
-    variantPacks: [studioPack(2), studioPack(3)],
+    variantPacks: studioCatalog.kits.slice(1).map((_, i) => studioPack(i + 2)),
     sequenceCatalog: studioCatalog,
     preserveLoadingOnPause: preloadAll,
     ...(preloadAll

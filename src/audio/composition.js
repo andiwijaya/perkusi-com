@@ -5,6 +5,7 @@ import {
   guitarVoices,
 } from "../project/studio-harmony.js";
 import { songChain } from "../project/studio-song.js";
+import { baliKit } from "../project/studio-registry.js";
 import { SampleBank } from "./sample-bank.js";
 import { INSTRUMENT_BASE_GAIN } from "./instrument-levels.js";
 import { prepareBumiBuffer } from "../beatbox/bumi-presence.js";
@@ -767,6 +768,7 @@ export function compositionExportExtras({
     credits(p) {
       return (
         [
+          p.pack.id === baliKit.id ? baliKit.credits : null,
           kendhangUsed(p) ? KENDHANG_CREDITS : null,
           bassUsed(p) ? p.bass.credits : null,
           guitarUsed(p) ? p.guitar.credits : null,

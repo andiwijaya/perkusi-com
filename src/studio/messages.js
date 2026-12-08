@@ -46,6 +46,11 @@ const pairs = {
   kit: ["Kit suara", "Sound kit"],
   demoKind: ["Demo groove", "Demo groove"],
   ruang: ["Ruang · hangat & organik", "Ruang · warm & organic"],
+  "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
+  baliOrigin: [
+    "Sampel gamelan Bwana Kumala, University of North Texas, direkam Chris Polcyn pada 2006.",
+    "Bwana Kumala gamelan samples, University of North Texas, recorded by Chris Polcyn in 2006.",
+  ],
   arus: ["Arus · tajam & elektronik", "Arus · crisp & electronic"],
   tempo: ["Tempo", "Tempo"],
   swing: ["Swing", "Swing"],

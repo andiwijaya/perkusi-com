@@ -204,6 +204,11 @@ const pairs = {
   "studioDemo.open": ["Buka demo", "Open demo"],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.bali-groove.title": ["Bali Groove", "Bali Groove"],
+  "studioDemo.bali-groove.copy": [
+    "Pola gangsa saling mengisi, dengan gong dalam dan aksen ceng-ceng.",
+    "Interlocking gangsa patterns with deep gong and ceng-ceng accents.",
+  ],
   "studioDemo.kendang-master.title": ["Kendang Master", "Kendang Master"],
   "studioDemo.kendang-master.copy": [
     "Funk 100 BPM dengan kendang ciblon dan riff bass elektrik.",

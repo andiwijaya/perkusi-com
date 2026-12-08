@@ -2,7 +2,9 @@ import { navigationHref } from "../app/routes.js";
 
 export const cublakDemoId = "cublak-cublak-suweng";
 export const kendangMasterDemoId = "kendang-master";
+export const baliGrooveDemoId = "bali-groove";
 export const studioDemos = [
+  baliGrooveDemoId,
   kendangMasterDemoId,
   cublakDemoId,
   "fusion",
