@@ -4,6 +4,7 @@ import baliKit from "../../internal/bali-groove/manifest.json" with { type: "jso
 import jazzKit from "../../internal/jazz-master/manifest.json" with { type: "json" };
 import sulingKit from "../../internal/goyang-senja/manifest.json" with { type: "json" };
 import roomDrums from "../../internal/dentum-fajar/manifest.json" with { type: "json" };
+import hilalSounds from "../../internal/hilal-groove/manifest.json" with { type: "json" };
 
 const [kick, , hat, , crash] = jazzKit.assets;
 const { snare, highTom, floorTom, gangsa, gong } = roomDrums.assets;
@@ -21,6 +22,18 @@ export const drumGamelanKit = {
   ],
 };
 
+const tambourine = sulingKit.assets.find(({ id }) => id === "shaker");
+const [dum, tak, ...oudNotes] = hilalSounds.assets;
+export const oudDarbukaKit = {
+  ...hilalSounds,
+  assets: [
+    dum,
+    tak,
+    { ...tambourine, id: "closed-hat", directory: "goyang-senja" },
+    ...oudNotes,
+  ],
+};
+
 export { baliKit, jazzKit, sulingKit };
 export const compositionRegistry = {
   ...manifest,
@@ -33,5 +46,6 @@ export const compositionRegistry = {
     jazzKit,
     sulingKit,
     drumGamelanKit,
+    oudDarbukaKit,
   ],
 };

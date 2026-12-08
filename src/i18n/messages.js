@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.hilal-groove.title": ["Hilal Groove", "Hilal Groove"],
+  "studioDemo.hilal-groove.copy": [
+    "Petikan oud bernuansa Hijaz, darbuka dalam irama Maqsum, dan bass elektrik.",
+    "Hijaz-inspired oud, darbuka in a Maqsum groove, and electric bass.",
+  ],
   "studioDemo.dentum-fajar.title": ["Dentum Fajar", "Dentum Fajar"],
   "studioDemo.dentum-fajar.copy": [
     "Prog-rock 118 BPM dengan fill tom besar, bass elektrik, dan sahutan kendang serta gamelan.",

@@ -48,6 +48,11 @@ const pairs = {
   ruang: ["Ruang · hangat & organik", "Ruang · warm & organic"],
   "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
   "jazz-club": ["Drum Jazz", "Jazz drums"],
+  "oud-darbuka": ["Oud & Darbuka", "Oud & Darbuka"],
+  oudDarbukaOrigin: [
+    "Oud dari rekaman hammondman ditala ke warna Hijaz. Pukulan darbuka berasal dari hollandm, dan tamborin dari dfeltch.",
+    "Oud recordings by hammondman are tuned for the Hijaz melody. Darbuka hits are by hollandm, and tambourine by dfeltch.",
+  ],
   "drum-gamelan": ["Drum & Gamelan", "Drums & Gamelan"],
   drumGamelanOrigin: [
     "Sampel drum diolah dengan reverb bergate. Gangsa dan gong Bwana Kumala ditala untuk lagu ini.",
