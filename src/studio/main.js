@@ -31,8 +31,9 @@ import { bassPack, bassNotices } from "./bass-pack.js";
 import { guitarPack, guitarNotices } from "./guitar-pack.js";
 import { studioMessages, studioRoleNames } from "./messages.js";
 import { messages } from "../i18n/messages.js";
-import { cublakDemoId, studioDemos } from "./demos.js";
+import { cublakDemoId, kendangMasterDemoId, studioDemos } from "./demos.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
+import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
 import { createScorePreload } from "./score-preload.js";
@@ -67,10 +68,13 @@ import {
   originalRecoveryHref,
 } from "../app/legacy-recovery-link.js";
 
-const demoProjects = { [cublakDemoId]: cublakDemo };
+const demoProjects = {
+  [cublakDemoId]: () => cublakDemo,
+  [kendangMasterDemoId]: kendangMasterDemo,
+};
 
 function demoProject(id) {
-  const source = demoProjects[id] ?? compositionDemo(id);
+  const source = demoProjects[id]?.() ?? compositionDemo(id);
   return {
     ...withGuitar(withBass(withKendhang(withPatternLoops(source)))),
     playback: { mode: "chain" },

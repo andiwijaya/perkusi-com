@@ -204,6 +204,11 @@ const pairs = {
   "studioDemo.open": ["Buka demo", "Open demo"],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.kendang-master.title": ["Kendang Master", "Kendang Master"],
+  "studioDemo.kendang-master.copy": [
+    "Funk 100 BPM dengan kendang ciblon dan riff bass elektrik.",
+    "100 BPM funk led by kendang ciblon and an electric bass riff.",
+  ],
   "studioDemo.cublak-cublak-suweng.title": [
     "Cublak-Cublak Suweng",
     "Cublak-Cublak Suweng",
