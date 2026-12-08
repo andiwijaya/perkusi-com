@@ -275,13 +275,19 @@ test("engine and composition audition paths cannot bypass preparation gate", asy
   await engine.triggerPad("kick");
   await CompositionPlayback.prototype.pad.call({ engine }, "d4", "bilah");
 });
-test("preload indicator is between intro and laptop note, with progress and accessible ID/EN copy", () => {
+test("audio preparation starts with a hidden, actionable alert beside playback", () => {
   for (const locale of ["id", "en"]) {
     const html = renderStudio(locale);
-    assert(html.indexOf('class="st-intro"') < html.indexOf('id="st-preload"'));
-    assert(html.indexOf('id="st-preload"') < html.indexOf('id="st-desktop"'));
-    assert(html.includes('id="st-preload-progress" max="1" value="0"'));
-    assert(html.includes('id="st-preload-status"'));
-    assert(html.includes('aria-atomic="true"'));
+    assert(html.indexOf('id="st-play"') < html.indexOf('id="st-preload"'));
+    assert(
+      html.indexOf('id="st-preload"') < html.indexOf('class="st-session"'),
+    );
+    assert.match(html, /id="st-preload" data-state="waiting"[^>]* hidden>/);
+    assert.match(
+      html,
+      /id="st-preload-status" role="alert" aria-atomic="true"/,
+    );
+    assert.match(html, /id="st-preload-retry">/);
+    assert.doesNotMatch(html, /st-preload-progress|st-intro|st-desktop-note/);
   }
 });

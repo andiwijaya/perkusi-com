@@ -10,7 +10,7 @@ export function initNavigation() {
   const onToggle = () =>
     setExpanded(toggle.getAttribute("aria-expanded") !== "true");
   const onNavigate = (event) => {
-    if (event.target.closest("a")) close();
+    if (event.target.closest("a:not([data-locale])")) close();
   };
   const onKey = (event) => {
     if (

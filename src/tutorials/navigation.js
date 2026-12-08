@@ -19,9 +19,7 @@ export function initTutorialNavigation() {
     },
     { signal: life.signal },
   );
-  const sticky = root.querySelector(
-    ".ps-controls, .st-transport, .bb-transport",
-  );
+  const sticky = root.querySelector(".ps-controls, .st-dock, .bb-transport");
   const targets = new Set([
     "tutorial",
     ...[...guide.querySelectorAll("[data-tutorial-topic]")].map(

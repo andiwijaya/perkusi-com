@@ -1,41 +1,19 @@
 export const preloadCopy = {
   id: {
-    waiting:
-      "Menunggu persiapan audio Rhythm Studio… {ready}/{total} file siap",
-    loading: "Menyiapkan audio Rhythm Studio… {ready}/{total} file siap",
-    ready: "Audio proyek siap · {ready}/{total} file",
-    error:
-      "Pemuatan audio dijeda karena ada file yang gagal. {ready}/{total} file siap.",
-    paused: "Persiapan audio dijeda. {ready}/{total} file siap.",
+    error: "Audio gagal dimuat. Periksa koneksi dan coba lagi.",
+    paused: "Audio terputus. Ketuk Coba lagi untuk menyiapkan audio.",
     retry: "Coba lagi",
-    continue: "Lanjutkan pemuatan",
-    label: "Persiapan audio Rhythm Studio",
+    label: "Masalah audio Rhythm Studio",
   },
   en: {
-    waiting:
-      "Waiting to prepare Rhythm Studio audio… {ready}/{total} files ready",
-    loading: "Preparing Rhythm Studio audio… {ready}/{total} files ready",
-    ready: "Project audio ready · {ready}/{total} files",
-    error:
-      "Audio loading is paused because a file failed. {ready}/{total} files ready.",
-    paused: "Audio preparation is paused. {ready}/{total} files ready.",
+    error: "Audio could not load. Check your connection and try again.",
+    paused: "Audio was disconnected. Tap Try again to prepare audio.",
     retry: "Try again",
-    continue: "Continue loading",
-    label: "Rhythm Studio audio preparation",
+    label: "Rhythm Studio audio issue",
   },
 };
-export function preloadText(locale, view) {
-  if (!view.total && view.state === "waiting")
-    return locale === "en" ? "Preparing the project…" : "Menyiapkan proyek…";
-  if (!view.total && view.state === "ready")
-    return locale === "en"
-      ? "Ready. Choose a pad or add a note."
-      : "Siap. Pilih pad atau tambahkan nada.";
-  return preloadCopy[locale][view.state]
-    .replace("{ready}", view.ready)
-    .replace("{total}", view.total);
-}
+
 export function renderStudioPreload(locale) {
   const t = preloadCopy[locale];
-  return `<section class="st-preload" id="st-preload" data-state="waiting" aria-label="${t.label}"><p role="status" aria-live="polite" aria-atomic="true"><span class="st-preload-spinner" aria-hidden="true"></span><span id="st-preload-status">${preloadText(locale, { state: "waiting", ready: 0, total: 0 })}</span></p><progress id="st-preload-progress" max="1" value="0" aria-label="${t.label}"></progress><button type="button" id="st-preload-retry" hidden>${t.retry}</button></section>`;
+  return `<section class="st-preload" id="st-preload" data-state="waiting" aria-label="${t.label}" hidden><p id="st-preload-status" role="alert" aria-atomic="true"></p><button type="button" id="st-preload-retry">${t.retry}</button></section>`;
 }

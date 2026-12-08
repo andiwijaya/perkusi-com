@@ -191,9 +191,15 @@ try {
                 "true",
             );
             assert.equal(await page.locator(".st-step").count(), 128);
-            assert(
-              (await page.locator(".eyebrow").textContent()) ===
-                studioMessages[locale].eyebrow,
+            assert.equal(
+              await page.locator(".studio-page .eyebrow").count(),
+              0,
+            );
+            assert.equal(
+              await page
+                .locator(".st-workspace-nav")
+                .getAttribute("aria-label"),
+              studioMessages[locale].navigation,
             );
             assert.equal(
               await page.locator("audio,[data-play],.character").count(),
@@ -869,7 +875,7 @@ try {
       );
       assert.equal(
         await readFile("public/_headers", "utf8"),
-        await readFile("dist/_headers", "utf8"),
+        await readFile(join(server.config.build.outDir, "_headers"), "utf8"),
       );
     },
   );
@@ -896,7 +902,10 @@ try {
         .filter((url) => url.endsWith(".js"))
         .map((url) => new URL(url).pathname.split("/").pop());
       for (const file of jsFiles) {
-        const code = await readFile(join("dist/assets", file), "utf8");
+        const code = await readFile(
+          join(server.config.build.outDir, "assets", file),
+          "utf8",
+        );
         assert(
           !/AudioContext|OfflineAudioContext|AudioBufferSourceNode|audio-packs/.test(
             code,

@@ -36,7 +36,7 @@ import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: 
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
 import { createScorePreload } from "./score-preload.js";
-import { preloadCopy, preloadText } from "./preload-page.js";
+import { preloadCopy } from "./preload-page.js";
 import {
   ProjectHistory,
   emptyPattern,
@@ -99,7 +99,7 @@ export function initStudio() {
       document.createTextNode(" "),
       document.createElement("a"),
     );
-    root.querySelector(".st-intro").append(retiredNotice);
+    root.querySelector(".st-session").after(retiredNotice);
   }
   const { engine, playback } = createStudioPlayback({ preloadAll: true });
   $("chain-mode").checked = true;
@@ -164,6 +164,24 @@ export function initStudio() {
   const life = new AbortController(),
     listen = (target, event, fn) =>
       target.addEventListener(event, fn, { signal: life.signal });
+  const gridGroups = root.querySelectorAll("[data-st-select-group]");
+  const gridSteps = root.querySelectorAll("[data-st-step]");
+  if (matchMedia("(max-width: 800px)").matches)
+    $("pattern-actions").open = false;
+
+  function selectGridGroup(group) {
+    if ($("grid").dataset.stVisibleGroup === group) return;
+    $("grid").dataset.stVisibleGroup = group;
+    for (const button of gridGroups)
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.stSelectGroup === group),
+      );
+    for (const step of gridSteps) {
+      const index = Number(step.dataset.stStep.split(":")[1]);
+      step.tabIndex = index === Number(group) * 4 ? 0 : -1;
+    }
+  }
   const savedListRecovery = createSavedListRecovery(
     $("saved"),
     readSaves,
@@ -189,6 +207,7 @@ export function initStudio() {
         message("storageUnavailable", true);
       }
     },
+    $("separate-notice"),
   );
   const project = () =>
     validateProject(
@@ -209,15 +228,13 @@ export function initStudio() {
       t = preloadCopy[locale || "id"];
     if (view.state === "ready" && engine.error === "context-closed")
       engine.error = null;
-    $("preload").dataset.state = view.state;
-    $("preload").setAttribute("aria-label", t.label);
-    text($("preload-status"), preloadText(locale || "id", view));
-    $("preload-progress").max = Math.max(1, view.total);
-    $("preload-progress").value = view.ready;
-    $("preload-progress").setAttribute("aria-label", t.label);
-    $("preload-retry").hidden = !["error", "paused"].includes(view.state);
-    $("preload-retry").disabled = busy || reading || receiving;
-    text($("preload-retry"), view.state === "paused" ? t.continue : t.retry);
+    const issue = view.state === "error" || view.state === "paused";
+    const panel = $("preload");
+    panel.dataset.state = view.state;
+    panel.setAttribute("aria-label", t.label);
+    panel.hidden = !issue;
+    text($("preload-status"), issue ? t[view.state] : "");
+    text($("preload-retry"), t.retry);
     root.dataset.audioReady = String(preload.isReady());
     renderStatus();
     livePads?.update();
@@ -415,7 +432,6 @@ export function initStudio() {
     const p = current(),
       pattern = p.patterns.find((a) => a.id === p.activePattern);
     if (document.activeElement !== $("title")) $("title").value = p.title;
-    $("opened-project").hidden = !draft.isSeparate;
     text($("opened-title"), p.title);
     $("cublak-credit").hidden = p.title !== cublakDemo.title;
     playback.configure(
@@ -535,7 +551,11 @@ export function initStudio() {
     const { status, error, transport } = engine;
     const now = engine.context?.currentTime ?? 0;
     const beat = transport.beatsAt(now);
+    const canPause = status === "loading" || status === "playing";
     $("preload-retry").disabled = busy || reading || receiving;
+    $("play").classList.toggle("st-primary", !canPause);
+    $("pause").classList.toggle("st-primary", canPause);
+    $("status").classList.toggle("st-sr-only", !error || !$("preload").hidden);
     text(
       $("status"),
       error
@@ -557,7 +577,7 @@ export function initStudio() {
       !preload.isReady() ||
       status === "loading";
     $("render").disabled = busy || reading || receiving || !preload.isReady();
-    $("pause").disabled = !["loading", "playing"].includes(status);
+    $("pause").disabled = !canPause;
     text(
       $("position"),
       `${Math.floor(beat / 4) + 1} : ${Math.floor(beat % 4) + 1}`,
@@ -578,6 +598,11 @@ export function initStudio() {
     if (step === paintedStep && bar === paintedBar) return;
     paintedStep = step;
     paintedBar = bar;
+    for (const button of gridGroups)
+      button.classList.toggle(
+        "st-playhead",
+        Number(button.dataset.stSelectGroup) === Math.floor(step / 4),
+      );
     root.querySelectorAll("[data-st-head]").forEach((el) => {
       const current = Number(el.dataset.stHead) === step;
       el.classList.toggle("st-playhead", current);
@@ -600,14 +625,12 @@ export function initStudio() {
         if (current) el.setAttribute("aria-current", "step");
         else el.removeAttribute("aria-current");
       });
-    root
-      .querySelectorAll("[data-st-step]")
-      .forEach((el) =>
-        el.classList.toggle(
-          "st-playhead",
-          Number(el.dataset.stStep.split(":")[1]) === step,
-        ),
-      );
+    gridSteps.forEach((el) =>
+      el.classList.toggle(
+        "st-playhead",
+        Number(el.dataset.stStep.split(":")[1]) === step,
+      ),
+    );
     root
       .querySelectorAll("[data-st-chain-slot]")
       .forEach((el) =>
@@ -658,11 +681,8 @@ export function initStudio() {
           c[option.value] ||
             messages[locale][`studioDemo.${option.value}.title`],
         );
-    root.querySelector(".st-guide").setAttribute("aria-label", c.quick);
-    root
-      .querySelector(".st-grid-scroll")
-      .setAttribute("aria-label", c.sequencer);
-    root.querySelector(".st-transport").setAttribute("aria-label", c.tempo);
+    for (const el of root.querySelectorAll("[data-st-label]"))
+      el.setAttribute("aria-label", c[el.dataset.stLabel]);
     $("file").setAttribute("aria-label", c.file);
     renderProjectStatus();
     text(
@@ -910,16 +930,34 @@ export function initStudio() {
     if (event.key === "ArrowDown") row = Math.min(7, row + 1);
     if (event.key === "Home") step = 0;
     if (event.key === "End") step = 15;
-    root.querySelectorAll("[data-st-step]").forEach((a) => (a.tabIndex = -1));
     const next = root.querySelector(
       `[data-st-step="${STUDIO_ROLES[row]}:${step}"]`,
     );
+    selectGridGroup(next.parentElement.dataset.stGroup);
+    gridSteps.forEach((cell) => (cell.tabIndex = -1));
     next.tabIndex = 0;
     next.focus();
   });
   listen(root, "click", async (event) => {
+    const jump = event.target.closest("a[data-st-jump]");
+    if (
+      jump &&
+      !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+    ) {
+      const destination = document.getElementById(jump.hash.slice(1));
+      if (destination) {
+        event.preventDefault();
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      return;
+    }
     const target = event.target.closest("button");
     if (!target || target.disabled) return;
+    if (target.dataset.stSelectGroup !== undefined) {
+      selectGridGroup(target.dataset.stSelectGroup);
+      return;
+    }
     if (target.dataset.stStep) {
       const [role, step] = target.dataset.stStep.split(":");
       edit((p) => {
@@ -954,10 +992,17 @@ export function initStudio() {
         case "st-play":
           await play();
           break;
-        case "st-preload-retry":
-          void preload.retry();
+        case "st-preload-retry": {
+          const restore = document.activeElement === target;
+          const job = preload.retry();
           observeContext();
+          await job;
+          if (!disposed && restore && document.activeElement === document.body)
+            (preload.isReady() ? $("play") : target).focus({
+              preventScroll: true,
+            });
           break;
+        }
         case "st-pause":
           engine.pause();
           renderStatus();
@@ -965,9 +1010,6 @@ export function initStudio() {
         case "st-stop":
           engine.rewind();
           renderStatus();
-          break;
-        case "st-dismiss":
-          $("desktop").hidden = true;
           break;
         case "st-demo":
           if (!confirmReplacement("demoConfirm")) break;

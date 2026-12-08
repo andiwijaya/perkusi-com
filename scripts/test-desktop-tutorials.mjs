@@ -111,7 +111,7 @@ async function jump(page, step, keyboard = false) {
   const visible = await page.locator("#" + id).evaluate((el) => {
     const box = el.getBoundingClientRect();
     const bar = document.querySelector(
-      ".ps-controls,.st-transport,.bb-transport",
+      ".ps-controls,.st-dock,.bb-transport",
     );
     const style = getComputedStyle(bar);
     const followsBar = !!(

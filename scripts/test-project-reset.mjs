@@ -300,6 +300,10 @@ async function protectedData(page, seed, before, tool) {
       assert.equal(after[key], before[key], "Protected data changed: " + key);
 }
 async function confirmAction(page, selector, title, accept, immediateTitle) {
+  const options = page
+    .locator("#st-pattern-actions:not([open])")
+    .filter({ has: page.locator(selector) });
+  if (await options.count()) await options.locator("summary").click();
   const event = page.waitForEvent("dialog", { timeout: 5000 });
   const action = immediateTitle
     ? page.evaluate(
@@ -413,6 +417,8 @@ async function journey(tool, locale, width) {
         await d.dismiss();
       };
       page.on("dialog", rejectDialog);
+      const options = page.locator("#st-pattern-actions:not([open]) > summary");
+      if (await options.isVisible()) await options.click();
       await page.locator("#st-new").click();
       page.off("dialog", rejectDialog);
       assert.equal(

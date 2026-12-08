@@ -304,6 +304,10 @@ async function perform(page, action, title, accept = true) {
     delete: "#st-delete-pattern",
     demo: "#st-demo",
   }[action];
+  const options = page
+    .locator("#st-pattern-actions:not([open])")
+    .filter({ has: page.locator(selector) });
+  if (await options.count()) await options.locator("summary").click();
   const event = page.waitForEvent("dialog");
   const clicked = page.locator(selector).click();
   const dialog = await event;

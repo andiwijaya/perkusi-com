@@ -78,7 +78,7 @@ const stepTargets = {
     4: ["ps-controls", "tutorial.controls"],
   },
   studio: {
-    1: ["st-patterns", "tutorial.studio.prepare"],
+    1: ["st-sounds", "tutorial.studio.prepare"],
     2: ["st-controls", "tutorial.studio.setTempo"],
     3: ["st-grid-practice", "tutorial.studio.tryGrid"],
     4: ["st-controls", "tutorial.controls"],

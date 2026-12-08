@@ -1,7 +1,13 @@
 import "./draft-notice.css";
 import { projectMessages } from "./messages.js";
 
-export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
+export function createDraftNotice(
+  root,
+  saveId,
+  projectStatus,
+  returnToDraft,
+  separateHost,
+) {
   const saveButton = document.getElementById(saveId);
   const saveActions = saveButton.parentElement;
   const statusParent = projectStatus.parentElement;
@@ -61,6 +67,10 @@ export function createDraftNotice(root, saveId, projectStatus, returnToDraft) {
     },
     show(code) {
       issue = code;
+      if (separateHost) {
+        const host = code === "separateDraft" ? separateHost : root;
+        if (notice.parentElement !== host) host.append(notice);
+      }
       actions.append(back);
       back.hidden = code !== "separateDraft";
       notice.hidden = false;

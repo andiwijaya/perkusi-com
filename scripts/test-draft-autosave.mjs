@@ -261,6 +261,13 @@ function record(name, result, details) {
   console.log(`${result} ${name}${probe ? ` ${JSON.stringify(details)}` : ""}`);
 }
 
+async function showStudioStep(page, step) {
+  const group = page.locator(
+    `[data-st-select-group="${Math.floor(step / 4)}"]`,
+  );
+  if (await group.isVisible()) await group.click();
+}
+
 async function inputRecovery(tool, locale, width, last, exit) {
   await scenario(tool, locale, width, async ({ open, seed, initial, key }) => {
     const page = await open();
@@ -275,6 +282,7 @@ async function inputRecovery(tool, locale, width, last, exit) {
       await page.locator("#project-bars").selectOption("4");
       expected.export.bars = 4;
     } else {
+      await showStudioStep(page, 4);
       await page.locator('[data-st-step="snare:4"]').click();
       expected.patterns[1].steps.snare[4] = 1;
       await page.locator("#st-swing").fill("0.33");
@@ -514,6 +522,7 @@ async function conflictingEdit(tool, locale, width) {
     const copy = structuredClone(initial);
     copy.title = "Separate edit from older tab";
     if (tool === "studio") {
+      await showStudioStep(older, 4);
       copy.patterns[1].steps.snare[4] = 1;
       copy.playback = { mode: "pattern" };
     } else copy.tracks.find((track) => track.role === "kick").enabled = false;
@@ -736,6 +745,7 @@ async function reopenConflictCopy(
     tool === "studio" ? '[data-st-step="snare:6"]' : '[data-role="snare"]';
   const beat = editor.locator(beatSelector);
   if (tool === "studio") {
+    await showStudioStep(editor, 6);
     const pattern = unsavedCopy.patterns.find(
       ({ id }) => id === unsavedCopy.activePattern,
     );
@@ -1279,6 +1289,7 @@ async function controlRecovery(tool, exit) {
       await page.locator(selector).click();
       expected.tracks.find((track) => track.role === "kick").enabled = false;
     } else {
+      await showStudioStep(page, 4);
       await page.locator(selector).click();
       assert.equal(
         await page.locator(selector).getAttribute("aria-pressed"),

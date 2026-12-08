@@ -12,7 +12,8 @@ import { initGuitarPanel } from "./guitar-panel.js";
 const copy = {
   id: {
     title: "Loop pola & Bilah",
-    projectTooLarge: "File proyek kosong atau melebihi batas ukuran. Proyek dengan bagian lagu mendukung hingga 256 KiB dan proyek lain hingga 64 KiB.",
+    projectTooLarge:
+      "File proyek kosong atau melebihi batas ukuran. Proyek dengan bagian lagu mendukung hingga 256 KiB dan proyek lain hingga 64 KiB.",
     help: "Ketuk nada untuk memilih, lalu isi 16 langkah di bawahnya. Loop Beatbox berulang setiap dua birama pada 96 BPM. Dalam Mode Lagu, WAV mencakup semua bagian dari awal sampai akhir.",
     identity:
       "Nusantara Fusion: perkusi tangan dan warna metal sintetis orisinal, terinspirasi musik Indonesia masa kini. Bilah adalah sampler metal bernada D minor. Bukan rekaman tradisional atau klaim laras gamelan autentik.",
@@ -37,7 +38,8 @@ const copy = {
   },
   en: {
     title: "Pattern loops & Bilah",
-    projectTooLarge: "The project file is empty or exceeds its size limit. Projects with song sections support up to 256 KiB and other projects up to 64 KiB.",
+    projectTooLarge:
+      "The project file is empty or exceeds its size limit. Projects with song sections support up to 256 KiB and other projects up to 64 KiB.",
     help: "Pick a note, then fill the 16 steps below. Beatbox loops repeat every two bars at 96 BPM. In Song Mode the WAV includes every section from start to finish.",
     identity:
       "Nusantara Fusion: original synthetic hand percussion and metallic colors, inspired by contemporary Indonesian music. Bilah is a D minor struck-metal sampler. These are not traditional recordings or an authentic gamelan tuning claim.",
@@ -72,9 +74,11 @@ export function initCompositionPanel({
   guitarNotices,
 }) {
   const panel = document.createElement("section");
-  panel.className = "composition-panel st-panel";
+  panel.id = "st-instruments";
+  panel.className = "composition-panel st-panel tutorial-destination";
+  panel.tabIndex = -1;
   panel.innerHTML = `<h2 data-v3-copy="title"></h2><p data-v3-copy="help"></p><p data-v3-copy="identity"></p><div class="v3-note-picks"></div><label><span data-v3-copy="velocity"></span><input id="v3-velocity" type="range" min="0.1" max="1" step="0.1" value="0.7"></label><div class="v3-note-grid" role="group"></div><div class="v3-instrument-mix"></div><p data-v3-scope></p><div class="v3-clips"></div>`;
-  root.querySelector(".st-grid-scroll").after(panel);
+  root.querySelector(".st-pattern-links").after(panel);
   const life = new AbortController();
   let pitch = "d4";
   const locale = () => (document.documentElement.lang === "en" ? "en" : "id");

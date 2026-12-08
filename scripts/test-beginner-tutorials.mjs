@@ -132,6 +132,13 @@ function watch(page) {
     if (message.type() === "error") evidence.errors.push(message.text());
   });
 }
+async function switchLanguage(page, locale) {
+  const language = page.locator(`[data-locale="${locale}"]`);
+  const openMenu = !(await language.isVisible());
+  if (openMenu) await page.locator(".menu-toggle").click();
+  await language.click();
+  if (openMenu) await page.locator(".menu-toggle").click();
+}
 async function guidedJump(page, step) {
   if (!(await page.locator("#tutorial").evaluate((el) => el.open)))
     await page.locator("#tutorial summary").tap();
@@ -208,7 +215,7 @@ try {
             window.__tutorialMain = document.querySelector("main");
           });
           const other = locale === "id" ? "en" : "id";
-          await page.locator(`[data-locale="${other}"]`).click();
+          await switchLanguage(page, other);
           assert.equal(await page.locator("html").getAttribute("lang"), other);
           assert.notEqual(await summary.innerText(), beforeTitle);
           assert.equal(await guide.getAttribute("open"), "");
@@ -222,7 +229,7 @@ try {
               await guide.locator('[data-route="studio"]').getAttribute("href"),
               pagePath("studio", other),
             );
-          await page.locator(`[data-locale="${locale}"]`).click();
+          await switchLanguage(page, locale);
           await summary.focus();
           await page.keyboard.press("Enter");
           assert.equal(await guide.getAttribute("open"), null);
@@ -344,7 +351,7 @@ try {
           const firstImage = figures.first().locator("img");
           const alt = await firstImage.getAttribute("alt");
           const other = locale === "id" ? "en" : "id";
-          await page.locator(`[data-locale="${other}"]`).click();
+          await switchLanguage(page, other);
           assert.equal(
             await guide.getByRole("searchbox", { name: label(other) }).count(),
             1,
@@ -468,7 +475,7 @@ try {
   }
   for (const locale of ["id", "en"]) {
     const flowContext = await newContext({
-      viewport: { width: 390, height: 844 },
+      viewport: { width: 360, height: 800 },
       isMobile: true,
       hasTouch: true,
     });
@@ -485,6 +492,15 @@ try {
           null,
           { timeout: 60000 },
         );
+        const play = await flow.locator("#st-play").boundingBox();
+        assert(play && play.y >= 0 && play.y + play.height <= 800);
+        assert(!(await flow.locator("#st-preload").isVisible()));
+        assert.equal(
+          await flow.locator(".st-grid thead [data-st-head]:visible").count(),
+          4,
+        );
+        await flow.locator('.st-session a[href="#tutorial"]').tap();
+        await flow.locator("#tutorial[open]").waitFor();
         await guidedJump(flow, 1);
         await flow.locator("#st-kit").selectOption("ruang");
         await backToStep(flow, 1);
@@ -501,8 +517,12 @@ try {
           snare: [5, 13],
           "closed-hat": [1, 3, 5, 7, 9, 11, 13, 15],
         })) {
-          for (const col of columns)
+          for (const col of columns) {
+            await flow
+              .locator(`[data-st-select-group="${Math.floor((col - 1) / 4)}"]`)
+              .tap();
             await flow.locator(`[data-st-step="${role}:${col - 1}"]`).tap();
+          }
         }
         assert.equal(
           await flow.locator('[data-st-step][aria-pressed="true"]').count(),

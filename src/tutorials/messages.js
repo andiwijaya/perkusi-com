@@ -157,8 +157,8 @@ export const tutorialPairs = {
     "On the keyboard, use 1 → 2 → 1 → 2. Small numbers on pads are keyboard keys; the four boxes above show the practice counts.",
   ],
   "tutorial.studio.prepare": [
-    "Ke pilihan pola dan kit",
-    "Go to pattern and kit controls",
+    "Ke pilihan kit suara",
+    "Go to sound kit controls",
   ],
   "tutorial.studio.setTempo": [
     "Atur tempo di alat",
@@ -181,8 +181,8 @@ export const tutorialPairs = {
     "Keep the beat example open while editing",
   ],
   "tutorial.studio.practiceHint": [
-    "Gunakan Ruang, 100 BPM, Swing 0. Pada tiap baris, nyalakan nomor kolom berikut. Geser grid ke samping untuk mencapai kolom 16; nama suara tetap terlihat di kiri.",
-    "Use Ruang, 100 BPM and Swing 0. In each row, turn on these column numbers. Scroll the grid sideways to reach column 16; sound names stay visible on the left.",
+    "Gunakan Ruang, 100 BPM dan Swing 0. Pada tiap baris, nyalakan nomor kolom berikut. Di HP, ketuk kelompok seperti 13–16 di atas grid untuk berpindah langkah.",
+    "Use Ruang, 100 BPM and Swing 0. In each row, turn on these column numbers. On a phone, tap a group such as 13–16 above the grid to reach those steps.",
   ],
   "tutorial.studio.afterGrid": [
     "Lanjut: putar dan susun rantai",
@@ -326,8 +326,8 @@ export const tutorialPairs = {
   ],
   "tutorial.studio.step2Title": ["Atur tempo awal", "Set a starting tempo"],
   "tutorial.studio.step2": [
-    "Isi “Tempo” dengan 100 BPM dan biarkan Swing di 0. BPM adalah kecepatan ketukan; angka lebih kecil membuat irama lebih lambat. Di layar HP, geser grid ke samping untuk melihat kolom 1 sampai 16.",
-    "Set “Tempo” to 100 BPM and leave Swing at 0. BPM is the beat speed; a smaller number makes the rhythm slower. On a phone, scroll the grid sideways to see columns 1 through 16.",
+    "Isi tempo di bar Putar dengan 100 BPM dan biarkan Swing di Mixer pada 0. BPM adalah kecepatan ketukan; angka lebih kecil membuat irama lebih lambat. Di HP, pilih kelompok langkah di atas grid.",
+    "Set the tempo next to Play to 100 BPM and leave Swing in the Mixer at 0. BPM is the beat speed; a smaller number makes the rhythm slower. On a phone, choose a step group above the grid.",
   ],
   "tutorial.studio.step3Title": [
     "Isi tiga baris drum berikut",

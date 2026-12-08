@@ -1,30 +1,20 @@
 const pairs = {
-  eyebrow: ["RHYTHM STUDIO / 02", "RHYTHM STUDIO / 02"],
-  title: ["Setiap ketukan, pilihanmu.", "Every beat, your call."],
-  intro: [
-    "Pola kecil. Kemungkinan besar. Susun, mainkan, lalu bawa pulang iramamu.",
-    "Small patterns. Big possibilities. Build, play, and take your rhythm with you.",
-  ],
-  quick: ["Mulai cepat", "Quick start"],
-  step1: ["Pilih demo atau ketuk kotak.", "Choose a demo or tap the grid."],
-  step2: [
-    "Putar, lalu atur suara dan tempo.",
-    "Play, then shape the mix and tempo.",
-  ],
-  step3: [
-    "Susun rantai. Simpan dan unduh WAV.",
-    "Build a chain. Save and download WAV.",
-  ],
-  desktop: [
-    "Studio lebih nyaman di laptop. Semua kontrol tetap tersedia di sini; geser grid untuk melihat langkah lain.",
-    "Studio works best on a laptop. All controls work here; scroll the grid to reach more steps.",
-  ],
-  dismiss: ["Tutup saran laptop", "Dismiss desktop suggestion"],
+  transport: ["Kontrol pemutaran", "Playback controls"],
+  navigation: ["Navigasi Studio", "Studio navigation"],
+  arrange: ["Susun", "Arrange"],
+  project: ["Proyek", "Project"],
+  instrument: ["Instrumen", "Instrument"],
+  stepGroups: ["Kelompok langkah", "Step groups"],
+  patternActions: ["Opsi pola", "Pattern options"],
+  padsShort: ["Pad langsung", "Live pads"],
+  demoShort: ["Demo", "Demos"],
+  credits: ["Info & kredit", "Info & credits"],
+  helpShort: ["Bantuan", "Help"],
   play: ["Putar", "Play"],
   pause: ["Jeda", "Pause"],
   stop: ["Kembali ke awal", "Return to start"],
+  stopShort: ["Awal", "Start"],
   demo: ["Muat demo", "Load demo"],
-  activeProject: ["Proyek aktif", "Active project"],
   cublakOrigin: [
     "Tembang dolanan masyarakat Jawa",
     "Traditional Javanese play song",
@@ -75,10 +65,6 @@ const pairs = {
   redo: ["Ulangi", "Redo"],
   sequencer: ["Sequencer 16 langkah", "16-step sequencer"],
   step: ["Langkah", "Step"],
-  gridHint: [
-    "Satu pola = satu bar 4/4. Geser grid di layar kecil. Panah menavigasi kotak; Enter/Spasi mengubah ketukan.",
-    "One pattern = one 4/4 bar. Scroll on small screens. Arrow keys move between cells; Enter/Space toggles a hit.",
-  ],
   pads: ["Pad dimainkan langsung", "Play the pads"],
   padsHint: [
     "1-8: drum; A/S: Kendhang; D/F/G: bass; H/J/K: gitar. Saat fokus di area pad, Z/X/C/V/B: Bilah. Pintasan aktif saat tidak mengetik. Pad tidak merekam, mengubah pola, atau mengganti nada pilihan editor.",
