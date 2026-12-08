@@ -1,7 +1,10 @@
 import { secondsPerBeat } from "./transport.js";
 import { contextLoadQueue } from "./load-queue.js";
 
-export function validatePack(pack, { maxOneShotSeconds = 2 } = {}) {
+export function validatePack(
+  pack,
+  { maxOneShotSeconds = 2, maxStems = 8 } = {},
+) {
   // Explicit delivery profile, never inferred from project data. Existing
   // Studio/Beatbox callers keep the original two-second one-shot contract.
   if (
@@ -20,7 +23,14 @@ export function validatePack(pack, { maxOneShotSeconds = 2 } = {}) {
     pack.bars > 8
   )
     throw new Error("Invalid loop geometry");
-  if (!Array.isArray(pack.stems) || !pack.stems.length || pack.stems.length > 8)
+  if (
+    !Number.isInteger(maxStems) ||
+    maxStems < 1 ||
+    maxStems > 16 ||
+    !Array.isArray(pack.stems) ||
+    !pack.stems.length ||
+    pack.stems.length > maxStems
+  )
     throw new Error("Invalid stem count");
   const ids = new Set();
   for (const stem of pack.stems) {
@@ -89,12 +99,13 @@ export class SampleBank {
       validateCandidate = () => {},
       prepareBuffer = null,
       maxOneShotSeconds = 2,
+      maxStems = 8,
       timers = {
         setTimeout: (...args) => globalThis.setTimeout(...args),
         clearTimeout: (...args) => globalThis.clearTimeout(...args),
       },
     } = options;
-    this.pack = validatePack(pack, { maxOneShotSeconds });
+    this.pack = validatePack(pack, { maxOneShotSeconds, maxStems });
     this.fetcher = fetcher;
     this.timeoutMs = totalTimeoutMs;
     this.legacyDeadline =

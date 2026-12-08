@@ -10,9 +10,9 @@ import {
   kendhangUsed,
 } from "./kendhang.js";
 import { BASS_PITCHES, BASS_CREDITS, bassUsed } from "./bass.js";
-import { GUITAR_PITCHES, GUITAR_CREDITS, guitarUsed } from "./guitar.js";
+import { guitarUsed } from "./guitar.js";
 import {
-  electricGuitarPitches,
+  guitarPitchesForCredits,
   harmonyCredits,
   studioPitches,
   validatePitchedStep,
@@ -250,7 +250,9 @@ export function validateComposition(v, catalog) {
       throw new ProjectError("unknownPack");
     validateMix(v.bass);
   }
-  if (Object.hasOwn(v, "guitar")) {
+  const hasGuitar = Object.hasOwn(v, "guitar");
+  let guitarPitches;
+  if (hasGuitar) {
     object(v.guitar, [
       "id",
       "version",
@@ -260,14 +262,11 @@ export function validateComposition(v, catalog) {
       "mute",
       "solo",
     ]);
+    guitarPitches = guitarPitchesForCredits(v.guitar.credits);
     if (
       v.guitar.id !== "nylon-guitar-short" ||
       v.guitar.version !== "1.0.0" ||
-      ![
-        GUITAR_CREDITS,
-        harmonyCredits.guitar,
-        harmonyCredits.electricGuitar,
-      ].includes(v.guitar.credits)
+      !guitarPitches
     )
       throw new ProjectError("unknownPack");
     validateMix(v.guitar);
@@ -283,7 +282,7 @@ export function validateComposition(v, catalog) {
       ...(v.loopScope === "pattern-v1" ? ["clips"] : []),
       ...(Object.hasOwn(v, "kendhang") ? ["kendhang"] : []),
       ...(Object.hasOwn(v, "bass") ? ["bassNotes"] : []),
-      ...(Object.hasOwn(v, "guitar") ? ["guitarNotes"] : []),
+      ...(hasGuitar ? ["guitarNotes"] : []),
     ]);
     if (Object.hasOwn(v, "bass")) {
       if (!Array.isArray(p.bassNotes) || p.bassNotes.length !== 16)
@@ -298,19 +297,11 @@ export function validateComposition(v, catalog) {
               : BASS_PITCHES,
           );
     }
-    if (Object.hasOwn(v, "guitar")) {
+    if (hasGuitar) {
       if (!Array.isArray(p.guitarNotes) || p.guitarNotes.length !== 16)
         throw new ProjectError("invalidProject");
-      const pitches =
-        v.guitar.credits === GUITAR_CREDITS
-          ? GUITAR_PITCHES
-          : studioPitches("guitar");
-      const allowed =
-        v.guitar.credits === harmonyCredits.electricGuitar
-          ? [...pitches, ...electricGuitarPitches]
-          : pitches;
       for (const n of p.guitarNotes)
-        if (n !== null) validatePitchedStep(n, "guitar", allowed);
+        if (n !== null) validatePitchedStep(n, "guitar", guitarPitches);
     }
     if (Object.hasOwn(v, "kendhang")) {
       object(p.kendhang, KENDHANG_STROKES);

@@ -1,4 +1,5 @@
 import { ProjectError } from "./schema.js";
+import { GUITAR_CREDITS, GUITAR_PITCHES } from "./guitar.js";
 // The roots are the original FreePats recordings distributed with Studio.
 // Each additional pitch explicitly identifies its sample and semitone offset.
 const tuning = {
@@ -49,22 +50,74 @@ const electricTuning = {
   "a4-bend": ["electric-a4-bend", 0],
   "e5-bend": ["electric-e5-bend", 0],
 };
+const extendedNylonTuning = {
+  "nylon-e2": ["nylon-e2", 0],
+  "nylon-f2": ["nylon-e2", 1],
+  "nylon-f#2": ["nylon-e2", 2],
+  "nylon-g2": ["nylon-e2", 3],
+  "nylon-d4": ["nylon-e4", -2],
+  "nylon-d#4": ["nylon-e4", -1],
+  "nylon-e4": ["nylon-e4", 0],
+  "nylon-f4": ["nylon-e4", 1],
+  "nylon-f#4": ["nylon-e4", 2],
+  "nylon-g4": ["nylon-e4", 3],
+  "nylon-g#4": ["nylon-a4", -1],
+  "nylon-a4": ["nylon-a4", 0],
+  "nylon-a#4": ["nylon-a4", 1],
+  "nylon-b4": ["nylon-a4", 2],
+  "nylon-c5": ["nylon-d5", -2],
+  "nylon-c#5": ["nylon-d5", -1],
+  "nylon-d5": ["nylon-d5", 0],
+  "nylon-d#5": ["nylon-d5", 1],
+  "nylon-e5": ["nylon-d5", 2],
+  "nylon-f5": ["nylon-d5", 3],
+};
 export const electricGuitarPitches = Object.freeze(Object.keys(electricTuning));
+export const extendedNylonPitches = Object.freeze(
+  Object.keys(extendedNylonTuning),
+);
 export const studioPitches = (family) => Object.keys(tuning[family]);
 const tunedPitch = (family, pitch) =>
   tuning[family]?.[pitch] ??
-  (family === "guitar" ? electricTuning[pitch] : undefined);
+  (family === "guitar"
+    ? (electricTuning[pitch] ?? extendedNylonTuning[pitch])
+    : undefined);
 export const samplePitch = (family, pitch) =>
   tunedPitch(family, pitch)?.[0] ?? pitch;
 export const pitchRate = (family, pitch) =>
   2 ** ((tunedPitch(family, pitch)?.[1] ?? 0) / 12);
 const nylonCredits =
   "Nylon guitar: Roberto / FreePats, 2019-06-18, CC0-1.0. https://freepats.zenvoid.org/Guitar/acoustic-guitar.html . Short B2/E3/G3 recordings; additional pitches are transposed at playback, with note gates and same-pitch retrigger fades.";
+const electricCredits =
+  "Electric guitar: FreePats FSBS Electric Guitar Clean #2 (Jazz), 2026-08-07, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html . Three short electric samples, transposed notes, and two prepared bend-and-vibrato articulations.";
+const extendedNylonCredits =
+  "Spanish classical guitar: Roberto / FreePats, 2019-06-18, CC0-1.0. https://freepats.zenvoid.org/Guitar/acoustic-guitar.html . Seven short nylon notes, with E2/E4/A4/D5 providing extra bass and melody samples. Additional pitches are transposed at playback.";
 export const harmonyCredits = {
   guitar: nylonCredits,
-  electricGuitar: `${nylonCredits} Electric guitar: FreePats FSBS Electric Guitar Clean #2 (Jazz), 2026-08-07, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html . Three short electric samples, transposed notes, and two prepared bend-and-vibrato articulations.`,
+  electricGuitar: `${nylonCredits} ${electricCredits}`,
+  classicalGuitar: extendedNylonCredits,
+  expandedGuitar: `${extendedNylonCredits} ${electricCredits}`,
   bass: "Bass Guitar YR: Andrea Biasior / FreePats, 2019-09-30, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html . Short E1/G1/B1 recordings; additional pitches are transposed at playback with monophonic note gates.",
 };
+const baseGuitarPitches = studioPitches("guitar");
+const guitarPitchSets = new Map([
+  [GUITAR_CREDITS, GUITAR_PITCHES],
+  [harmonyCredits.guitar, baseGuitarPitches],
+  [
+    harmonyCredits.electricGuitar,
+    [...baseGuitarPitches, ...electricGuitarPitches],
+  ],
+  [
+    harmonyCredits.classicalGuitar,
+    [...baseGuitarPitches, ...extendedNylonPitches],
+  ],
+  [
+    harmonyCredits.expandedGuitar,
+    [...baseGuitarPitches, ...extendedNylonPitches, ...electricGuitarPitches],
+  ],
+]);
+export const guitarPitchesForCredits = (credits) =>
+  guitarPitchSets.get(credits);
 export const notePitches = (note) =>
   note ? (note.pitches ?? [note.pitch]) : [];
 export function guitarVoices(note) {

@@ -39,6 +39,7 @@ import {
   hilalGrooveDemoId,
   jazzMasterDemoId,
   kendangMasterDemoId,
+  magicStringDemoId,
   pepperJuiceDemoId,
   studioDemos,
   studioDemoWhatsAppHref,
@@ -58,6 +59,7 @@ import { goyangSenjaDemo } from "./demos/goyang-senja.js";
 import { hilalGrooveDemo } from "./demos/hilal-groove.js";
 import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
+import { magicStringDemo } from "./demos/magic-string.js";
 import { pepperJuiceDemo } from "./demos/pepper-juice.js";
 import { velvetVoltageDemo } from "./demos/velvet-voltage.js";
 import { initLivePads } from "./live-pads.js";
@@ -102,6 +104,7 @@ const demoProjects = {
   [hilalGrooveDemoId]: hilalGrooveDemo,
   [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
+  [magicStringDemoId]: magicStringDemo,
   [pepperJuiceDemoId]: pepperJuiceDemo,
   [velvetVoltageDemoId]: velvetVoltageDemo,
 };

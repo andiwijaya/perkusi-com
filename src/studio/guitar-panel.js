@@ -1,5 +1,6 @@
 import {
   electricGuitarPitches,
+  extendedNylonPitches,
   studioPitches,
   harmonyCredits,
   notePitches,
@@ -8,7 +9,9 @@ const copy = {
   id: {
     title: "Gitar nylon",
     electricTitle: "Gitar nylon & elektrik",
-    electricPitch: "Nada gitar elektrik",
+    extraPitch: "Nada gitar tambahan",
+    nylonGroup: "Gitar nylon",
+    electricGroup: "Gitar elektrik",
     choosePitch: "Pilih nada",
     scope:
       "Pilih nada lalu ketuk langkah pada pola {pattern}. Aktifkan Akor untuk menambah atau melepas nada satu per satu. Durasi dihitung dalam langkah hingga sampel berakhir. Nada tambahan memakai transposisi sampel FreePats.",
@@ -28,11 +31,14 @@ const copy = {
     source: "Sumber FreePats — Nylon Guitar",
     electricSource: "Sumber FreePats — FSBS Electric Guitar",
     electricProvenance: "Asal, perubahan & hash sampel elektrik",
+    classicalProvenance: "Asal, perubahan & hash nada nylon tambahan",
   },
   en: {
     title: "Nylon guitar",
     electricTitle: "Nylon & electric guitar",
-    electricPitch: "Electric guitar pitch",
+    extraPitch: "Additional guitar pitches",
+    nylonGroup: "Nylon guitar",
+    electricGroup: "Electric guitar",
     choosePitch: "Choose a pitch",
     scope:
       "Choose a pitch and tap a step in pattern {pattern}. Enable Chords to add or remove individual pitches. Duration is in steps, up to the end of the sample. Additional pitches transpose the FreePats recordings.",
@@ -52,10 +58,12 @@ const copy = {
     source: "FreePats source — Nylon Guitar",
     electricSource: "FreePats source — FSBS Electric Guitar",
     electricProvenance: "Electric sample sources, edits & hashes",
+    classicalProvenance: "Additional nylon sample sources, edits & hashes",
   },
 };
 const pitchLabel = (id) =>
   id
+    .replace(/^nylon-/, "")
     .replace(/^[a-g]/, (letter) => letter.toUpperCase())
     .replace("-bend", " Bend")
     .replace("#", "♯");
@@ -71,12 +79,17 @@ export function initGuitarPanel({
     life = new AbortController();
   let pitch = "b2";
   section.className = "guitar-section kendhang-section";
-  section.innerHTML = `<h3 data-g-title></h3><p data-g-scope></p><div class="v3-note-picks" data-g-picks></div><label><span data-g-copy="electricPitch"></span><select data-g-electric-pitch><option value="" data-g-copy="choosePitch" disabled></option></select></label><label><span data-g-copy="velocity"></span><input data-g-velocity type="range" min="0.1" max="1" step="0.1" value="0.7"></label><label><span data-g-copy="length"></span><select data-g-duration><option value="0" data-g-copy="natural"></option>${[1, 2, 4, 8, 16].map((n) => "<option>" + n + "</option>").join("")}</select></label><label><input type="checkbox" data-g-chord><span data-g-copy="chord"></span></label><div class="v3-note-grid" data-g-grid role="group"></div><p data-g-copy="mix"></p><div class="v3-mix" data-g-mix></div><details><summary data-g-copy="credits"></summary><p data-g-credits></p><ul data-g-links></ul></details>`;
+  section.innerHTML = `<h3 data-g-title></h3><p data-g-scope></p><div class="v3-note-picks" data-g-picks></div><label><span data-g-copy="extraPitch"></span><select data-g-extra-pitch><option value="" data-g-copy="choosePitch" disabled></option><optgroup data-g-nylon></optgroup><optgroup data-g-electric></optgroup></select></label><label><span data-g-copy="velocity"></span><input data-g-velocity type="range" min="0.1" max="1" step="0.1" value="0.7"></label><label><span data-g-copy="length"></span><select data-g-duration><option value="0" data-g-copy="natural"></option>${[1, 2, 4, 8, 16].map((n) => "<option>" + n + "</option>").join("")}</select></label><label><input type="checkbox" data-g-chord><span data-g-copy="chord"></span></label><div class="v3-note-grid" data-g-grid role="group"></div><p data-g-copy="mix"></p><div class="v3-mix" data-g-mix></div><details><summary data-g-copy="credits"></summary><p data-g-credits></p><ul data-g-links></ul></details>`;
   after.after(section);
   const on = (el, event, fn) =>
     el.addEventListener(event, fn, { signal: life.signal });
-  const electricPicker = section.querySelector("[data-g-electric-pitch]");
-  electricPicker.append(
+  const extraPicker = section.querySelector("[data-g-extra-pitch]");
+  const nylonGroup = extraPicker.querySelector("[data-g-nylon]");
+  const electricGroup = extraPicker.querySelector("[data-g-electric]");
+  nylonGroup.append(
+    ...extendedNylonPitches.map((id) => new Option(pitchLabel(id), id)),
+  );
+  electricGroup.append(
     ...electricGuitarPitches.map((id) => new Option(pitchLabel(id), id)),
   );
   function choosePitch(id) {
@@ -87,7 +100,7 @@ export function initGuitarPanel({
     });
     update();
   }
-  on(electricPicker, "change", () => choosePitch(electricPicker.value));
+  on(extraPicker, "change", () => choosePitch(extraPicker.value));
   for (const id of studioPitches("guitar")) {
     const b = document.createElement("button");
     b.type = "button";
@@ -111,11 +124,6 @@ export function initGuitarPanel({
           section.querySelector("[data-g-velocity]").value,
         );
         const length = duration ? { duration } : {};
-        p.guitar.credits =
-          electricGuitarPitches.includes(pitch) ||
-          p.guitar.credits === harmonyCredits.electricGuitar
-            ? harmonyCredits.electricGuitar
-            : harmonyCredits.guitar;
         const previous = a.guitarNotes[i];
         const previousPitches = notePitches(previous);
         if (section.querySelector("[data-g-chord]").checked) {
@@ -131,6 +139,16 @@ export function initGuitarPanel({
               ? null
               : { pitch, velocity, ...length };
         }
+        const used = new Set(
+          p.patterns.flatMap((bar) => bar.guitarNotes.flatMap(notePitches)),
+        );
+        const electric = electricGuitarPitches.some((id) => used.has(id));
+        const classical = extendedNylonPitches.some((id) => used.has(id));
+        if (electric && classical)
+          p.guitar.credits = harmonyCredits.expandedGuitar;
+        else if (electric) p.guitar.credits = harmonyCredits.electricGuitar;
+        else if (classical) p.guitar.credits = harmonyCredits.classicalGuitar;
+        else p.guitar.credits = harmonyCredits.guitar;
       });
       update();
     });
@@ -172,15 +190,27 @@ export function initGuitarPanel({
       a = p.patterns.find((a) => a.id === p.activePattern),
       c = copy[document.documentElement.lang === "en" ? "en" : "id"];
     const selectingElectric = electricGuitarPitches.includes(pitch);
+    const selectingNylon = extendedNylonPitches.includes(pitch);
     const showElectric =
-      selectingElectric || p.guitar.credits === harmonyCredits.electricGuitar;
+      selectingElectric ||
+      p.guitar.credits === harmonyCredits.electricGuitar ||
+      p.guitar.credits === harmonyCredits.expandedGuitar;
+    const showExtendedNylon =
+      selectingNylon ||
+      p.guitar.credits === harmonyCredits.classicalGuitar ||
+      p.guitar.credits === harmonyCredits.expandedGuitar;
     const title = showElectric ? c.electricTitle : c.title;
     section.querySelector("[data-g-title]").textContent = title;
-    section.querySelector("[data-g-credits]").textContent = showElectric
-      ? harmonyCredits.electricGuitar
-      : harmonyCredits.guitar;
-    electricPicker.value = selectingElectric ? pitch : "";
-    electricPicker.disabled = locked();
+    let credits = harmonyCredits.guitar;
+    if (showElectric && showExtendedNylon)
+      credits = harmonyCredits.expandedGuitar;
+    else if (showElectric) credits = harmonyCredits.electricGuitar;
+    else if (showExtendedNylon) credits = harmonyCredits.classicalGuitar;
+    section.querySelector("[data-g-credits]").textContent = credits;
+    extraPicker.value = selectingElectric || selectingNylon ? pitch : "";
+    extraPicker.disabled = locked();
+    nylonGroup.label = c.nylonGroup;
+    electricGroup.label = c.electricGroup;
     section
       .querySelectorAll("[data-g-copy]")
       .forEach((el) => (el.textContent = c[el.dataset.gCopy]));

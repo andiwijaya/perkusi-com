@@ -1,0 +1,67 @@
+{
+  "id": "magic-string-nylon",
+  "title": "FreePats Spanish classical guitar",
+  "author": "Roberto / FreePats",
+  "source": "https://freepats.zenvoid.org/Guitar/acoustic-guitar.html",
+  "sourceCommit": "6f4eb1b092acc88f5448cea1a0001bd07b971af8",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "processing": "Trim to the attack, average channels, resample to 48 kHz, add two short room reflections, fade the edges, peak-scale to 0.79, and quantize to PCM16.",
+  "assets": [
+    {
+      "id": "nylon-e2",
+      "assetPath": "audio/nylon-e2.wav",
+      "sha256": "41b2b0a48ce50d0738d4f66c9819f5971e419b538df7eb9842ff082447123745",
+      "bytes": 170924,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 85440,
+      "durationSeconds": 1.78,
+      "gainTrim": 0.52,
+      "licenseId": "CC0-1.0",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E2.flac",
+      "sourceSha256": "18ce73f4243991132901b47efe3affa155c1b934d838cf02a29df5c62c8706a8"
+    },
+    {
+      "id": "nylon-e4",
+      "assetPath": "audio/nylon-e4.wav",
+      "sha256": "c46f21a8d0536bd35e8eed6607f6369319294ca61bb64d853b92dfce48fb8a29",
+      "bytes": 170924,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 85440,
+      "durationSeconds": 1.78,
+      "gainTrim": 0.58,
+      "licenseId": "CC0-1.0",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E4.flac",
+      "sourceSha256": "b8882fbba2b6a9d0cbae02867be4273aa8f0fddd00bc6f3d993dff6c77997246"
+    },
+    {
+      "id": "nylon-a4",
+      "assetPath": "audio/nylon-a4.wav",
+      "sha256": "4abaf9a018c20bbc1dd843e4261d9d1bf6e846a28230f1fb8048e2302c971a87",
+      "bytes": 165164,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 82560,
+      "durationSeconds": 1.72,
+      "gainTrim": 0.44,
+      "licenseId": "CC0-1.0",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A4.flac",
+      "sourceSha256": "bac918520eb26172cd734e79df9c53fc206e5aab60884583dd7d9ab5b17d16d1"
+    },
+    {
+      "id": "nylon-d5",
+      "assetPath": "audio/nylon-d5.wav",
+      "sha256": "b2938be3382cb3f3f3ceea22058d4649ef10b33d5dfffcb7971922b4b6a9e092",
+      "bytes": 121004,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 60480,
+      "durationSeconds": 1.26,
+      "gainTrim": 0.55,
+      "licenseId": "CC0-1.0",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/D5.flac",
+      "sourceSha256": "611132fb0b34979c9681a7a4d826a12f36dd678447e83e5689837e4c2e11221d"
+    }
+  ]
+}

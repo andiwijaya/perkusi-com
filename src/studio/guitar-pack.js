@@ -1,9 +1,12 @@
 import manifest from "../../internal/guitar-short/manifest.json";
 import electricManifest from "../../internal/velvet-guitar/manifest.json";
+import classicalManifest from "../../internal/magic-string/manifest.json";
 import guitarLicense from "../../internal/guitar-short/LICENSE.txt?url&no-inline";
 import provenance from "../../internal/guitar-short/manifest.json?url&no-inline";
 import electricProvenance from "../../internal/velvet-guitar/manifest.json?url&no-inline";
+import classicalProvenance from "../../internal/magic-string/manifest.json?url&no-inline";
 import { validatePack } from "../audio/sample-bank.js";
+import { STUDIO_GUITAR_MAX_STEMS } from "../project/guitar.js";
 const urls = import.meta.glob("../../internal/guitar-short/audio/*.wav", {
   eager: true,
   query: "?url",
@@ -11,6 +14,14 @@ const urls = import.meta.glob("../../internal/guitar-short/audio/*.wav", {
 });
 const electricUrls = import.meta.glob(
   "../../internal/velvet-guitar/audio/*.wav",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
+const classicalUrls = import.meta.glob(
+  "../../internal/magic-string/audio/*.wav",
   {
     eager: true,
     query: "?url",
@@ -26,6 +37,7 @@ export const studioGuitarNotices = {
   ...guitarNotices,
   electricSource: electricManifest.source,
   electricProvenance,
+  classicalProvenance,
 };
 export function guitarPack() {
   return validatePack({
@@ -45,15 +57,22 @@ export function guitarPack() {
 }
 export function studioGuitarPack() {
   const acoustic = guitarPack();
-  return validatePack({
-    ...acoustic,
-    id: "studio-guitars",
-    stems: [
-      ...acoustic.stems,
-      ...electricManifest.assets.map((asset) => ({
-        ...asset,
-        url: electricUrls["../../internal/velvet-guitar/" + asset.assetPath],
-      })),
-    ],
-  });
+  return validatePack(
+    {
+      ...acoustic,
+      id: "studio-guitars",
+      stems: [
+        ...acoustic.stems,
+        ...electricManifest.assets.map((asset) => ({
+          ...asset,
+          url: electricUrls["../../internal/velvet-guitar/" + asset.assetPath],
+        })),
+        ...classicalManifest.assets.map((asset) => ({
+          ...asset,
+          url: classicalUrls["../../internal/magic-string/" + asset.assetPath],
+        })),
+      ],
+    },
+    { maxStems: STUDIO_GUITAR_MAX_STEMS },
+  );
 }

@@ -1,5 +1,6 @@
 import {
-  electricGuitarPitches,
+  guitarPitchesForCredits,
+  harmonyCredits,
   studioPitches,
   samplePitch,
   pitchRate,
@@ -32,7 +33,7 @@ import {
   kendhangUsed,
 } from "../project/kendhang.js";
 import { bassUsed } from "../project/bass.js";
-import { guitarUsed } from "../project/guitar.js";
+import { guitarUsed, STUDIO_GUITAR_MAX_STEMS } from "../project/guitar.js";
 
 // All loops occupy the full arrangement, at their original 96 BPM. Their native
 // two-bar phase continues across pattern boundaries. No time stretch or repitch.
@@ -171,7 +172,10 @@ export class CompositionBanks {
       ? new SampleBank(options.bassPack(), options)
       : null;
     this.guitar = options.guitarPack
-      ? new SampleBank(options.guitarPack(), options)
+      ? new SampleBank(options.guitarPack(), {
+          ...options,
+          maxStems: STUDIO_GUITAR_MAX_STEMS,
+        })
       : null;
     this.banks = [
       ...this.loops,
@@ -661,8 +665,7 @@ export class CompositionPlayback {
       (family === "kendhang" && !KENDHANG_STROKES.includes(pitch)) ||
       (family === "bass" && !studioPitches("bass").includes(pitch)) ||
       (family === "guitar" &&
-        !studioPitches("guitar").includes(pitch) &&
-        !electricGuitarPitches.includes(pitch))
+        !guitarPitchesForCredits(harmonyCredits.expandedGuitar).includes(pitch))
     )
       throw new Error("Unknown pad");
     const e = this.engine;

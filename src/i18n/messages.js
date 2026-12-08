@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.magic-string.title": ["Magic String", "Magic String"],
+  "studioDemo.magic-string.copy": [
+    "Solo gitar klasik nylon dengan bass petik, arpeggio, dan harmoni jazz.",
+    "Solo classical nylon guitar with a thumb-picked bass line, arpeggios, and jazz harmony.",
+  ],
   "studioDemo.velvet-voltage.title": ["Velvet Voltage", "Velvet Voltage"],
   "studioDemo.velvet-voltage.copy": [
     "Solo gitar elektrik bernuansa jazz fusion, dengan bend, frase kromatis, dan groove bass.",

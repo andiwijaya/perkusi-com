@@ -10,7 +10,9 @@ export const goyangSenjaDemoId = "goyang-senja";
 export const dentumFajarDemoId = "dentum-fajar";
 export const hilalGrooveDemoId = "hilal-groove";
 export const velvetVoltageDemoId = "velvet-voltage";
+export const magicStringDemoId = "magic-string";
 export const studioDemos = [
+  magicStringDemoId,
   velvetVoltageDemoId,
   hilalGrooveDemoId,
   dentumFajarDemoId,
