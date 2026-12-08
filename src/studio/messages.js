@@ -48,6 +48,11 @@ const pairs = {
   ruang: ["Ruang · hangat & organik", "Ruang · warm & organic"],
   "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
   "jazz-club": ["Drum Jazz", "Jazz drums"],
+  "suling-tamborin": ["Suling dan tamborin", "Suling and tambourine"],
+  sulingOrigin: [
+    "Nada suling Sunda dipotong dan ditala dari rekaman lamuk. Sampel tamborin berasal dari dfeltch.",
+    "Individual Sundanese flute notes are cut and tuned from lamuk’s recording. The tambourine sample is by dfeltch.",
+  ],
   jazzOrigin: [
     "Sampel ride, snare brush, dan drum akustik diolah dari rekaman CC0.",
     "Ride, brushed snare and acoustic drum samples are edited from CC0 recordings.",

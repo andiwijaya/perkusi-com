@@ -204,6 +204,11 @@ const pairs = {
   "studioDemo.open": ["Buka demo", "Open demo"],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.goyang-senja.title": ["Goyang Senja", "Goyang Senja"],
+  "studioDemo.goyang-senja.copy": [
+    "Dangdut klasik 102 BPM dengan suling Sunda dan duet kendang-bass.",
+    "Classic-style dangdut at 102 BPM with Sundanese flute and a kendang–bass duet.",
+  ],
   "studioDemo.pepper-juice.title": ["Pepper Juice", "Pepper Juice"],
   "studioDemo.pepper-juice.copy": [
     "Funk-rock dengan riff bass elektrik, lompatan oktaf, dan drum rapat.",

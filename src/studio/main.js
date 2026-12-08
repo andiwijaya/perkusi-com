@@ -34,14 +34,16 @@ import { messages } from "../i18n/messages.js";
 import {
   baliGrooveDemoId,
   cublakDemoId,
+  goyangSenjaDemoId,
   jazzMasterDemoId,
   kendangMasterDemoId,
   pepperJuiceDemoId,
   studioDemos,
 } from "./demos.js";
-import { baliKit, jazzKit } from "../project/studio-registry.js";
+import { baliKit, jazzKit, sulingKit } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
 import { baliGrooveDemo } from "./demos/bali-groove.js";
+import { goyangSenjaDemo } from "./demos/goyang-senja.js";
 import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
 import { pepperJuiceDemo } from "./demos/pepper-juice.js";
@@ -82,6 +84,7 @@ import {
 const demoProjects = {
   [baliGrooveDemoId]: baliGrooveDemo,
   [cublakDemoId]: () => cublakDemo,
+  [goyangSenjaDemoId]: goyangSenjaDemo,
   [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
   [pepperJuiceDemoId]: pepperJuiceDemo,
@@ -463,6 +466,7 @@ export function initStudio() {
     $("cublak-credit").hidden = p.title !== cublakDemo.title;
     $("bali-credit").hidden = kit.id !== baliKit.id;
     $("jazz-credit").hidden = kit.id !== jazzKit.id;
+    $("suling-credit").hidden = kit.id !== sulingKit.id;
     text(
       root.querySelector("[data-st-kit-heading]"),
       kit.credits ? c[kit.id] : "Drum",

@@ -6,6 +6,7 @@ import {
   baliKit,
   compositionRegistry,
   jazzKit,
+  sulingKit,
 } from "../project/studio-registry.js";
 validateStudioCatalog(manifest);
 export const studioCatalog = compositionRegistry;
@@ -15,6 +16,7 @@ const assets = import.meta.glob(
     "../../internal/v3-sounds/audio/*.wav",
     "../../internal/bali-groove/audio/*.wav",
     "../../internal/jazz-master/audio/*.wav",
+    "../../internal/goyang-senja/audio/*.wav",
   ],
   { eager: true, query: "?url", import: "default" },
 );
@@ -22,6 +24,7 @@ const kitDirectories = {
   fusion: "v3-sounds",
   [baliKit.id]: "bali-groove",
   [jazzKit.id]: "jazz-master",
+  [sulingKit.id]: "goyang-senja",
 };
 export function instrumentPack() {
   return validatePack({
