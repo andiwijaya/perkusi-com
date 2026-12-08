@@ -48,6 +48,11 @@ const pairs = {
   ruang: ["Ruang · hangat & organik", "Ruang · warm & organic"],
   "gamelan-bali": ["Gamelan Bali", "Balinese gamelan"],
   "jazz-club": ["Drum Jazz", "Jazz drums"],
+  "drum-gamelan": ["Drum & Gamelan", "Drums & Gamelan"],
+  drumGamelanOrigin: [
+    "Sampel drum diolah dengan reverb bergate. Gangsa dan gong Bwana Kumala ditala untuk lagu ini.",
+    "The drum kit uses gated reverb. The Bwana Kumala gangsa and gong are tuned for this song.",
+  ],
   "suling-tamborin": ["Suling dan tamborin", "Suling and tambourine"],
   sulingOrigin: [
     "Nada suling Sunda dipotong dan ditala dari rekaman lamuk. Sampel tamborin berasal dari dfeltch.",

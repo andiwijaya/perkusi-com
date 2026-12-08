@@ -1,0 +1,95 @@
+{
+  "id": "drum-gamelan",
+  "name": "Drum & Gamelan",
+  "credits": "Perkusi.com original snare synthesis, jannevse (brush), soneproject (kick, hi-hat, crash and tom), and Chris Polcyn (Bwana Kumala gamelan). CC0 sources and edits.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceRecipe": "scripts/make-dentum-fajar-kit.py",
+  "assets": {
+    "snare": {
+      "id": "snare",
+      "label": "Room Snare",
+      "assetPath": "audio/room-snare.wav",
+      "sha256": "aaf1c0838e7a7b7916125ffeabb4711c2138bb45dd595f6e764408116c5756e4",
+      "bytes": 31724,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 15840,
+      "durationSeconds": 0.33,
+      "gainTrim": 0.27,
+      "licenseId": "CC0-1.0",
+      "sources": [
+        "internal/studio-kits/audio/arus-snare.wav",
+        "internal/jazz-master/audio/jazz-brush.wav"
+      ],
+      "processing": "Layer synthesized snare and recorded brush, then mix in a short gated room."
+    },
+    "highTom": {
+      "id": "clap",
+      "label": "Rack Tom",
+      "assetPath": "audio/rack-tom.wav",
+      "sha256": "4581ad97b4dc3de9a5da21d50174fd238b951e258c46f40e5a37030de1c4bd90",
+      "bytes": 40364,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 20160,
+      "durationSeconds": 0.42,
+      "gainTrim": 0.25,
+      "licenseId": "CC0-1.0",
+      "sources": [
+        "internal/jazz-master/audio/jazz-tom.wav"
+      ],
+      "processing": "Resample 4:5 for higher pitch and add gated room."
+    },
+    "floorTom": {
+      "id": "tom",
+      "label": "Floor Tom",
+      "assetPath": "audio/floor-tom.wav",
+      "sha256": "93b4103b2bb7b383881297b07771000d056792a804900fa51a5f8c8579445133",
+      "bytes": 53804,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 26880,
+      "durationSeconds": 0.56,
+      "gainTrim": 0.28,
+      "licenseId": "CC0-1.0",
+      "sources": [
+        "internal/jazz-master/audio/jazz-tom.wav"
+      ],
+      "processing": "Resample 5:4 for lower pitch and add gated room."
+    },
+    "gangsa": {
+      "id": "rim",
+      "label": "Gangsa A",
+      "assetPath": "audio/gangsa-a.wav",
+      "sha256": "7009f930b9e180c4e5c51c36e1728dd6c743d386a17b82e4eacf40f434fb11d7",
+      "bytes": 30552,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 15254,
+      "durationSeconds": 0.31779166666666664,
+      "gainTrim": 0.185,
+      "licenseId": "CC0-1.0",
+      "sources": [
+        "internal/bali-groove/audio/bali-gangsa-3.wav"
+      ],
+      "processing": "Resample 44:45 to align the main partial with A5."
+    },
+    "gong": {
+      "id": "shaker",
+      "label": "Gong D",
+      "assetPath": "audio/gong-d.wav",
+      "sha256": "ae28424a4a9390a2c8577525f2b9f02506b7072e0c77e88f31b7dbd113690db3",
+      "bytes": 181804,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 90880,
+      "durationSeconds": 1.8933333333333333,
+      "gainTrim": 0.2,
+      "licenseId": "CC0-1.0",
+      "sources": [
+        "internal/bali-groove/audio/bali-gong.wav"
+      ],
+      "processing": "Resample 71:75 to align the main partial with D2."
+    }
+  }
+}

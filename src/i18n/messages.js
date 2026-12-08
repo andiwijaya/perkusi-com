@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.dentum-fajar.title": ["Dentum Fajar", "Dentum Fajar"],
+  "studioDemo.dentum-fajar.copy": [
+    "Prog-rock 118 BPM dengan fill tom besar, bass elektrik, dan sahutan kendang serta gamelan.",
+    "118 BPM prog rock with big tom fills, electric bass, and calls between kendang and gamelan.",
+  ],
   "studioDemo.goyang-senja.title": ["Goyang Senja", "Goyang Senja"],
   "studioDemo.goyang-senja.copy": [
     "Dangdut klasik 102 BPM dengan suling Sunda dan duet kendang-bass.",

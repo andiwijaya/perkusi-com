@@ -5,6 +5,7 @@ import { validateStudioCatalog } from "../audio/studio-catalog.js";
 import {
   baliKit,
   compositionRegistry,
+  drumGamelanKit,
   jazzKit,
   sulingKit,
 } from "../project/studio-registry.js";
@@ -17,6 +18,7 @@ const assets = import.meta.glob(
     "../../internal/bali-groove/audio/*.wav",
     "../../internal/jazz-master/audio/*.wav",
     "../../internal/goyang-senja/audio/*.wav",
+    "../../internal/dentum-fajar/audio/*.wav",
   ],
   { eager: true, query: "?url", import: "default" },
 );
@@ -25,6 +27,7 @@ const kitDirectories = {
   [baliKit.id]: "bali-groove",
   [jazzKit.id]: "jazz-master",
   [sulingKit.id]: "goyang-senja",
+  [drumGamelanKit.id]: "dentum-fajar",
 };
 export function instrumentPack() {
   return validatePack({
@@ -59,7 +62,7 @@ export function studioPack(variant = 1) {
       ...a,
       id: a.id,
       variant,
-      url: assets[`../../internal/${directory}/${a.assetPath}`],
+      url: assets[`../../internal/${a.directory ?? directory}/${a.assetPath}`],
     })),
   });
 }

@@ -3,10 +3,35 @@ import v3 from "../../internal/v3-sounds/manifest.json" with { type: "json" };
 import baliKit from "../../internal/bali-groove/manifest.json" with { type: "json" };
 import jazzKit from "../../internal/jazz-master/manifest.json" with { type: "json" };
 import sulingKit from "../../internal/goyang-senja/manifest.json" with { type: "json" };
+import roomDrums from "../../internal/dentum-fajar/manifest.json" with { type: "json" };
+
+const [kick, , hat, , crash] = jazzKit.assets;
+const { snare, highTom, floorTom, gangsa, gong } = roomDrums.assets;
+export const drumGamelanKit = {
+  ...roomDrums,
+  assets: [
+    { ...kick, directory: "jazz-master", gainTrim: 0.22 },
+    snare,
+    { ...hat, directory: "jazz-master" },
+    { ...crash, id: "open-hat", directory: "jazz-master" },
+    highTom,
+    floorTom,
+    gangsa,
+    gong,
+  ],
+};
+
 export { baliKit, jazzKit, sulingKit };
 export const compositionRegistry = {
   ...manifest,
   kind: "studio",
   composition: true,
-  kits: [...manifest.kits, ...v3.kits, baliKit, jazzKit, sulingKit],
+  kits: [
+    ...manifest.kits,
+    ...v3.kits,
+    baliKit,
+    jazzKit,
+    sulingKit,
+    drumGamelanKit,
+  ],
 };

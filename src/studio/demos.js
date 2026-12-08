@@ -7,7 +7,9 @@ export const baliGrooveDemoId = "bali-groove";
 export const jazzMasterDemoId = "jazz-master";
 export const pepperJuiceDemoId = "pepper-juice";
 export const goyangSenjaDemoId = "goyang-senja";
+export const dentumFajarDemoId = "dentum-fajar";
 export const studioDemos = [
+  dentumFajarDemoId,
   goyangSenjaDemoId,
   pepperJuiceDemoId,
   jazzMasterDemoId,
