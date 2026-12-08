@@ -204,6 +204,11 @@ const pairs = {
   "studioDemo.open": ["Buka demo", "Open demo"],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.pepper-juice.title": ["Pepper Juice", "Pepper Juice"],
+  "studioDemo.pepper-juice.copy": [
+    "Funk-rock dengan riff bass elektrik, lompatan oktaf, dan drum rapat.",
+    "Funk rock with an electric bass riff, octave jumps, and tight drums.",
+  ],
   "studioDemo.jazz-master.title": ["Jazz Master", "Jazz Master"],
   "studioDemo.jazz-master.copy": [
     "Walking bass, akor gitar nilon, dan swing dengan ride serta snare brush.",

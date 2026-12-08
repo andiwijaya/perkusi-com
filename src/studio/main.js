@@ -36,6 +36,7 @@ import {
   cublakDemoId,
   jazzMasterDemoId,
   kendangMasterDemoId,
+  pepperJuiceDemoId,
   studioDemos,
 } from "./demos.js";
 import { baliKit, jazzKit } from "../project/studio-registry.js";
@@ -43,6 +44,7 @@ import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: 
 import { baliGrooveDemo } from "./demos/bali-groove.js";
 import { jazzMasterDemo } from "./demos/jazz-master.js";
 import { kendangMasterDemo } from "./demos/kendang-master.js";
+import { pepperJuiceDemo } from "./demos/pepper-juice.js";
 import { initLivePads } from "./live-pads.js";
 import { renderPreparedAudio } from "./preload.js";
 import { createScorePreload } from "./score-preload.js";
@@ -82,6 +84,7 @@ const demoProjects = {
   [cublakDemoId]: () => cublakDemo,
   [jazzMasterDemoId]: jazzMasterDemo,
   [kendangMasterDemoId]: kendangMasterDemo,
+  [pepperJuiceDemoId]: pepperJuiceDemo,
 };
 
 function demoProject(id) {
