@@ -16,7 +16,7 @@ import {
   dholakSitarKit,
   drumGamelanKit,
 } from "../src/project/studio-registry.js";
-import { songChain } from "../src/project/studio-song.js";
+import { songChain, songPosition } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
 test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass after export", () => {
@@ -27,7 +27,7 @@ test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass af
   assert.equal(project.pack.id, dholakSitarKit.id);
   assert.equal(project.timing.bpm, 124);
   assert.equal(project.timing.swing, 0.085);
-  assert.equal(songChain(project).length, 40);
+  assert.equal(songChain(project).length, 48);
   assert.equal(project.song.loop, false);
   assert(project.bass.volume > project.guitar.volume);
   const patterns = new Map(project.patterns.map((bar) => [bar.id, bar]));
@@ -69,20 +69,28 @@ test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass af
     }
   }
 
-  const exchange = project.song.sections.find(
-    ({ name }) => name === "Sahutan Gendang",
-  );
-  assert.deepEqual(exchange.patterns, ["solo-dholak", "solo-mridangam"]);
-  assert.equal(exchange.repeat, 2);
-  for (const id of exchange.patterns) {
+  const solo = project.song.sections.find(({ name }) => name === "Solo Suling");
+  assert.equal(solo.patterns.length * solo.repeat, 16);
+  assert.equal(new Set(solo.patterns).size, 6);
+  assert.equal(songPosition(project.song, 20).name, "Solo Suling");
+  assert.equal(songPosition(project.song, 36).name, "Reff Kembali");
+  for (const id of new Set(solo.patterns)) {
     const bar = patterns.get(id);
-    assert(bar.steps.kick.some(Boolean));
-    assert(bar.steps["closed-hat"].some(Boolean));
-    for (const role of STUDIO_ROLES.slice(4)) {
+    const percussion = STUDIO_ROLES.slice(0, 3)
+      .flatMap((role) => bar.steps[role])
+      .filter(Boolean);
+    assert(percussion.length >= 1 && percussion.length <= 2);
+    assert(percussion.every((hit) => hit <= 0.24));
+    for (const role of STUDIO_ROLES.slice(3)) {
       assert(bar.steps[role].every((hit) => hit === 0));
     }
-    assert(bar.guitarNotes.every((note) => note === null));
-    assert(bar.bassNotes.every((note) => note === null));
+    const melody = bar.guitarNotes.filter(Boolean);
+    assert(melody.every(({ pitch }) => pitch.startsWith("bansuri-")));
+    assert(melody.some(({ duration }) => duration >= 7));
+    assert.equal(bar.bassNotes.filter(Boolean).length, 1);
+    assert(
+      bar.bassNotes[0].duration >= 12 && bar.bassNotes[0].velocity <= 0.33,
+    );
   }
   project.guitar.credits = harmonyCredits.classicalGuitar;
   assert.throws(() => serializeProject(project, compositionRegistry), {

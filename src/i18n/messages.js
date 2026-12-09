@@ -211,8 +211,8 @@ const pairs = {
   "studioDemo.next": ["Berikutnya", "Next"],
   "studioDemo.chennai-ceria.title": ["Chennai Ceria", "Chennai Ceria"],
   "studioDemo.chennai-ceria.copy": [
-    "Suling bansuri membawa melodi Bollywood, diiringi sitar, gitar nilon, tabuhan gendang yang santai, dan bass elektrik.",
-    "Bansuri flute leads a Bollywood-inspired tune with sitar, nylon guitar, relaxed hand drums, and electric bass.",
+    "Melodi Bollywood dengan solo suling bansuri 16 bar, diiringi bass elektrik dan tabuhan gendang yang lembut.",
+    "A Bollywood-inspired melody with a 16-bar bansuri solo over soft electric bass and hand drums.",
   ],
   "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
   "studioDemo.ngarak-rame.copy": [

@@ -10,7 +10,7 @@ import { dholakSitarKit } from "../../project/studio-registry.js";
 
 const drumRoles = ["kick", "snare", "closed-hat", "open-hat"];
 const sitarRoles = { d: "clap", e: "tom", f: "rim", a: "shaker" };
-const strokes = { X: 0.99, x: 0.72, g: 0.42, "-": 0 };
+const strokes = { X: 0.99, x: 0.72, g: 0.42, p: 0.24, "-": 0 };
 const bass = {
   d: [
     [0, "d2", 8],
@@ -37,14 +37,11 @@ const bass = {
     [10, "e2", 3],
     [14, "a2", 2],
   ],
-  softB: [
-    [0, "b1", 9],
-    [11, "d2", 4],
-  ],
-  softA: [
-    [0, "a1", 8],
-    [10, "e2", 4],
-  ],
+  softB: [[0, "b1", 12, 0.32]],
+  softG: [[0, "g1", 13, 0.33]],
+  softE: [[0, "e2", 12, 0.3]],
+  softA: [[0, "a1", 12, 0.3]],
+  softD: [[0, "d2", 13, 0.32]],
   last: [[0, "d2", 12]],
 };
 
@@ -67,24 +64,6 @@ const chart = [
       [12, "b4", 4, 0.77],
     ],
     guitar: [[0, "nylon-d4", 3]],
-  },
-  {
-    id: "opening-reply",
-    name: "Gendang Masuk",
-    drums: [
-      "X--- ---- --x- ----",
-      "---- ---- X--- ----",
-      "---- --g- ---- --x-",
-      "---- ---- ---- x---",
-    ],
-    bass: "a",
-    sitar: "---- A--- ---- -ea-",
-    flute: [
-      [0, "a4", 8, 0.9],
-      [9, "e4", 4, 0.79],
-      [13, "f#4", 3, 0.83],
-    ],
-    guitar: [[8, "nylon-c#5", 2]],
   },
   {
     id: "verse-b",
@@ -248,77 +227,75 @@ const chart = [
     guitar: [[14, "nylon-c#5", 2]],
   },
   {
-    id: "dream-b",
-    name: "Jeda Melodi B Minor",
-    drums: [
-      "x--- ---- ---- ----",
-      "---- ---- g--- ----",
-      "---- ---- ---- --g-",
-    ],
+    id: "solo-b",
+    name: "Solo Suling: Naik Perlahan",
+    drums: ["p--- ---- ---- ----", "---- ---- p--- ----"],
     bass: "softB",
-    sitar: "F--- ---- a--- --f-",
     flute: [
-      [1, "d5", 7, 0.88],
-      [8, "b4", 5, 0.84],
-      [13, "f#4", 3, 0.77],
+      [0, "f#4", 5, 0.81],
+      [5, "a4", 2, 0.76],
+      [7, "b4", 8, 0.9],
     ],
-    guitar: [[0, "nylon-b4", 3]],
   },
   {
-    id: "dream-a",
-    name: "Gendang Ambil Alih",
+    id: "solo-g",
+    name: "Solo Suling: Menahan Nada",
     drums: [
-      "x--- ---- --x- ----",
-      "---- ---- x--- ----",
-      "---- --g- ---- --x-",
-      "---- ---- ---- x---",
+      "p--- ---- ---- ----",
+      "---- ---- ---- ----",
+      "---- ---- ---- p---",
     ],
+    bass: "softG",
+    flute: [
+      [1, "b4", 4, 0.81],
+      [5, "d5", 9, 0.94],
+    ],
+  },
+  {
+    id: "solo-e",
+    name: "Solo Suling: Nada Tinggi",
+    drums: [
+      "p--- ---- ---- ----",
+      "---- ---- ---- ----",
+      "---- ---- p--- ----",
+    ],
+    bass: "softE",
+    flute: [
+      [0, "g4", 5, 0.82],
+      [5, "b4", 3, 0.84],
+      [8, "e5", 7, 0.93],
+    ],
+  },
+  {
+    id: "solo-a",
+    name: "Solo Suling: Turun Lembut",
+    drums: ["p--- ---- ---- ----", "---- ---- p--- ----"],
     bass: "softA",
-    sitar: "---- E--- a--- ----",
     flute: [
-      [0, "e5", 6, 0.88],
-      [6, "c#5", 4, 0.85],
-      [10, "a4", 5, 0.83],
-    ],
-    guitar: [[15, "nylon-e4", 2]],
-  },
-  {
-    id: "solo-dholak",
-    name: "Dholak Bertanya",
-    drums: [
-      "X--- --x- ---- ----",
-      "---- ---- X--- x---",
-      "---- ---- ---- --g-",
+      [0, "c#5", 5, 0.87],
+      [5, "b4", 2, 0.75],
+      [7, "a4", 8, 0.86],
     ],
   },
   {
-    id: "solo-mridangam",
-    name: "Mridangam Menjawab",
-    drums: [
-      "x--- ---- ---- ----",
-      "---- ---- x--- ----",
-      "---- X-x- --x- --X-",
-    ],
-  },
-  {
-    id: "finale",
-    name: "Reff Terakhir",
-    drums: [
-      "X--- --x- --x- --g-",
-      "---- ---- X--- ----",
-      "---- x--- ---- --x-",
-      "---- x--- ---- x---",
-    ],
-    bass: "d",
-    sitar: "D--- --f- --a- -efd",
+    id: "solo-d",
+    name: "Solo Suling: Jawaban di D",
+    drums: ["p--- ---- ---- ----"],
+    bass: "softD",
     flute: [
-      [0, "f#4", 4, 0.9],
-      [4, "a4", 4, 0.89],
-      [8, "d5", 8, 0.96],
+      [0, "a4", 9, 0.88],
+      [10, "f#4", 4, 0.79],
+      [14, "e4", 2, 0.74],
     ],
-    guitar: [
-      [7, "nylon-f#4", 3],
-      [14, "nylon-a4", 2],
+  },
+  {
+    id: "solo-resolve",
+    name: "Solo Suling: Kembali ke D",
+    drums: ["p--- ---- ---- ----"],
+    bass: "softD",
+    flute: [
+      [1, "e4", 3, 0.76],
+      [4, "d4", 11, 0.85],
     ],
   },
   {
@@ -388,11 +365,16 @@ export function chennaiCeriaDemo() {
       pattern.steps[sitarRoles[note.toLowerCase()]][step] =
         note === note.toUpperCase() ? 0.91 : 0.62;
     }
-    for (const [step, pitch, duration] of bass[bar.bass] ?? []) {
+    for (const [
+      step,
+      pitch,
+      duration,
+      velocity = duration >= 8 ? 0.93 : 0.77,
+    ] of bass[bar.bass] ?? []) {
       pattern.bassNotes[step] = {
         pitch,
         duration,
-        velocity: duration >= 8 ? 0.93 : 0.77,
+        velocity,
       };
     }
     for (const [step, pitch, duration, velocity] of bar.flute ?? []) {
@@ -422,25 +404,37 @@ export function chennaiCeriaDemo() {
     sections: [
       {
         name: "Pembuka",
-        patterns: ["opening-call", "opening-reply", "verse-g", "verse-a"],
+        patterns: ["opening-call", "solo-a", "verse-g", "verse-a"],
         repeat: 1,
       },
       { name: "Bait", patterns: verse, repeat: 2 },
       { name: "Reff Bollywood", patterns: hook, repeat: 2 },
       {
-        name: "Jembatan Melodi",
-        patterns: ["dream-b", "verse-g", "verse-e", "dream-a"],
+        name: "Solo Suling",
+        patterns: [
+          "solo-b",
+          "solo-g",
+          "solo-e",
+          "solo-a",
+          "solo-d",
+          "solo-g",
+          "solo-b",
+          "solo-a",
+          "solo-b",
+          "solo-g",
+          "solo-e",
+          "solo-a",
+          "solo-d",
+          "solo-e",
+          "solo-a",
+          "solo-resolve",
+        ],
         repeat: 1,
-      },
-      {
-        name: "Sahutan Gendang",
-        patterns: ["solo-dholak", "solo-mridangam"],
-        repeat: 2,
       },
       { name: "Reff Kembali", patterns: hook, repeat: 2 },
       {
         name: "Penutup",
-        patterns: ["finale", "hook-g", "hook-a", "closing-hit"],
+        patterns: ["hook-d", "hook-g", "hook-a", "closing-hit"],
         repeat: 1,
       },
     ],
