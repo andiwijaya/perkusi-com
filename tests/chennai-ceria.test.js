@@ -19,13 +19,13 @@ import {
 import { songChain, songPosition } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
-test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass after export", () => {
+test("Chennai Ceria keeps its brisk bansuri and sitar exchange with light accompaniment after export", () => {
   const project = parseProject(
     serializeProject(chennaiCeriaDemo(), compositionRegistry),
     compositionRegistry,
   );
   assert.equal(project.pack.id, dholakSitarKit.id);
-  assert.equal(project.timing.bpm, 124);
+  assert.equal(project.timing.bpm, 132);
   assert.equal(project.timing.swing, 0.085);
   assert.equal(songChain(project).length, 48);
   assert.equal(project.song.loop, false);
@@ -34,9 +34,18 @@ test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass af
   const refrain = patterns.get("hook-d");
   assert.deepEqual(
     refrain.guitarNotes.filter(Boolean).map(({ pitch }) => pitch),
-    ["bansuri-f#4", "bansuri-a4", "bansuri-b4", "bansuri-a4", "nylon-f#4"],
+    [
+      "bansuri-f#4",
+      "bansuri-a4",
+      "bansuri-b4",
+      "bansuri-a4",
+      "nylon-f#4",
+      "bansuri-e4",
+      "bansuri-f#4",
+      "bansuri-a4",
+    ],
   );
-  assert(refrain.guitarNotes[9].duration >= 5);
+  assert.equal(refrain.guitarNotes[2].duration, 2);
   assert.match(project.guitar.credits, /Ninad_P.*CC0/);
   assert(refrain.steps.rim[14] > 0);
   assert.deepEqual(
@@ -69,11 +78,17 @@ test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass af
     }
   }
 
-  const solo = project.song.sections.find(({ name }) => name === "Solo Suling");
+  const solo = project.song.sections.find(
+    ({ name }) => name === "Sahutan Suling & Sitar",
+  );
   assert.equal(solo.patterns.length * solo.repeat, 16);
   assert.equal(new Set(solo.patterns).size, 6);
-  assert.equal(songPosition(project.song, 20).name, "Solo Suling");
+  assert.equal(songPosition(project.song, 20).name, solo.name);
   assert.equal(songPosition(project.song, 36).name, "Reff Kembali");
+  const firstReply = patterns.get(solo.patterns[0]);
+  assert.equal(firstReply.guitarNotes[4].duration, 3);
+  assert(firstReply.steps.shaker[7] > 0);
+  assert(firstReply.steps.rim[8] > 0);
   for (const id of new Set(solo.patterns)) {
     const bar = patterns.get(id);
     const percussion = STUDIO_ROLES.slice(0, 3)
@@ -81,12 +96,15 @@ test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass af
       .filter(Boolean);
     assert(percussion.length >= 1 && percussion.length <= 2);
     assert(percussion.every((hit) => hit <= 0.24));
-    for (const role of STUDIO_ROLES.slice(3)) {
-      assert(bar.steps[role].every((hit) => hit === 0));
-    }
+    assert(bar.steps["open-hat"].every((hit) => hit === 0));
+    const sitar = STUDIO_ROLES.slice(4)
+      .flatMap((role) => bar.steps[role])
+      .filter(Boolean);
+    assert(sitar.length >= 3);
     const melody = bar.guitarNotes.filter(Boolean);
+    assert(melody.length >= 4);
     assert(melody.every(({ pitch }) => pitch.startsWith("bansuri-")));
-    assert(melody.some(({ duration }) => duration >= 7));
+    assert(melody.every(({ duration }) => duration <= 4));
     assert.equal(bar.bassNotes.filter(Boolean).length, 1);
     assert(
       bar.bassNotes[0].duration >= 12 && bar.bassNotes[0].velocity <= 0.33,

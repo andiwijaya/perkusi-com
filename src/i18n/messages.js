@@ -211,8 +211,8 @@ const pairs = {
   "studioDemo.next": ["Berikutnya", "Next"],
   "studioDemo.chennai-ceria.title": ["Chennai Ceria", "Chennai Ceria"],
   "studioDemo.chennai-ceria.copy": [
-    "Melodi Bollywood dengan solo suling bansuri 16 bar, diiringi bass elektrik dan tabuhan gendang yang lembut.",
-    "A Bollywood-inspired melody with a 16-bar bansuri solo over soft electric bass and hand drums.",
+    "Suling bansuri dan sitar saling sahut di 132 BPM, dengan bass elektrik dan tabuhan gendang yang ringan.",
+    "Bansuri and sitar trade lively phrases at 132 BPM over electric bass and light hand drums.",
   ],
   "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
   "studioDemo.ngarak-rame.copy": [
