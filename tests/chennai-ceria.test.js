@@ -13,7 +13,7 @@ import {
 import { songChain } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
-test("Chennai Ceria keeps its Bollywood refrain and percussion exchange after export", () => {
+test("Chennai Ceria keeps its laid-back drums, electric bass and Bollywood refrain after export", () => {
   const project = parseProject(
     serializeProject(chennaiCeriaDemo(), compositionRegistry),
     compositionRegistry,
@@ -23,6 +23,7 @@ test("Chennai Ceria keeps its Bollywood refrain and percussion exchange after ex
   assert.equal(project.timing.swing, 0.085);
   assert.equal(songChain(project).length, 40);
   assert.equal(project.song.loop, false);
+  assert(project.bass.volume > project.guitar.volume);
   const patterns = new Map(project.patterns.map((bar) => [bar.id, bar]));
   const refrain = patterns.get("hook-d");
   assert.deepEqual(
@@ -36,6 +37,29 @@ test("Chennai Ceria keeps its Bollywood refrain and percussion exchange after ex
       .patterns.map((id) => patterns.get(id).bassNotes[0].pitch),
     ["d2", "g1", "e2", "a1"],
   );
+  assert.deepEqual(
+    refrain.bassNotes
+      .filter(Boolean)
+      .map(({ pitch, duration }) => [pitch, duration]),
+    [
+      ["d2", 8],
+      ["a1", 3],
+      ["a2", 2],
+    ],
+  );
+
+  for (const { patterns: ids } of project.song.sections.slice(1, 3)) {
+    for (const id of ids) {
+      const { steps } = patterns.get(id);
+      assert.deepEqual(
+        steps.snare.flatMap((hit, step) => (hit > 0.9 ? [step] : [])),
+        [8],
+      );
+      for (const role of STUDIO_ROLES.slice(0, 3)) {
+        assert(steps[role].every((hit, step) => step % 2 === 0 || hit === 0));
+      }
+    }
+  }
 
   const exchange = project.song.sections.find(
     ({ name }) => name === "Sahutan Gendang",
