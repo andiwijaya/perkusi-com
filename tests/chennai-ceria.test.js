@@ -15,7 +15,7 @@ import {
 import { songChain, songPosition } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
-test("Chennai Ceria keeps its sitar lead and light accompaniment after export", () => {
+test("Chennai Ceria keeps the sitar and Bilah duet with light accompaniment after export", () => {
   const project = parseProject(
     serializeProject(chennaiCeriaDemo(), compositionRegistry),
     compositionRegistry,
@@ -26,11 +26,10 @@ test("Chennai Ceria keeps its sitar lead and light accompaniment after export", 
   assert.equal(songChain(project).length, 48);
   assert.equal(project.song.loop, false);
   assert.equal(project.guitar, undefined);
-  assert(
-    project.patterns.every((bar) => bar.notes.every((note) => note === null)),
-  );
   const patterns = new Map(project.patterns.map((bar) => [bar.id, bar]));
   const refrain = patterns.get("hook-d");
+  assert.equal(refrain.notes[7].pitch, "a4");
+  assert.equal(refrain.notes[13].pitch, "d4");
   assert.deepEqual(
     refrain.steps.shaker.flatMap((velocity, step) => (velocity ? [step] : [])),
     [0, 2],
@@ -67,22 +66,30 @@ test("Chennai Ceria keeps its sitar lead and light accompaniment after export", 
     }
   }
 
-  const solo = project.song.sections.find(({ name }) => name === "Solo Sitar");
+  const solo = project.song.sections.find(
+    ({ name }) => name === "Sitar & Bilah",
+  );
   assert.equal(solo.patterns.length * solo.repeat, 16);
   assert.equal(new Set(solo.patterns).size, 6);
   assert.equal(songPosition(project.song, 20).name, solo.name);
   assert.equal(songPosition(project.song, 36).name, "Reff Kembali");
   for (const id of new Set(solo.patterns)) {
     const bar = patterns.get(id);
+    const sitarRoles = STUDIO_ROLES.slice(4);
+    const bilahSteps = bar.notes.flatMap((note, step) => (note ? [step] : []));
+    assert.equal(bilahSteps.length, 3);
+    assert(
+      bilahSteps.every((step) =>
+        sitarRoles.every((role) => bar.steps[role][step] === 0),
+      ),
+    );
     const percussion = STUDIO_ROLES.slice(0, 3)
       .flatMap((role) => bar.steps[role])
       .filter(Boolean);
     assert(percussion.length >= 1 && percussion.length <= 2);
     assert(percussion.every((hit) => hit <= 0.24));
     assert(bar.steps["open-hat"].every((hit) => hit === 0));
-    const sitar = STUDIO_ROLES.slice(4)
-      .flatMap((role) => bar.steps[role])
-      .filter(Boolean);
+    const sitar = sitarRoles.flatMap((role) => bar.steps[role]).filter(Boolean);
     assert(sitar.length >= 7);
     assert.equal(bar.bassNotes.filter(Boolean).length, 1);
     assert(

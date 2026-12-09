@@ -211,8 +211,8 @@ const pairs = {
   "studioDemo.next": ["Berikutnya", "Next"],
   "studioDemo.chennai-ceria.title": ["Chennai Ceria", "Chennai Ceria"],
   "studioDemo.chennai-ceria.copy": [
-    "Melodi sitar yang lincah di 132 BPM, diiringi bass elektrik dan tabuhan gendang yang ringan.",
-    "A lively 132 BPM sitar lead over electric bass and light hand drums.",
+    "Sitar dan Bilah saling sahut di 132 BPM, dengan bass elektrik dan tabuhan gendang yang ringan.",
+    "Sitar and Bilah trade phrases at 132 BPM over electric bass and light hand drums.",
   ],
   "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
   "studioDemo.ngarak-rame.copy": [

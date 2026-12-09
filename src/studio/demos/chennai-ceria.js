@@ -43,6 +43,7 @@ const bass = {
 
 // Each group is one beat. The dholak marks a half-time backbeat on beat
 // three, with room for sustained bass notes and short mridangam replies.
+// Bilah answers the sitar between its attacks, using D, G and A to fit the harmony.
 const chart = [
   {
     id: "opening-call",
@@ -54,6 +55,7 @@ const chart = [
     ],
     bass: "d",
     sitar: "D--- -eF- A-a- -fE-",
+    bilah: [[4, "d4", 0.55]],
   },
   {
     id: "verse-b",
@@ -102,6 +104,7 @@ const chart = [
     ],
     bass: "a",
     sitar: "A--e --a- E--f -eA-",
+    bilah: [[12, "a4", 0.57]],
   },
   {
     id: "hook-d",
@@ -114,6 +117,10 @@ const chart = [
     ],
     bass: "d",
     sitar: "A-a- f-E- --F- D--e",
+    bilah: [
+      [7, "a4", 0.69],
+      [13, "d4", 0.6],
+    ],
   },
   {
     id: "hook-g",
@@ -126,6 +133,10 @@ const chart = [
     ],
     bass: "g",
     sitar: "D-a- A--- e-a- --D-",
+    bilah: [
+      [6, "g4", 0.72],
+      [12, "d4", 0.62],
+    ],
   },
   {
     id: "hook-e",
@@ -138,6 +149,10 @@ const chart = [
     ],
     bass: "e",
     sitar: "E-e- --a- A--e D-E-",
+    bilah: [
+      [4, "g4", 0.65],
+      [13, "d4", 0.59],
+    ],
   },
   {
     id: "hook-a",
@@ -150,6 +165,10 @@ const chart = [
     ],
     bass: "a",
     sitar: "A--- e-f- E--a --A-",
+    bilah: [
+      [10, "a4", 0.69],
+      [15, "d4", 0.55],
+    ],
   },
   {
     id: "solo-b",
@@ -157,6 +176,11 @@ const chart = [
     drums: ["p--- ---- ---- ----", "---- ---- p--- ----"],
     bass: "softB",
     sitar: "F-fa A--- f-d- -eF-",
+    bilah: [
+      [1, "d4", 0.6],
+      [7, "a4", 0.71],
+      [11, "d4", 0.62],
+    ],
   },
   {
     id: "solo-g",
@@ -168,6 +192,11 @@ const chart = [
     ],
     bass: "softG",
     sitar: "D--e A-a- --eD D---",
+    bilah: [
+      [2, "g4", 0.72],
+      [8, "d4", 0.64],
+      [14, "g4", 0.61],
+    ],
   },
   {
     id: "solo-e",
@@ -179,6 +208,11 @@ const chart = [
     ],
     bass: "softE",
     sitar: "E--- eaAe -eD- --E-",
+    bilah: [
+      [2, "g4", 0.7],
+      [8, "g4", 0.64],
+      [12, "d4", 0.59],
+    ],
   },
   {
     id: "solo-a",
@@ -186,6 +220,11 @@ const chart = [
     drums: ["p--- ---- ---- ----", "---- ---- p--- ----"],
     bass: "softA",
     sitar: "A-a- efE- A--- --ea",
+    bilah: [
+      [3, "a4", 0.67],
+      [10, "a4", 0.73],
+      [12, "d4", 0.55],
+    ],
   },
   {
     id: "solo-d",
@@ -193,6 +232,11 @@ const chart = [
     drums: ["p--- ---- ---- ----"],
     bass: "softD",
     sitar: "D-e- f-F- A--f e-D-",
+    bilah: [
+      [3, "d4", 0.62],
+      [9, "a4", 0.72],
+      [15, "d4", 0.61],
+    ],
   },
   {
     id: "solo-resolve",
@@ -200,6 +244,11 @@ const chart = [
     drums: ["p--- ---- ---- ----"],
     bass: "softD",
     sitar: "A--f E-e- F-ED D---",
+    bilah: [
+      [2, "a4", 0.65],
+      [7, "a4", 0.66],
+      [13, "d4", 0.73],
+    ],
   },
   {
     id: "closing-hit",
@@ -212,6 +261,7 @@ const chart = [
     ],
     bass: "last",
     sitar: "D--- --f- E-d- D---",
+    bilah: [[12, "d4", 0.64]],
   },
 ];
 
@@ -220,6 +270,7 @@ export function chennaiCeriaDemo() {
   project.pack.id = dholakSitarKit.id;
   Object.assign(project.timing, { bpm: 132, swing: 0.085 });
   project.master.volume = 0.73;
+  Object.assign(project.instrument, { volume: 0.48, pan: 0.27 });
   Object.assign(project.bass, { volume: 0.68, credits: harmonyCredits.bass });
   const mix = {
     kick: [0.92, 0],
@@ -250,6 +301,9 @@ export function chennaiCeriaDemo() {
       if (note === "-") continue;
       pattern.steps[sitarRoles[note.toLowerCase()]][step] =
         note === note.toUpperCase() ? 0.91 : 0.62;
+    }
+    for (const [step, pitch, velocity] of bar.bilah ?? []) {
+      pattern.notes[step] = { pitch, velocity };
     }
     for (const [
       step,
@@ -282,7 +336,7 @@ export function chennaiCeriaDemo() {
       { name: "Bait", patterns: verse, repeat: 2 },
       { name: "Reff Bollywood", patterns: hook, repeat: 2 },
       {
-        name: "Solo Sitar",
+        name: "Sitar & Bilah",
         patterns: [
           "solo-b",
           "solo-g",
