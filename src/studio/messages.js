@@ -50,6 +50,11 @@ const pairs = {
   "jazz-club": ["Drum Jazz", "Jazz drums"],
   "oud-darbuka": ["Oud & Darbuka", "Oud & Darbuka"],
   "rebana-oud": ["Rebana & Oud", "Rebana & Oud"],
+  "dholak-sitar": ["Dholak, Mridangam & Sitar", "Dholak, Mridangam & Sitar"],
+  dholakSitarOrigin: [
+    "Pukulan dholak direkam oleh curesforbrokenhearts dan mridangam oleh ajaysm. Empat nada sitar dibuat dari satu petikan Freesound. Tamborin direkam oleh dfeltch.",
+    "Dholak strokes were recorded by curesforbrokenhearts and mridangam by ajaysm. Four sitar notes come from a single Freesound pluck. Tambourine was recorded by dfeltch.",
+  ],
   rebanaOudOrigin: [
     "Aransemen terinspirasi rebana ngarak Betawi. Sampel rebana Melayu direkam oleh rivv3t, oud oleh hammondman, dan tamborin untuk kerincing oleh dfeltch.",
     "An arrangement inspired by Betawi rebana ngarak. Malay rebana recorded by rivv3t, oud by hammondman, and tambourine jingles by dfeltch.",

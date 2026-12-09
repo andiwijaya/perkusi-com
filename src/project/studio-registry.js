@@ -6,6 +6,7 @@ import sulingKit from "../../internal/goyang-senja/manifest.json" with { type: "
 import roomDrums from "../../internal/dentum-fajar/manifest.json" with { type: "json" };
 import hilalSounds from "../../internal/hilal-groove/manifest.json" with { type: "json" };
 import rebanaSounds from "../../internal/ngarak-rame/manifest.json" with { type: "json" };
+import chennaiSounds from "../../internal/chennai-ceria/manifest.json" with { type: "json" };
 
 const [kick, , hat, , crash] = jazzKit.assets;
 const { snare, highTom, floorTom, gangsa, gong } = roomDrums.assets;
@@ -53,6 +54,18 @@ export const rebanaOudKit = {
   ],
 };
 
+const [dholakLow, dholakHigh, mridangam, ...sitarNotes] = chennaiSounds.assets;
+export const dholakSitarKit = {
+  ...chennaiSounds,
+  assets: [
+    dholakLow,
+    dholakHigh,
+    mridangam,
+    { ...tambourine, id: "open-hat", directory: "goyang-senja" },
+    ...sitarNotes,
+  ],
+};
+
 export { baliKit, jazzKit, sulingKit };
 export const compositionRegistry = {
   ...manifest,
@@ -67,5 +80,6 @@ export const compositionRegistry = {
     drumGamelanKit,
     oudDarbukaKit,
     rebanaOudKit,
+    dholakSitarKit,
   ],
 };

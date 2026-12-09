@@ -5,6 +5,7 @@ import { validateStudioCatalog } from "../audio/studio-catalog.js";
 import {
   baliKit,
   compositionRegistry,
+  dholakSitarKit,
   drumGamelanKit,
   jazzKit,
   oudDarbukaKit,
@@ -23,6 +24,7 @@ const assets = import.meta.glob(
     "../../internal/dentum-fajar/audio/*.wav",
     "../../internal/hilal-groove/audio/*.wav",
     "../../internal/ngarak-rame/audio/*.wav",
+    "../../internal/chennai-ceria/audio/*.wav",
   ],
   { eager: true, query: "?url", import: "default" },
 );
@@ -34,6 +36,7 @@ const kitDirectories = {
   [drumGamelanKit.id]: "dentum-fajar",
   [oudDarbukaKit.id]: "hilal-groove",
   [rebanaOudKit.id]: "ngarak-rame",
+  [dholakSitarKit.id]: "chennai-ceria",
 };
 export function instrumentPack() {
   return validatePack({

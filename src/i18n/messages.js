@@ -209,6 +209,11 @@ const pairs = {
   ],
   "studioDemo.previous": ["Sebelumnya", "Previous"],
   "studioDemo.next": ["Berikutnya", "Next"],
+  "studioDemo.chennai-ceria.title": ["Chennai Ceria", "Chennai Ceria"],
+  "studioDemo.chennai-ceria.copy": [
+    "Nuansa dansa film Tamil 144 BPM, dengan sahutan dholak dan mridangam serta reff sitar.",
+    "Tamil film dance energy at 144 BPM, with dholak and mridangam exchanges and a sitar refrain.",
+  ],
   "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
   "studioDemo.ngarak-rame.copy": [
     "Arak-arakan Betawi 150 BPM dengan sahutan rebana, kerincing, dan petikan oud.",

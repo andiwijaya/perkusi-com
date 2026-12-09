@@ -33,6 +33,7 @@ import { studioMessages, studioRoleNames } from "./messages.js";
 import { messages } from "../i18n/messages.js";
 import {
   baliGrooveDemoId,
+  chennaiCeriaDemoId,
   cublakDemoId,
   dentumFajarDemoId,
   goyangSenjaDemoId,
@@ -48,6 +49,7 @@ import {
 } from "./demos.js";
 import {
   baliKit,
+  dholakSitarKit,
   drumGamelanKit,
   jazzKit,
   oudDarbukaKit,
@@ -56,6 +58,7 @@ import {
 } from "../project/studio-registry.js";
 import cublakDemo from "./demos/cublak-cublak-suweng.perkusi.json" with { type: "json" };
 import { baliGrooveDemo } from "./demos/bali-groove.js";
+import { chennaiCeriaDemo } from "./demos/chennai-ceria.js";
 import { dentumFajarDemo } from "./demos/dentum-fajar.js";
 import { goyangSenjaDemo } from "./demos/goyang-senja.js";
 import { hilalGrooveDemo } from "./demos/hilal-groove.js";
@@ -101,6 +104,7 @@ import {
 
 const demoProjects = {
   [baliGrooveDemoId]: baliGrooveDemo,
+  [chennaiCeriaDemoId]: chennaiCeriaDemo,
   [cublakDemoId]: () => cublakDemo,
   [dentumFajarDemoId]: dentumFajarDemo,
   [goyangSenjaDemoId]: goyangSenjaDemo,
@@ -493,6 +497,7 @@ export function initStudio() {
     $("drum-gamelan-credit").hidden = kit.id !== drumGamelanKit.id;
     $("oud-darbuka-credit").hidden = kit.id !== oudDarbukaKit.id;
     $("rebana-oud-credit").hidden = kit.id !== rebanaOudKit.id;
+    $("dholak-sitar-credit").hidden = kit.id !== dholakSitarKit.id;
     text(
       root.querySelector("[data-st-kit-heading]"),
       kit.credits ? c[kit.id] : "Drum",

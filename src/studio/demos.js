@@ -12,7 +12,9 @@ export const hilalGrooveDemoId = "hilal-groove";
 export const velvetVoltageDemoId = "velvet-voltage";
 export const magicStringDemoId = "magic-string";
 export const ngarakRameDemoId = "ngarak-rame";
+export const chennaiCeriaDemoId = "chennai-ceria";
 export const studioDemos = [
+  chennaiCeriaDemoId,
   ngarakRameDemoId,
   magicStringDemoId,
   velvetVoltageDemoId,

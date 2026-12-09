@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { MASTER_MAX } from "../src/audio/voice.js";
+import { parseProject, serializeProject } from "../src/project/schema.js";
+import { STUDIO_ROLES } from "../src/project/studio-model.js";
+import {
+  compositionRegistry,
+  dholakSitarKit,
+  drumGamelanKit,
+} from "../src/project/studio-registry.js";
+import { songChain } from "../src/project/studio-song.js";
+import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
+
+test("Chennai Ceria keeps its sitar refrain and percussion exchange after export", () => {
+  const project = parseProject(
+    serializeProject(chennaiCeriaDemo(), compositionRegistry),
+    compositionRegistry,
+  );
+  assert.equal(project.pack.id, dholakSitarKit.id);
+  assert.equal(project.timing.bpm, 144);
+  assert.equal(songChain(project).length, 44);
+  assert.equal(project.song.loop, false);
+  const patterns = new Map(project.patterns.map((bar) => [bar.id, bar]));
+  const refrain = patterns.get("hook-d");
+  assert.deepEqual(
+    refrain.steps.shaker.flatMap((hit, step) => (hit ? [step] : [])),
+    [2, 4],
+  );
+  assert(refrain.guitarNotes.some(Boolean));
+  assert(refrain.bassNotes.some(Boolean));
+
+  const exchange = project.song.sections.find(
+    ({ name }) => name === "Sahutan Gendang",
+  );
+  assert.deepEqual(exchange.patterns, [
+    "solo-dholak",
+    "solo-mridangam",
+    "solo-dholak",
+    "solo-final",
+  ]);
+  for (const id of exchange.patterns) {
+    const bar = patterns.get(id);
+    assert(bar.steps.kick.some(Boolean));
+    assert(bar.steps["closed-hat"].some(Boolean));
+    for (const role of STUDIO_ROLES.slice(4)) {
+      assert(bar.steps[role].every((hit) => hit === 0));
+    }
+    assert(bar.guitarNotes.every((note) => note === null));
+    assert(bar.bassNotes.every((note) => note === null));
+  }
+});
+
+test("The Chennai kit ships the licensed samples and can follow the room drums", async () => {
+  assert.deepEqual(
+    dholakSitarKit.assets.map(({ id }) => id),
+    STUDIO_ROLES,
+  );
+  const peaks = new Map();
+  for (const [kit, folder] of [
+    [dholakSitarKit, "chennai-ceria"],
+    [drumGamelanKit, "dentum-fajar"],
+  ]) {
+    for (const asset of kit.assets) {
+      const wav = await readFile(
+        new URL(
+          `../internal/${asset.directory ?? folder}/${asset.assetPath}`,
+          import.meta.url,
+        ),
+      );
+      assert.equal(asset.licenseId, "CC0-1.0");
+      assert.equal(
+        createHash("sha256").update(wav).digest("hex"),
+        asset.sha256,
+      );
+      assert.equal(wav.readUInt16LE(22), 1);
+      assert.equal(wav.readUInt32LE(24), 48000);
+      assert.equal(wav.readUInt16LE(34), 16);
+      assert.equal(wav.readUInt32LE(40), asset.frames * 2);
+      let peak = 0;
+      for (let offset = 44; offset < wav.length; offset += 2) {
+        peak = Math.max(peak, Math.abs(wav.readInt16LE(offset)) / 32768);
+      }
+      peaks.set(
+        asset.id,
+        Math.max(peaks.get(asset.id) ?? 0, peak * asset.gainTrim),
+      );
+    }
+  }
+  assert(
+    [...peaks.values()].reduce((sum, peak) => sum + peak, 0) * MASTER_MAX <=
+      0.95,
+  );
+});
