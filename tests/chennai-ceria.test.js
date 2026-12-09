@@ -13,33 +13,35 @@ import {
 import { songChain } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
-test("Chennai Ceria keeps its sitar refrain and percussion exchange after export", () => {
+test("Chennai Ceria keeps its Bollywood refrain and percussion exchange after export", () => {
   const project = parseProject(
     serializeProject(chennaiCeriaDemo(), compositionRegistry),
     compositionRegistry,
   );
   assert.equal(project.pack.id, dholakSitarKit.id);
-  assert.equal(project.timing.bpm, 144);
-  assert.equal(songChain(project).length, 44);
+  assert.equal(project.timing.bpm, 124);
+  assert.equal(project.timing.swing, 0.085);
+  assert.equal(songChain(project).length, 40);
   assert.equal(project.song.loop, false);
   const patterns = new Map(project.patterns.map((bar) => [bar.id, bar]));
   const refrain = patterns.get("hook-d");
   assert.deepEqual(
-    refrain.steps.shaker.flatMap((hit, step) => (hit ? [step] : [])),
-    [2, 4],
+    refrain.guitarNotes.filter(Boolean).map(({ pitch }) => pitch),
+    ["nylon-f#4", "nylon-a4", "nylon-b4", "nylon-a4"],
   );
-  assert(refrain.guitarNotes.some(Boolean));
-  assert(refrain.bassNotes.some(Boolean));
+  assert(refrain.steps.rim[14] > 0);
+  assert.deepEqual(
+    project.song.sections
+      .find(({ name }) => name === "Reff Bollywood")
+      .patterns.map((id) => patterns.get(id).bassNotes[0].pitch),
+    ["d2", "g1", "e2", "a1"],
+  );
 
   const exchange = project.song.sections.find(
     ({ name }) => name === "Sahutan Gendang",
   );
-  assert.deepEqual(exchange.patterns, [
-    "solo-dholak",
-    "solo-mridangam",
-    "solo-dholak",
-    "solo-final",
-  ]);
+  assert.deepEqual(exchange.patterns, ["solo-dholak", "solo-mridangam"]);
+  assert.equal(exchange.repeat, 2);
   for (const id of exchange.patterns) {
     const bar = patterns.get(id);
     assert(bar.steps.kick.some(Boolean));

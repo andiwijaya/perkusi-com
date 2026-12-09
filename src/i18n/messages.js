@@ -211,8 +211,8 @@ const pairs = {
   "studioDemo.next": ["Berikutnya", "Next"],
   "studioDemo.chennai-ceria.title": ["Chennai Ceria", "Chennai Ceria"],
   "studioDemo.chennai-ceria.copy": [
-    "Nuansa dansa film Tamil 144 BPM, dengan sahutan dholak dan mridangam serta reff sitar.",
-    "Tamil film dance energy at 144 BPM, with dholak and mridangam exchanges and a sitar refrain.",
+    "Nuansa Bollywood ceria di 124 BPM, dengan dholak, mridangam, serta sahutan sitar dan gitar nilon.",
+    "Playful Bollywood-inspired music at 124 BPM, with dholak, mridangam, and replies between sitar and nylon guitar.",
   ],
   "studioDemo.ngarak-rame.title": ["Ngarak Rame", "Ngarak Rame"],
   "studioDemo.ngarak-rame.copy": [
