@@ -1,6 +1,7 @@
 import manifest from "../../internal/guitar-short/manifest.json";
 import electricManifest from "../../internal/velvet-guitar/manifest.json";
 import classicalManifest from "../../internal/magic-string/manifest.json";
+import bansuriManifest from "../../internal/chennai-bansuri/manifest.json";
 import guitarLicense from "../../internal/guitar-short/LICENSE.txt?url&no-inline";
 import provenance from "../../internal/guitar-short/manifest.json?url&no-inline";
 import electricProvenance from "../../internal/velvet-guitar/manifest.json?url&no-inline";
@@ -28,6 +29,14 @@ const classicalUrls = import.meta.glob(
     import: "default",
   },
 );
+const bansuriUrls = import.meta.glob(
+  "../../internal/chennai-bansuri/audio/*.wav",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
 export const guitarNotices = {
   license: guitarLicense,
   provenance,
@@ -38,6 +47,7 @@ export const studioGuitarNotices = {
   electricSource: electricManifest.source,
   electricProvenance,
   classicalProvenance,
+  bansuriSource: bansuriManifest.source,
 };
 export function guitarPack() {
   return validatePack({
@@ -70,6 +80,10 @@ export function studioGuitarPack() {
         ...classicalManifest.assets.map((asset) => ({
           ...asset,
           url: classicalUrls["../../internal/magic-string/" + asset.assetPath],
+        })),
+        ...bansuriManifest.assets.map((asset) => ({
+          ...asset,
+          url: bansuriUrls["../../internal/chennai-bansuri/" + asset.assetPath],
         })),
       ],
     },

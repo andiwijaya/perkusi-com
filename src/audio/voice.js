@@ -10,6 +10,7 @@ export function createOneShotVoice(
   velocity = 1,
   rate = 1,
   duration = Infinity,
+  release = MICROFADE,
 ) {
   if (
     !entry.buffer ||
@@ -21,13 +22,14 @@ export function createOneShotVoice(
   const source = context.createBufferSource(),
     gain = context.createGain();
   const trim = entry.stem.gainTrim * velocity,
-    endTime = when + Math.min(entry.buffer.duration / rate, duration);
+    endTime = when + Math.min(entry.buffer.duration / rate, duration),
+    fadeStart = Math.max(when + 0.0006, endTime - release);
   source.buffer = entry.buffer;
   source.loop = false;
   source.playbackRate.value = rate;
   gain.gain.setValueAtTime(0, when);
   gain.gain.linearRampToValueAtTime(trim, when + 0.0006);
-  gain.gain.setValueAtTime(trim, Math.max(when + 0.0006, endTime - MICROFADE));
+  gain.gain.setValueAtTime(trim, fadeStart);
   gain.gain.linearRampToValueAtTime(0, endTime);
   source.connect(gain);
   gain.connect(output);
@@ -46,7 +48,7 @@ export function createOneShotVoice(
     envelope: [
       { time: when, value: 0 },
       { time: when + 0.0006, value: trim },
-      { time: endTime - MICROFADE, value: trim },
+      { time: fadeStart, value: trim },
       { time: endTime, value: 0 },
     ],
   };

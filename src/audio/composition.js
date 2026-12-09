@@ -1,6 +1,7 @@
 import {
   guitarPitchesForCredits,
   harmonyCredits,
+  bansuriPitches,
   studioPitches,
   samplePitch,
   pitchRate,
@@ -284,6 +285,7 @@ export function compositionShot(
     n.velocity,
     pitchRate(family, n.pitch),
     n.duration ? (n.duration * 15) / bpm : Infinity,
+    family === "guitar" && bansuriPitches.includes(n.pitch) ? 0.075 : undefined,
   );
   v.id = family;
   v.pitch = n.pitch;
@@ -665,7 +667,10 @@ export class CompositionPlayback {
       (family === "kendhang" && !KENDHANG_STROKES.includes(pitch)) ||
       (family === "bass" && !studioPitches("bass").includes(pitch)) ||
       (family === "guitar" &&
-        !guitarPitchesForCredits(harmonyCredits.expandedGuitar).includes(pitch))
+        !guitarPitchesForCredits(harmonyCredits.expandedGuitar).includes(
+          pitch,
+        ) &&
+        !bansuriPitches.includes(pitch))
     )
       throw new Error("Unknown pad");
     const e = this.engine;

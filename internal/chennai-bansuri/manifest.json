@@ -1,0 +1,53 @@
+{
+  "id": "chennai-bansuri",
+  "title": "Bansuri from bansuri_flute_rag_jog.wav",
+  "author": "Ninad_P",
+  "source": "https://freesound.org/people/Ninad_P/sounds/448458/",
+  "sourcePreview": "https://cdn.freesound.org/previews/448/448458_8324755-hq.mp3",
+  "sourceSha256": "016ea80884bafa1cf8a1b49df5eef8996c622e5ca951a9f1c5c3d2f03ecba349",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceRecipe": "scripts/make-chennai-bansuri.py",
+  "processing": "Isolate two single notes, tune them to A4 and D5, and extend their interiors with phase-aligned crossfades. Apply a band-pass, light tremolo and edge fades. Deliver 48 kHz mono PCM16.",
+  "assets": [
+    {
+      "id": "bansuri-a4",
+      "assetPath": "audio/bansuri-a4.wav",
+      "sha256": "6d35440b11e716a7733ae9397d323845fc53e4df79c6444d3c46008964f9a43f",
+      "bytes": 145964,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 72960,
+      "durationSeconds": 1.52,
+      "gainTrim": 0.8,
+      "licenseId": "CC0-1.0",
+      "sourceStartSeconds": 0.784,
+      "sourceEndSeconds": 1.115,
+      "measuredSourceHz": 472.93,
+      "targetHz": 440,
+      "sustainSourceSeconds": [
+        0.112,
+        0.266
+      ]
+    },
+    {
+      "id": "bansuri-d5",
+      "assetPath": "audio/bansuri-d5.wav",
+      "sha256": "ebf58feaf95331f10e83c08f9915bb623e6d26a3be271f2ea30c4ad00b13b467",
+      "bytes": 145964,
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 72960,
+      "durationSeconds": 1.52,
+      "gainTrim": 0.8,
+      "licenseId": "CC0-1.0",
+      "sourceStartSeconds": 2.803,
+      "sourceEndSeconds": 3.589,
+      "measuredSourceHz": 595.32,
+      "targetHz": 587.33,
+      "sustainSourceSeconds": [
+        0.244,
+        0.661
+      ]
+    }
+  ]
+}

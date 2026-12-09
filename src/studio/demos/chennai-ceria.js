@@ -1,7 +1,10 @@
 import { withBass } from "../../project/bass.js";
 import { newComposition } from "../../project/composition-model.js";
 import { withGuitar } from "../../project/guitar.js";
-import { harmonyCredits } from "../../project/studio-harmony.js";
+import {
+  harmonyCredits,
+  withBansuriCredits,
+} from "../../project/studio-harmony.js";
 import { emptyPattern } from "../../project/studio-model.js";
 import { dholakSitarKit } from "../../project/studio-registry.js";
 
@@ -58,11 +61,12 @@ const chart = [
     ],
     bass: "d",
     sitar: "D--- --f- ---- --a-",
-    guitar: [
-      [2, "nylon-f#4", 4],
-      [8, "nylon-a4", 4],
-      [12, "nylon-b4", 3],
+    flute: [
+      [1, "f#4", 6, 0.87],
+      [7, "a4", 5, 0.84],
+      [12, "b4", 4, 0.77],
     ],
+    guitar: [[0, "nylon-d4", 3]],
   },
   {
     id: "opening-reply",
@@ -75,11 +79,12 @@ const chart = [
     ],
     bass: "a",
     sitar: "---- A--- ---- -ea-",
-    guitar: [
-      [0, "nylon-a4", 5],
-      [7, "nylon-e4", 3],
-      [11, "nylon-f#4", 4],
+    flute: [
+      [0, "a4", 8, 0.9],
+      [9, "e4", 4, 0.79],
+      [13, "f#4", 3, 0.83],
     ],
+    guitar: [[8, "nylon-c#5", 2]],
   },
   {
     id: "verse-b",
@@ -92,11 +97,14 @@ const chart = [
     ],
     bass: "b",
     sitar: "---- -f-- A--- ---f",
+    flute: [
+      [0, "f#4", 7, 0.88],
+      [8, "d4", 5, 0.81],
+      [14, "f#4", 2, 0.83],
+    ],
     guitar: [
-      [0, "nylon-f#4", 4],
-      [6, "nylon-d4", 3],
-      [11, "nylon-e4", 2],
-      [13, "nylon-f#4", 3],
+      [7, "nylon-b4", 3],
+      [13, "nylon-d4", 2],
     ],
   },
   {
@@ -110,10 +118,14 @@ const chart = [
     ],
     bass: "e",
     sitar: "E--- ---- -A-- --e-",
+    flute: [
+      [0, "g4", 8, 0.86],
+      [8, "e4", 4, 0.8],
+      [12, "b4", 4, 0.84],
+    ],
     guitar: [
-      [0, "nylon-g4", 5],
-      [6, "nylon-e4", 4],
-      [12, "nylon-b4", 4],
+      [7, "nylon-g4", 2],
+      [15, "nylon-e4", 2],
     ],
   },
   {
@@ -127,12 +139,13 @@ const chart = [
     ],
     bass: "g",
     sitar: "D--- ---- A--d ----",
-    guitar: [
-      [1, "nylon-b4", 3],
-      [5, "nylon-d5", 4],
-      [10, "nylon-a4", 2],
-      [13, "nylon-g4", 3],
+    flute: [
+      [0, "b4", 5, 0.83],
+      [5, "d5", 6, 0.9],
+      [11, "b4", 3, 0.82],
+      [14, "g4", 2, 0.76],
     ],
+    guitar: [[4, "nylon-g4", 2]],
   },
   {
     id: "verse-a",
@@ -145,11 +158,15 @@ const chart = [
     ],
     bass: "a",
     sitar: "E--- --e- --A- ----",
+    flute: [
+      [0, "e4", 5, 0.82],
+      [5, "g4", 3, 0.81],
+      [8, "a4", 6, 0.89],
+      [14, "c#5", 2, 0.81],
+    ],
     guitar: [
-      [0, "nylon-e4", 3],
-      [4, "nylon-g4", 3],
-      [8, "nylon-a4", 5],
-      [14, "nylon-e4", 2],
+      [4, "nylon-e4", 2],
+      [13, "nylon-a4", 2],
     ],
   },
   {
@@ -163,12 +180,13 @@ const chart = [
     ],
     bass: "d",
     sitar: "D--- ---- --a- -ef-",
-    guitar: [
-      [0, "nylon-f#4", 3],
-      [3, "nylon-a4", 3],
-      [7, "nylon-b4", 1],
-      [8, "nylon-a4", 5],
+    flute: [
+      [0, "f#4", 4, 0.9],
+      [4, "a4", 3, 0.88],
+      [7, "b4", 2, 0.76],
+      [9, "a4", 5, 0.93],
     ],
+    guitar: [[14, "nylon-f#4", 2]],
   },
   {
     id: "hook-g",
@@ -181,13 +199,13 @@ const chart = [
     ],
     bass: "g",
     sitar: "--D- --a- ---- -D--",
-    guitar: [
-      [0, "nylon-b4", 3],
-      [4, "nylon-d5", 4],
-      [8, "nylon-b4", 2],
-      [10, "nylon-a4", 2],
-      [12, "nylon-g4", 4],
+    flute: [
+      [0, "b4", 4, 0.88],
+      [4, "d5", 6, 0.94],
+      [10, "b4", 3, 0.84],
+      [13, "g4", 3, 0.79],
     ],
+    guitar: [[11, "nylon-d5", 2]],
   },
   {
     id: "hook-e",
@@ -200,11 +218,15 @@ const chart = [
     ],
     bass: "e",
     sitar: "E--- ---- --a- --E-",
+    flute: [
+      [0, "g4", 5, 0.88],
+      [6, "e5", 5, 0.91],
+      [11, "d5", 2, 0.84],
+      [13, "b4", 3, 0.82],
+    ],
     guitar: [
-      [0, "nylon-g4", 5],
-      [6, "nylon-e5", 4],
-      [10, "nylon-d5", 3],
-      [13, "nylon-b4", 3],
+      [5, "nylon-e4", 3],
+      [12, "nylon-g4", 2],
     ],
   },
   {
@@ -218,12 +240,12 @@ const chart = [
     ],
     bass: "a",
     sitar: "---- A--- ---- e-a-",
-    guitar: [
-      [0, "nylon-c#5", 4],
-      [5, "nylon-b4", 2],
-      [7, "nylon-a4", 5],
-      [13, "nylon-e4", 2],
+    flute: [
+      [0, "c#5", 6, 0.92],
+      [6, "b4", 2, 0.83],
+      [8, "a4", 6, 0.89],
     ],
+    guitar: [[14, "nylon-c#5", 2]],
   },
   {
     id: "dream-b",
@@ -235,11 +257,12 @@ const chart = [
     ],
     bass: "softB",
     sitar: "F--- ---- a--- --f-",
-    guitar: [
-      [2, "nylon-d5", 6],
-      [9, "nylon-b4", 3],
-      [13, "nylon-f#4", 3],
+    flute: [
+      [1, "d5", 7, 0.88],
+      [8, "b4", 5, 0.84],
+      [13, "f#4", 3, 0.77],
     ],
+    guitar: [[0, "nylon-b4", 3]],
   },
   {
     id: "dream-a",
@@ -252,11 +275,12 @@ const chart = [
     ],
     bass: "softA",
     sitar: "---- E--- a--- ----",
-    guitar: [
-      [0, "nylon-e5", 4],
-      [5, "nylon-c#5", 3],
-      [9, "nylon-a4", 5],
+    flute: [
+      [0, "e5", 6, 0.88],
+      [6, "c#5", 4, 0.85],
+      [10, "a4", 5, 0.83],
     ],
+    guitar: [[15, "nylon-e4", 2]],
   },
   {
     id: "solo-dholak",
@@ -287,11 +311,14 @@ const chart = [
     ],
     bass: "d",
     sitar: "D--- --f- --a- -efd",
+    flute: [
+      [0, "f#4", 4, 0.9],
+      [4, "a4", 4, 0.89],
+      [8, "d5", 8, 0.96],
+    ],
     guitar: [
-      [0, "nylon-f#4", 3],
-      [3, "nylon-a4", 3],
-      [7, "nylon-b4", 1],
-      [8, "nylon-d5", 5],
+      [7, "nylon-f#4", 3],
+      [14, "nylon-a4", 2],
     ],
   },
   {
@@ -305,10 +332,14 @@ const chart = [
     ],
     bass: "last",
     sitar: "D--- ---- ---- ----",
+    flute: [
+      [0, "f#4", 4, 0.84],
+      [4, "e4", 3, 0.78],
+      [7, "d4", 9, 0.85],
+    ],
     guitar: [
-      [0, "nylon-f#4", 4],
-      [4, "nylon-e4", 4],
-      [8, "nylon-d4", 8],
+      [3, "nylon-a4", 3],
+      [12, "nylon-d4", 4],
     ],
   },
 ];
@@ -320,19 +351,19 @@ export function chennaiCeriaDemo() {
   project.master.volume = 0.73;
   Object.assign(project.bass, { volume: 0.68, credits: harmonyCredits.bass });
   Object.assign(project.guitar, {
-    volume: 0.31,
-    pan: 0.24,
-    credits: harmonyCredits.classicalGuitar,
+    volume: 0.49,
+    pan: 0.08,
+    credits: withBansuriCredits(harmonyCredits.classicalGuitar),
   });
   const mix = {
     kick: [0.92, 0],
     snare: [0.82, -0.14],
     "closed-hat": [0.86, 0.24],
     "open-hat": [0.48, 0.38],
-    clap: [0.6, -0.29],
-    tom: [0.6, -0.29],
-    rim: [0.6, -0.29],
-    shaker: [0.6, -0.29],
+    clap: [0.54, -0.29],
+    tom: [0.54, -0.29],
+    rim: [0.54, -0.29],
+    shaker: [0.54, -0.29],
   };
   for (const track of project.tracks) {
     [track.volume, track.pan] = mix[track.role];
@@ -364,11 +395,18 @@ export function chennaiCeriaDemo() {
         velocity: duration >= 8 ? 0.93 : 0.77,
       };
     }
+    for (const [step, pitch, duration, velocity] of bar.flute ?? []) {
+      pattern.guitarNotes[step] = {
+        pitch: `bansuri-${pitch}`,
+        duration,
+        velocity,
+      };
+    }
     for (const [step, pitch, duration] of bar.guitar ?? []) {
       pattern.guitarNotes[step] = {
         pitch,
         duration,
-        velocity: duration >= 4 ? 0.82 : 0.69,
+        velocity: 0.43,
       };
     }
     return pattern;

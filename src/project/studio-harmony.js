@@ -72,6 +72,18 @@ const extendedNylonTuning = {
   "nylon-e5": ["nylon-d5", 2],
   "nylon-f5": ["nylon-d5", 3],
 };
+const bansuriTuning = {
+  "bansuri-d4": ["bansuri-a4", -7],
+  "bansuri-e4": ["bansuri-a4", -5],
+  "bansuri-f#4": ["bansuri-a4", -3],
+  "bansuri-g4": ["bansuri-a4", -2],
+  "bansuri-a4": ["bansuri-a4", 0],
+  "bansuri-b4": ["bansuri-a4", 2],
+  "bansuri-c#5": ["bansuri-d5", -1],
+  "bansuri-d5": ["bansuri-d5", 0],
+  "bansuri-e5": ["bansuri-d5", 2],
+};
+export const bansuriPitches = Object.freeze(Object.keys(bansuriTuning));
 export const electricGuitarPitches = Object.freeze(Object.keys(electricTuning));
 export const extendedNylonPitches = Object.freeze(
   Object.keys(extendedNylonTuning),
@@ -80,7 +92,9 @@ export const studioPitches = (family) => Object.keys(tuning[family]);
 const tunedPitch = (family, pitch) =>
   tuning[family]?.[pitch] ??
   (family === "guitar"
-    ? (electricTuning[pitch] ?? extendedNylonTuning[pitch])
+    ? (electricTuning[pitch] ??
+      extendedNylonTuning[pitch] ??
+      bansuriTuning[pitch])
     : undefined);
 export const samplePitch = (family, pitch) =>
   tunedPitch(family, pitch)?.[0] ?? pitch;
@@ -92,6 +106,9 @@ const electricCredits =
   "Electric guitar: FreePats FSBS Electric Guitar Clean #2 (Jazz), 2026-08-07, CC0-1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html . Three short electric samples, transposed notes, and two prepared bend-and-vibrato articulations.";
 const extendedNylonCredits =
   "Spanish classical guitar: Roberto / FreePats, 2019-06-18, CC0-1.0. https://freepats.zenvoid.org/Guitar/acoustic-guitar.html . Seven short nylon notes, with E2/E4/A4/D5 providing extra bass and melody samples. Additional pitches are transposed at playback.";
+const bansuriCredits =
+  "Bansuri: Ninad_P, bansuri_flute_rag_jog.wav, CC0-1.0. https://freesound.org/people/Ninad_P/sounds/448458/ . Two isolated notes were retuned and extended with crossfades to support sustained melodies.";
+export const withBansuriCredits = (credits) => `${credits} ${bansuriCredits}`;
 export const harmonyCredits = {
   guitar: nylonCredits,
   electricGuitar: `${nylonCredits} ${electricCredits}`,
@@ -116,6 +133,12 @@ const guitarPitchSets = new Map([
     [...baseGuitarPitches, ...extendedNylonPitches, ...electricGuitarPitches],
   ],
 ]);
+for (const [credits, pitches] of [...guitarPitchSets]) {
+  guitarPitchSets.set(withBansuriCredits(credits), [
+    ...pitches,
+    ...bansuriPitches,
+  ]);
+}
 export const guitarPitchesForCredits = (credits) =>
   guitarPitchSets.get(credits);
 export const notePitches = (note) =>

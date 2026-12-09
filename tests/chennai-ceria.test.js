@@ -2,8 +2,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import flute from "../internal/chennai-bansuri/manifest.json" with { type: "json" };
 import { MASTER_MAX } from "../src/audio/voice.js";
 import { parseProject, serializeProject } from "../src/project/schema.js";
+import {
+  bansuriPitches,
+  harmonyCredits,
+  samplePitch,
+} from "../src/project/studio-harmony.js";
 import { STUDIO_ROLES } from "../src/project/studio-model.js";
 import {
   compositionRegistry,
@@ -13,7 +19,7 @@ import {
 import { songChain } from "../src/project/studio-song.js";
 import { chennaiCeriaDemo } from "../src/studio/demos/chennai-ceria.js";
 
-test("Chennai Ceria keeps its laid-back drums, electric bass and Bollywood refrain after export", () => {
+test("Chennai Ceria keeps its bansuri lead, laid-back drums and electric bass after export", () => {
   const project = parseProject(
     serializeProject(chennaiCeriaDemo(), compositionRegistry),
     compositionRegistry,
@@ -28,8 +34,10 @@ test("Chennai Ceria keeps its laid-back drums, electric bass and Bollywood refra
   const refrain = patterns.get("hook-d");
   assert.deepEqual(
     refrain.guitarNotes.filter(Boolean).map(({ pitch }) => pitch),
-    ["nylon-f#4", "nylon-a4", "nylon-b4", "nylon-a4"],
+    ["bansuri-f#4", "bansuri-a4", "bansuri-b4", "bansuri-a4", "nylon-f#4"],
   );
+  assert(refrain.guitarNotes[9].duration >= 5);
+  assert.match(project.guitar.credits, /Ninad_P.*CC0/);
   assert(refrain.steps.rim[14] > 0);
   assert.deepEqual(
     project.song.sections
@@ -75,6 +83,31 @@ test("Chennai Ceria keeps its laid-back drums, electric bass and Bollywood refra
     }
     assert(bar.guitarNotes.every((note) => note === null));
     assert(bar.bassNotes.every((note) => note === null));
+  }
+  project.guitar.credits = harmonyCredits.classicalGuitar;
+  assert.throws(() => serializeProject(project, compositionRegistry), {
+    code: "invalidProject",
+  });
+});
+
+test("Both bansuri roots are sustained, licensed, and resolve the editable flute range", async () => {
+  const roots = new Set(flute.assets.map(({ id }) => id));
+  assert(
+    bansuriPitches.every((pitch) => roots.has(samplePitch("guitar", pitch))),
+  );
+  for (const asset of flute.assets) {
+    const wav = await readFile(
+      new URL(
+        `../internal/chennai-bansuri/${asset.assetPath}`,
+        import.meta.url,
+      ),
+    );
+    assert.equal(asset.licenseId, "CC0-1.0");
+    assert.equal(createHash("sha256").update(wav).digest("hex"), asset.sha256);
+    assert.equal(wav.readUInt16LE(22), 1);
+    assert.equal(wav.readUInt32LE(24), 48000);
+    assert.equal(wav.readUInt32LE(40), asset.frames * 2);
+    assert(asset.durationSeconds > 1.3);
   }
 });
 

@@ -5,6 +5,7 @@ import test from "node:test";
 import classical from "../internal/magic-string/manifest.json" with { type: "json" };
 import nylon from "../internal/guitar-short/manifest.json" with { type: "json" };
 import electric from "../internal/velvet-guitar/manifest.json" with { type: "json" };
+import bansuri from "../internal/chennai-bansuri/manifest.json" with { type: "json" };
 import { SampleBank, validatePack } from "../src/audio/sample-bank.js";
 import { STUDIO_GUITAR_MAX_STEMS } from "../src/project/guitar.js";
 import { parseProject, serializeProject } from "../src/project/schema.js";
@@ -58,10 +59,13 @@ test("Magic String exports a complete unaccompanied nylon guitar score", () => {
   assert.doesNotThrow(() => serializeProject(project, compositionRegistry));
 });
 
-test("Studio can load all nylon and electric roots without relaxing other sample packs", async () => {
-  const stems = [...nylon.assets, ...electric.assets, ...classical.assets].map(
-    (asset) => ({ ...asset, url: "/samples/" + asset.id }),
-  );
+test("Studio can load all pitched instrument roots without relaxing other sample packs", async () => {
+  const stems = [
+    ...nylon.assets,
+    ...electric.assets,
+    ...classical.assets,
+    ...bansuri.assets,
+  ].map((asset) => ({ ...asset, url: "/samples/" + asset.id }));
   const pack = {
     schemaVersion: 1,
     id: "studio-guitars",
