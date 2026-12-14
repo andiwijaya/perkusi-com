@@ -11,6 +11,7 @@ export function createPadOwner({
   playback,
   extra = null,
   onStatus = () => {},
+  onPlayed = () => {},
   canPlay = () => true,
   stopSounds = null,
 }) {
@@ -67,7 +68,11 @@ export function createPadOwner({
               : playback.pad(pitch, family);
         observe();
         await job;
-        if (intent === generation && !disposed && engine.error) status("error");
+        if (intent === generation && !disposed) {
+          if (engine.error) status("error");
+          else if (!muted && volume > 0 && engine.context?.state === "running")
+            onPlayed();
+        }
       } catch {
         if (intent === generation && !disposed) status("error");
       } finally {

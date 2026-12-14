@@ -1,3 +1,4 @@
+import { createMusicActivity, trackEvent } from "../analytics.js";
 import {
   slenthemPelogPack,
   slenthemSlendroPack,
@@ -182,7 +183,17 @@ export function initPadStation() {
       { releaseBudget: 4 },
     ),
   };
-  let selected = "kethuk";
+  const kit = location.hash.startsWith("#ps-kit-")
+    ? location.hash.slice(8)
+    : "";
+  let selected = Object.hasOwn(samplers, kit) ? kit : "kethuk";
+  if (kit && kit === selected) {
+    root.querySelector("#ps-extra-instrument").value = selected;
+    root.querySelector(".ps-extra-pads").innerHTML = renderExtraButtons(
+      selected,
+      true,
+    );
+  }
   let loading, core;
   const sustained = new Set([
     "slenthem-pelog",
@@ -241,6 +252,7 @@ export function initPadStation() {
     playback,
     extra,
     onStatus: status,
+    onPlayed: createMusicActivity(trackEvent).padPlayed,
     canPlay,
     stopSounds: () => {
       // Fence pending gestures and silence voices, leaving asset preparation
@@ -510,6 +522,27 @@ export function initPadStation() {
     });
   });
   root.dataset.ready = "true";
+  if (kit) {
+    const group =
+      kit === "drum"
+        ? root.querySelector("[data-st-kit-heading]")
+        : kit === selected
+          ? root.querySelector(".ps-extra-group")
+          : Array.from(root.querySelectorAll("[data-live-group]")).find(
+              (el) => el.dataset.liveGroup === kit,
+            );
+    if (group) {
+      group.tabIndex = -1;
+      group.classList.add("tutorial-destination");
+      group.id = "ps-kit-" + kit;
+      requestAnimationFrame(() => {
+        if (!disposed) {
+          group.focus({ preventScroll: true });
+          group.scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      });
+    }
+  }
   if (import.meta.env.DEV)
     window.perkusiPads = { engine, owner, extra, core, dispose };
   return dispose;

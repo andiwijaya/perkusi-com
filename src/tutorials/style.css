@@ -387,6 +387,8 @@
 .tutorial-enhanced:not(.tutorial-in-use) .tutorial-return {
   display: none;
 }
+.tutorial-steps > li,
+.tool-tutorial,
 .tutorial-destination,
 #ps-extra-title {
   scroll-margin-top: var(--tutorial-scroll-gap, 16px);

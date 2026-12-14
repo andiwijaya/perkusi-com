@@ -1,5 +1,6 @@
 export const instrumentCopy = {
   id: {
+    practicePads: "Latih instrumen ini di Pad Station",
     eyebrow: "CERITA DI BALIK BUNYI",
     title: "Kenali bentuknya. Temukan ceritanya. Mainkan suaranya.",
     intro:
@@ -67,6 +68,7 @@ export const instrumentCopy = {
     minutes: "menit baca",
   },
   en: {
+    practicePads: "Practice this instrument in Pad Station",
     eyebrow: "THE STORIES BEHIND THE SOUNDS",
     title: "Meet the instrument. Discover its story. Play its sound.",
     intro:

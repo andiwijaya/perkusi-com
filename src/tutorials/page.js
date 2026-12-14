@@ -128,9 +128,21 @@ function renderTutorialBody(tool, locale, standalone = false) {
       );
     } else {
       const next = id === "tutorial-topic-next";
-      const link = next
-        ? `<a data-route="studio" href="${navigationHref("studio", locale)}">${copy(locale, "tutorial.pads.studioLink", "span")}</a>`
-        : "";
+      const target =
+        id === "tutorial-topic-song"
+          ? "st-song"
+          : id === "tutorial-topic-resume"
+            ? tool === "studio"
+              ? "st-project"
+              : "bb-project"
+            : null;
+      const link = target
+        ? standalone
+          ? guideLink(locale, tool, "tutorial.guide.try", target)
+          : tutorialLink(locale, target, "tutorial.guide.try")
+        : next
+          ? `<a data-route="studio" href="${navigationHref("studio", locale)}">${copy(locale, "tutorial.pads.studioLink", "span")}</a>`
+          : "";
       sections.push(
         `<section id="${id}" class="${next ? "tutorial-next" : "tutorial-reference"} tutorial-destination" tabindex="-1" data-tutorial-topic>${content}${link}</section>`,
       );

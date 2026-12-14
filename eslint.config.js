@@ -27,6 +27,7 @@ export default [
   },
   {
     files: [
+      "scripts/test-daily.mjs",
       "scripts/test-browser.mjs",
       "scripts/test-beginner-tutorials.mjs",
       "scripts/test-desktop-tutorials.mjs",

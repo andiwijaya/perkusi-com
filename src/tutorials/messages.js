@@ -93,8 +93,8 @@ export const tutorialPairs = {
     "Add three A bars for a total duration of about 9.6 seconds.",
   ],
   "tutorial.screenshot.studio-wav.alt": [
-    "Panel proyek berisi nama Beat pertamaku serta tombol Buat WAV rantai dan Unduh WAV.",
-    "The project panel shows My first beat and the Make chain WAV and Download WAV buttons.",
+    "Panel proyek berisi nama Beat pertamaku serta tombol Buat WAV dan Unduh WAV.",
+    "The project panel shows My first beat and the Make WAV and Download WAV buttons.",
   ],
   "tutorial.screenshot.studio-wav.caption": [
     "Beri nama proyek. Setelah ekspor selesai, pilih Unduh WAV.",
@@ -193,8 +193,8 @@ export const tutorialPairs = {
     "Next: make and download WAV",
   ],
   "tutorial.studio.exportHint": [
-    "Isi Nama proyek, tekan Buat WAV rantai, lalu tunggu tombol Unduh WAV muncul. Setelah mengubah beat, buat WAV baru sebelum mengunduh lagi.",
-    "Enter a Project name, press Make chain WAV, then wait for Download WAV to appear. After editing the beat, make a new WAV before downloading again.",
+    "Isi Nama proyek, tekan Buat WAV, lalu tunggu tombol Unduh WAV muncul. Setelah mengubah beat, buat WAV baru sebelum mengunduh lagi.",
+    "Enter a Project name, press Make WAV, then wait for Download WAV to appear. After editing the beat, make a new WAV before downloading again.",
   ],
   "tutorial.beatbox.tryMix": [
     "Ke karakter Bumi, Cicik, dan Dum",
@@ -293,11 +293,11 @@ export const tutorialPairs = {
     "Are the pads still grey? Check the loading status for that group. If loading fails, check your connection and press “Try again” or “Continue loading”. If a ready pad stays silent, uncheck “Mute all”, raise Master volume, check your device/browser tab volume and tap again.",
   ],
   "tutorial.pads.nextTitle": [
-    "Ingin menyimpan iramamu sebagai audio?",
-    "Want to save your rhythm as audio?",
+    "Bisakah Pad Station merekam latihan?",
+    "Can Pad Station record a practice session?",
   ],
   "tutorial.pads.next": [
-    "Pad Station untuk bermain langsung. Ketukanmu tidak direkam atau disimpan sebagai pola. Untuk menyusun beat yang bisa diputar ulang dan diunduh sebagai WAV, gunakan Rhythm Studio.",
+    "Pad Station untuk bermain langsung. Fitur rekam tidak tersedia. Ketukanmu tidak direkam atau disimpan sebagai pola. Untuk menyusun beat yang bisa diputar ulang dan diunduh sebagai WAV, gunakan Rhythm Studio.",
     "Pad Station is for playing live. Your taps are not recorded or saved as a pattern. To build a repeatable beat and download it as a WAV audio file, use Rhythm Studio.",
   ],
   "tutorial.pads.studioLink": [
@@ -360,36 +360,60 @@ export const tutorialPairs = {
     "Extend it to four bars",
   ],
   "tutorial.studio.step5": [
-    "Dengan pola A terpilih, tekan “Tambah ke rantai” tiga kali sehingga terlihat A → A → A → A. Untuk membuat variasi nanti, gunakan “Gandakan”, edit pola salinannya, lalu tambahkan pola itu ke rantai. WAV selalu memakai seluruh rantai dari awal, termasuk saat “Putar rantai” dimatikan.",
-    "With pattern A selected, press “Add to chain” three times so the chain reads A → A → A → A. To add variation later, use “Duplicate”, edit the copy, then add that pattern to the chain. WAV always uses the entire chain from the beginning, even when “Play chain” is unchecked.",
+    "Dengan pola A terpilih, tekan “Tambah ke rantai” tiga kali sehingga terlihat A → A → A → A. Untuk membuat variasi nanti, gunakan “Gandakan”, edit pola salinannya, lalu tambahkan pola itu ke rantai. Saat Mode Lagu mati, WAV memakai seluruh rantai dari awal, termasuk saat “Putar rantai” dimatikan.",
+    "With pattern A selected, press “Add to chain” three times so the chain reads A → A → A → A. To add variation later, use “Duplicate”, edit the copy, then add that pattern to the chain. With Song mode off, WAV uses the entire chain from the beginning, even when “Play chain” is unchecked.",
   ],
   "tutorial.studio.step6Title": [
-    "Buat file audio, lalu unduh",
-    "Create the audio file, then download it",
+    "Ekspor dan unduh WAV",
+    "Export and download a WAV",
   ],
   "tutorial.studio.step6": [
-    "Gulir ke “Simpan sesi. Bawa pulang beat.” dan isi Nama proyek, misalnya “Beat pertamaku”. Tekan “Buat WAV rantai”, tunggu pesan “WAV siap”, lalu tekan “Unduh WAV”. Contoh empat bar pada 100 BPM berdurasi sekitar 9,6 detik. Hasilnya satu putaran rantai, bukan rekaman ketukan pad atau perubahan saat bermain.",
-    "Scroll to “Keep the session. Take the beat.” and enter a Project name, such as “My first beat”. Press “Make chain WAV”, wait for “WAV ready”, then press “Download WAV”. This four-bar example at 100 BPM lasts about 9.6 seconds. The file contains one chain pass, rather than a recording of live pads or changes during playback.",
+    "Buka Proyek dan isi Nama proyek, misalnya “Beat pertamaku”. Pilih “Buat WAV”, tunggu “WAV siap”, lalu tekan “Unduh WAV”. Contoh empat bar pada 100 BPM menghasilkan audio 9,6 detik. Ketukan pad langsung tidak ikut direkam.",
+    "Open Project and enter a Project name, such as “My first beat”. Press “Make WAV”, wait for “WAV ready”, then press “Download WAV”. The four bars at 100 BPM last 9.6 seconds. Live pad taps are excluded.",
   ],
   "tutorial.studio.saveTitle": [
     "Simpan audio dan proyek untuk tujuan berbeda",
     "Save audio and projects for different purposes",
   ],
   "tutorial.studio.save": [
-    "WAV adalah audio yang bisa didengar dan dibagikan. “Simpan proyek baru” menyimpan susunan di browser ini. “Unduh proyek” menghasilkan file .perkusi.json untuk cadangan dan diedit lagi melalui “Impor proyek”. Setelah mengubah beat, tekan Buat WAV rantai lagi agar file audio mengikuti versi terbaru.",
-    "WAV is an audio file for listening and sharing. “Save a new project” keeps the arrangement in this browser. “Download project” creates a .perkusi.json backup you can edit again through “Import project”. After changing your beat, make the chain WAV again to include the latest edits.",
+    "WAV adalah audio yang bisa didengar dan dibagikan. “Simpan proyek baru” menyimpan susunan di browser ini. “Unduh proyek” menghasilkan file .perkusi.json untuk cadangan dan diedit lagi melalui “Impor proyek”. Setelah mengubah beat, tekan Buat WAV lagi agar file audio mengikuti versi terbaru.",
+    "WAV is an audio file for listening and sharing. “Save a new project” keeps the arrangement in this browser. “Download project” creates a .perkusi.json backup you can edit again through “Import project”. After changing your beat, press Make WAV again to include the latest edits.",
+  ],
+  "tutorial.studio.resumeTitle": [
+    "Buka, muat, dan lanjutkan proyek dari draf",
+    "Open, load and resume a project from a draft",
+  ],
+  "tutorial.studio.resume": [
+    "Buka Studio di browser yang sama untuk melanjutkan draf (draft) terakhir. Untuk versi bernama, pilih Proyek, pilih simpanan, lalu tekan Muat. Simpan dahulu karena Muat mengganti edit aktif. Buka terpisah menjaga draf bersama. Salinan demo hanya ada di tab itu. Simpan proyek baru sebelum menutupnya. Untuk melanjutkan dari cadangan, pilih Impor proyek dan buka file .perkusi.json.",
+    "Reopen Studio in the same browser to continue your last draft. For a named version, open Project, choose a save and press Load. Save first because loading replaces current edits. Open separately protects your shared draft. Demo copies live in the tab. Save a new project before closing it. To resume from a backup, choose Import project and open your .perkusi.json file.",
+  ],
+  "tutorial.studio.songTitle": [
+    "Mode Lagu untuk menyusun bagian lagu",
+    "Arrange sections in Song mode",
+  ],
+  "tutorial.studio.song": [
+    "Di Mode Lagu, centang Susun lagu. Beri nama bagian seperti Intro. Pilih Pola bagian, atur Pengulangan, lalu tekan Simpan bagian. Tambah bagian untuk bait berikutnya. Gunakan Naik atau Turun untuk mengurutkannya. Putar dari bagian ini membantu memeriksa transisi. Buat WAV mengekspor lagu dari awal.",
+    "In Song mode, check Arrange a song. Name a section such as Intro, choose Section patterns and set Repetitions. Press Save section. Use Add section for the next verse and Move up or Move down to reorder it. Play from section helps you check transitions. Make WAV exports the song from the start.",
+  ],
+  "tutorial.beatbox.resumeTitle": [
+    "Muat proyek Beatbox dan lanjutkan campuran",
+    "Load a Beatbox project and resume mixing",
+  ],
+  "tutorial.beatbox.resume": [
+    "Buka Beatbox di browser ini untuk kembali ke draf. Untuk versi yang disimpan, pilih Simpan, pilih proyek, lalu tekan Muat proyek. Buka terpisah menjaga draf bersama. Lanjutkan di Studio membawa campuran melalui konfirmasi. Simpan versi aktif lebih dulu.",
+    "Open Beatbox in this browser to return to your draft. For a saved version, choose Save, select a project and press Load project. Open separately protects the shared draft. Continue in Studio transfers your mix after confirmation. Save your current version first.",
   ],
   "tutorial.studio.demoTitle": [
     "Ingin mencoba contoh siap pakai?",
     "Want a ready-made example?",
   ],
   "tutorial.studio.demo": [
-    "Pilih “Demo groove”, lalu tekan “Muat demo”. Simpan pekerjaanmu dahulu, lalu setujui konfirmasi untuk mengganti susunan sesi dengan demo. Pilih Batal agar edit tetap ada. Setelah itu, dengarkan, ubah beberapa kotak, lalu ikuti langkah unduh WAV di atas.",
-    "Choose a “Demo groove”, then press “Load demo”. Save your work first, then accept the confirmation to replace your session with the demo. Choose Cancel to keep your edits. Listen, change a few cells, then follow the WAV download steps above.",
+    "Demo dari beranda terbuka sebagai salinan di tab ini. WhatsApp membagikan demo asli. Untuk membagikan edit, buat WAV. Di editor, pilih “Demo groove”, lalu tekan “Muat demo”. Simpan pekerjaanmu dahulu, lalu setujui konfirmasi untuk mengganti susunan sesi dengan demo. Pilih Batal agar edit tetap ada. Setelah itu, dengarkan, ubah beberapa kotak, lalu ikuti langkah unduh WAV di atas.",
+    "Homepage demos open as copies in the current tab. WhatsApp shares the original demo. Make a WAV to share edits. In the editor choose a “Demo groove”, then press “Load demo”. Save your work first, then accept the confirmation to replace your session with the demo. Choose Cancel to keep your edits. Listen, change a few cells, then follow the WAV download steps above.",
   ],
   "tutorial.studio.trouble": [
-    "Putar atau Buat WAV rantai belum aktif? Tunggu seluruh persiapan audio selesai dan gunakan “Coba lagi” jika gagal. Jika hasilnya senyap, periksa kotak yang aktif, isi rantai, Volume utama, serta Bisukan/Solo di Mixer. Jika WAV berbeda dari yang baru diedit, buat WAV lagi. Jika ekspor kekurangan memori, pendekkan rantai atau tutup tab lain.",
-    "Are Play or Make chain WAV unavailable? Wait for audio preparation to finish and use “Try again” if loading fails. If the result is silent, check the active cells, chain, Master volume and Mixer Mute/Solo controls. If the WAV misses your latest edits, make it again. If export runs out of memory, shorten the chain or close other tabs.",
+    "Putar atau Buat WAV belum aktif? Tunggu seluruh persiapan audio selesai dan gunakan “Coba lagi” jika gagal. Jika hasilnya senyap, periksa kotak yang aktif, isi rantai, Volume utama, serta Bisukan/Solo di Mixer. Jika WAV berbeda dari yang baru diedit, buat WAV lagi. Jika ekspor kekurangan memori, pendekkan rantai atau tutup tab lain.",
+    "Are Play or Make WAV unavailable? Wait for audio preparation to finish and use “Try again” if loading fails. If the result is silent, check the active cells, chain, Master volume and Mixer Mute/Solo controls. If the WAV misses your latest edits, make it again. If export runs out of memory, shorten the chain or close other tabs.",
   ],
   "tutorial.beatbox.title": [
     "Panduan Beatbox: groove pertamamu",
@@ -408,8 +432,8 @@ export const tutorialPairs = {
     "Wait for the sounds, then start",
   ],
   "tutorial.beatbox.step1": [
-    "Tunggu persiapan audio selesai, lalu tekan “Mulai main” atau “Putar”. Pada panggung kosong, Bumi otomatis aktif sebagai ketukan dasar. Untuk langsung mendengar contoh tiga suara, tekan “Coba groove”: Bumi, Cicik, dan Dum akan dipilih dan dimainkan bersama.",
-    "Wait for audio preparation to finish, then press “Start playing” or “Play”. On an empty stage, Bumi is automatically enabled as the basic beat. To hear a three-voice example straight away, press “Try a groove”: Bumi, Cicik and Dum will be selected and played together.",
+    "Tunggu persiapan audio selesai, lalu tekan “Mulai main” atau “Putar”. Pada panggung kosong, Bumi otomatis aktif sebagai ketukan dasar. Simpan campuran aktif sebelum menyetujui penggantian. Untuk mendengar contoh tiga suara, tekan “Coba groove”: Bumi, Cicik, dan Dum akan dipilih dan dimainkan bersama.",
+    "Wait for audio preparation to finish, then press “Start playing” or “Play”. On an empty stage, Bumi is automatically enabled as the basic beat. Save your active mix before confirming a replacement. To hear a three-voice example, press “Try a groove”: Bumi, Cicik and Dum will be selected and played together.",
   ],
   "tutorial.beatbox.step2Title": [
     "Bangun groove dari tiga karakter",

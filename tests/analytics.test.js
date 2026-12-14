@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createEventTracker } from "../src/analytics.js";
+import { createEventTracker, createMusicActivity } from "../src/analytics.js";
 import { createPlaybackMilestones } from "../src/beatbox/playback-milestones.js";
 
 const snapshot = (overrides = {}) => ({
@@ -120,5 +120,45 @@ test("disabled and broken analytics cannot interrupt the caller", () => {
     createEventTracker(true, () => {
       throw new Error("blocked analytics");
     })("audio_started"),
+  );
+});
+
+test("music activity counts edits with playback and eight accepted taps only, without user data", () => {
+  const received = [];
+  const send = createEventTracker(true, (type, name, data) =>
+    received.push([name, data]),
+  );
+  const activity = createMusicActivity(send);
+  activity.sounding();
+  activity.edited();
+  activity.reset();
+  activity.sounding();
+  for (let i = 0; i < 7; i++) activity.padPlayed();
+  assert.deepEqual(received, []);
+  activity.padPlayed();
+  activity.padPlayed();
+  activity.edited();
+  activity.sounding();
+  activity.sounding();
+  for (const name of [
+    "wav_render_started",
+    "export_succeeded",
+    "wav_download_started",
+  ])
+    send(name, { title: "private", file: "no.wav" });
+  assert.deepEqual(
+    received,
+    [
+      "practice_eight_hits",
+      "edited_music_played",
+      "wav_render_started",
+      "export_succeeded",
+      "wav_download_started",
+    ].map((name) => [name, {}]),
+  );
+  assert.doesNotThrow(() =>
+    createEventTracker(true, () => {
+      throw Error("blocked");
+    })("practice_eight_hits"),
   );
 });

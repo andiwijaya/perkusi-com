@@ -1,5 +1,10 @@
 export const beatboxMessages = {
   id: {
+    demoConfirm:
+      "Coba groove akan mengganti campuran aktif dan memperbarui draf. Batalkan untuk menyimpan campuran lebih dulu. Lanjutkan?",
+    project: "Simpan",
+    continue: "Lanjutkan di Studio",
+    tutorial: "Tutorial",
     eyebrow: "RUANG BEATBOX",
     title1: "Ketuk karakter.",
     title2: "Hidupkan irama.",
@@ -84,6 +89,11 @@ export const beatboxMessages = {
     },
   },
   en: {
+    demoConfirm:
+      "Trying the groove will replace your current mix and update the draft. Cancel to save your mix first. Continue?",
+    project: "Save",
+    continue: "Continue in Studio",
+    tutorial: "Tutorial",
     eyebrow: "BEATBOX PLAYGROUND",
     title1: "Tap a character.",
     title2: "Bring the beat to life.",

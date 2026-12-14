@@ -35,20 +35,84 @@ export function createDraftSession(store, onError) {
   let locks;
   let separate = false;
 
-  function setSeparateMode(enabled) {
+  // The storage cache of another renderer may lag behind a Web Lock grant.
+  // While holding the write lock, also check the live revisions that were
+  // present when this editor opened. Only an opaque nonce is exposed. Each
+  // writer holds at most one revision until its next write or tab closure.
+  const revisionPrefix = `${key}.revision.`;
+  let knownRevisions = new Set();
+  let releaseRevision = () => {};
+  async function liveRevisions() {
+    const { held } = await locks.query();
+    return held
+      .map((lock) => lock.name)
+      .filter((name) => name.startsWith(revisionPrefix));
+  }
+  async function commit(storage) {
+    const changed = (await liveRevisions()).some(
+      (name) => !knownRevisions.has(name),
+    );
+    const revision = revisionPrefix + globalThis.crypto.randomUUID();
+    return new Promise((resolve, reject) => {
+      void locks
+        .request(revision, async () => {
+          queued = false;
+          if (stopped) return resolve();
+          const pending = readPending(storage, slot, store.catalog);
+          if (!pending) return resolve();
+          if (changed || !sameDraft(store.draftSnapshot(), pending.source)) {
+            storage.removeItem(slot);
+            throw new ProjectError("draftConflict");
+          }
+          storage.setItem(key, pending.raw);
+          source = { key, raw: pending.raw };
+          storage.removeItem(slot);
+          releaseRevision();
+          knownRevisions.add(revision);
+          const lifetime = new Promise((releaseLock) => {
+            releaseRevision = () => {
+              knownRevisions.delete(revision);
+              releaseLock();
+            };
+          });
+          resolve();
+          await lifetime;
+        })
+        .catch(reject);
+    });
+  }
+
+  // A visit owns its copy, even if another history entry opens the same demo.
+  // Keep the token out of public URLs. Older copies have no history token.
+  let visit;
+  const copyKey = (id) => (id ? `${separateKey}.${id}` : separateKey);
+  function setSeparateMode(enabled, id) {
     const url = new URL(globalThis.location.href);
     if (enabled) url.searchParams.set("draft", "copy");
     else url.searchParams.delete("draft");
-    globalThis.history.replaceState(globalThis.history.state, "", url);
+    const state = { ...globalThis.history.state };
+    if (id) state.perkusiDemoCopy = id;
+    else delete state.perkusiDemoCopy;
+    globalThis.history.replaceState(state, "", url);
+    visit = id;
     separate = enabled;
   }
 
   function readSeparate() {
     if (new URL(globalThis.location.href).searchParams.get("draft") !== "copy")
       return null;
+    const id = globalThis.history.state?.perkusiDemoCopy;
+    if (
+      id !== undefined &&
+      (typeof id !== "string" || !/^[a-f0-9-]{36}$/.test(id))
+    )
+      throw new ProjectError("storageUnavailable");
     const project = store.readDraft({
-      raw: globalThis.sessionStorage.getItem(separateKey),
+      raw: globalThis.sessionStorage.getItem(copyKey(id)),
     });
+    // Never silently fall back to the shared draft if a visit lost its copy.
+    if (id && !project) throw new ProjectError("storageUnavailable");
+    visit = id;
     if (project) separate = true;
     else setSeparateMode(false);
     return project;
@@ -80,14 +144,21 @@ export function createDraftSession(store, onError) {
 
   async function open() {
     locks = globalThis.navigator?.locks;
-    if (!locks) throw new ProjectError("draftAutosaveUnavailable");
+    if (!locks?.query) throw new ProjectError("draftAutosaveUnavailable");
     slot = prefix + globalThis.crypto.randomUUID();
     const lifetime = new Promise((resolve) => (release = resolve));
     return new Promise((resolve, reject) => {
       void locks
         .request(slot, async () => {
           if (stopped) return resolve(null);
-          source = await withDraftLock(key, recoverPending, locks);
+          source = await withDraftLock(
+            key,
+            async () => {
+              knownRevisions = new Set(await liveRevisions());
+              return recoverPending();
+            },
+            locks,
+          );
           resolve(source);
           await lifetime;
         })
@@ -100,7 +171,7 @@ export function createDraftSession(store, onError) {
     try {
       const raw = store.draftText(project);
       if (separate) {
-        globalThis.sessionStorage.setItem(separateKey, raw);
+        globalThis.sessionStorage.setItem(copyKey(visit), raw);
         return;
       }
       if (!source) throw new ProjectError("storageUnavailable");
@@ -115,23 +186,7 @@ export function createDraftSession(store, onError) {
       storage.setItem(slot, JSON.stringify({ source, raw }));
       if (queued) return;
       queued = true;
-      void withDraftLock(
-        key,
-        () => {
-          queued = false;
-          if (stopped) return;
-          const pending = readPending(storage, slot, store.catalog);
-          if (!pending) return;
-          if (!sameDraft(store.draftSnapshot(), pending.source)) {
-            storage.removeItem(slot);
-            throw new ProjectError("draftConflict");
-          }
-          storage.setItem(key, pending.raw);
-          source = { key, raw: pending.raw };
-          storage.removeItem(slot);
-        },
-        locks,
-      ).catch((error) => {
+      void withDraftLock(key, () => commit(storage), locks).catch((error) => {
         queued = false;
         if (!stopped) onError(error);
       });
@@ -147,13 +202,14 @@ export function createDraftSession(store, onError) {
     get isSeparate() {
       return separate;
     },
-    openSeparate(project) {
+    openSeparate(project, { demo = false } = {}) {
       try {
+        const id = demo ? globalThis.crypto.randomUUID() : visit;
         globalThis.sessionStorage.setItem(
-          separateKey,
+          copyKey(id),
           store.draftText(project),
         );
-        setSeparateMode(true);
+        setSeparateMode(true, id);
       } catch {
         throw new ProjectError("storageUnavailable");
       }
@@ -176,6 +232,7 @@ export function createDraftSession(store, onError) {
     },
     close() {
       stopped = true;
+      releaseRevision();
       release();
     },
   };

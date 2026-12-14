@@ -246,3 +246,49 @@
 .pad-station .ps-extra-pad:only-child {
   grid-column: 1 / -1;
 }
+
+.pad-station {
+  padding-top: 18px;
+}
+.ps-intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.ps-intro h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.05em;
+}
+.ps-intro p {
+  margin: 0 0 10px;
+  line-height: 1.4;
+  grid-column: 1/-1;
+}
+.ps-intro a {
+  grid-area: 1/2;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+}
+#ps-status {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.pad-station .tutorial-practice {
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .pad-station {
+    padding-top: 8px;
+  }
+  .ps-intro p {
+    font-size: 0.93rem;
+  }
+  .pad-station .ps-controls {
+    margin: 0;
+  }
+}

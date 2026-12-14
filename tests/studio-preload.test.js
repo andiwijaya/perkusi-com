@@ -275,7 +275,7 @@ test("engine and composition audition paths cannot bypass preparation gate", asy
   await engine.triggerPad("kick");
   await CompositionPlayback.prototype.pad.call({ engine }, "d4", "bilah");
 });
-test("audio preparation starts with a hidden, actionable alert beside playback", () => {
+test("audio preparation shows progress and reserves its alert and retry for errors", () => {
   for (const locale of ["id", "en"]) {
     const html = renderStudio(locale);
     assert(html.indexOf('id="st-play"') < html.indexOf('id="st-preload"'));
@@ -285,9 +285,9 @@ test("audio preparation starts with a hidden, actionable alert beside playback",
     assert.match(html, /id="st-preload" data-state="waiting"[^>]* hidden>/);
     assert.match(
       html,
-      /id="st-preload-status" role="alert" aria-atomic="true"/,
+      /id="st-preload-status" role="status" aria-atomic="true"/,
     );
-    assert.match(html, /id="st-preload-retry">/);
+    assert.match(html, /id="st-preload-retry" hidden>/);
     assert.doesNotMatch(html, /st-preload-progress|st-intro|st-desktop-note/);
   }
 });

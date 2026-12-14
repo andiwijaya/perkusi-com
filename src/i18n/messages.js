@@ -72,7 +72,7 @@ const pairs = {
     "Explore 16 instruments through stories, illustrations and interactive pads. Discover gamelan, drums, guitar, bass and Perkusi.com's Bilah voice.",
   ],
   "home.chooseTool": ["Pilih alat musik", "Choose a music tool"],
-  "home.guideTitle": ["Sebelum bermain", "Before you play"],
+  "home.guideTitle": ["Belajar sambil bermain", "Learn as you play"],
   "home.guide.audio.title": [
     "Mulai dengan volume rendah",
     "Start with low volume",
@@ -94,8 +94,8 @@ const pairs = {
   "home.pads.meta": ["03 / MAIN LANGSUNG", "03 / LIVE PLAY"],
   "home.pads.title": ["Pad Station", "Pad Station"],
   "home.pads.copy": [
-    "Pad drum dan instrumen dengan pilihan bank tambahan. Ketuk langsung di HP atau keyboard tanpa menyusun pola.",
-    "Drum and instrument pads with additional sound banks. Play directly on your phone or keyboard without pattern editing.",
+    "Latih ketukan dengan jari atau keyboard.",
+    "Practice a beat by touch or keyboard.",
   ],
   "meta.pads.title": [
     "Pad Station: Drum Pad dan Instrumen Online | Perkusi.com",
@@ -119,16 +119,16 @@ const pairs = {
   "home.loopPreviewAction": ["Buka Loop Station", "Open Loop Station"],
 
   "meta.home.title": [
-    "Perkusi.com | Drum Pad, Beat Maker, dan Instrumen Online",
-    "Perkusi.com | Online Drum Pads, Beat Maker & Instruments",
+    "Perkusi.com | Buat Beat, Latihan Drum, dan Ekspor WAV",
+    "Perkusi.com | Make Beats, Practice Drums and Export WAV",
   ],
   "meta.home.description": [
-    "Mainkan drum pad, susun beat, dan campur suara beatbox langsung di browser. Pelajari ritme dari tutorial pemula dan dengarkan bunyi instrumen gamelan.",
-    "Play drum pads, make beats, and mix beatbox voices in your browser. Learn rhythm with beginner tutorials and explore the sounds of gamelan instruments.",
+    "Susun beat di Rhythm Studio, campur vokal Beatbox, atau latihan di Pad Station. Simpan proyek di browser, lanjutkan besok, dan unduh WAV tanpa akun.",
+    "Make beats in Rhythm Studio, mix Beatbox voices or practice in Pad Station. Save projects in your browser, pick up tomorrow and download WAV files without an account.",
   ],
   "meta.home.social": [
-    "Tiga alat musik di browser: Rhythm Studio, Beatbox Playground dan Pad Station. Mulai bermain tanpa instalasi.",
-    "Three music tools in your browser: Rhythm Studio, Beatbox Playground and Pad Station. Start playing without installation.",
+    "Buat beat hari ini. Lanjutkan besok. Simpan proyek di browser dan bagikan musikmu sebagai WAV.",
+    "Make a beat today. Pick it up tomorrow. Save projects in your browser and share your music as a WAV.",
   ],
   "meta.privacy.title": ["Privasi — Perkusi.com", "Privacy - Perkusi.com"],
   "meta.privacy.description": [
@@ -171,7 +171,7 @@ const pairs = {
   "common.comingSoon": ["Segera Hadir", "Coming Soon"],
   "common.tools": ["Alat Musik", "Music tools"],
   "common.approach": ["Panduan Bermain", "Playing guide"],
-  "common.find": ["Main Sekarang", "Play Now"],
+  "common.find": ["Buka Beatbox", "Open Beatbox"],
   "common.studio": ["Buka Studio", "Open Studio"],
   "common.playable": ["Bisa Dimainkan", "Playable"],
   "common.footer": [
@@ -181,14 +181,14 @@ const pairs = {
   "common.privacy": ["Privasi", "Privacy"],
   "common.back": ["Kembali ke Perkusi.com", "Back to Perkusi.com"],
   "home.eyebrow": ["PERKUSI.COM", "PERKUSI.COM"],
-  "home.hero1": ["Mainkan irama.", "Make rhythm."],
-  "home.hero2": ["Di browser.", "In your browser."],
+  "home.hero1": ["Buat beat hari ini.", "Make a beat today."],
+  "home.hero2": ["Lanjutkan besok.", "Pick it up tomorrow."],
   "home.description": [
-    "Mainkan drum pad di Pad Station, susun beat di Rhythm Studio, atau campur suara di Beatbox Playground.",
-    "Play drum pads in Pad Station, build beats in Rhythm Studio, or mix voices in Beatbox Playground.",
+    "Susun ritme, simpan proyek di browser ini, lalu unduh musikmu sebagai WAV.",
+    "Build a rhythm, save your project in this browser and download your music as a WAV.",
   ],
   "home.explore": ["Buka Beatbox", "Open Beatbox"],
-  "home.note": ["Tanpa akun atau instalasi.", "No account or installation."],
+  "home.note": ["Tanpa akun atau instalasi", "No account or installation"],
   "home.artLabel": [
     "Ilustrasi irama abstrak: lingkaran loop mengelilingi kisi pad perkusi empat kali empat. Ini adalah konsep visual, bukan alat yang dapat dimainkan.",
     "Abstract rhythm illustration: concentric circles surrounding a four-by-four percussion pad grid. Illustration only, not an audio control.",
@@ -199,10 +199,10 @@ const pairs = {
     "Ilustrasi ritme - bukan kontrol audio",
     "Rhythm illustration - not an audio control",
   ],
-  "home.toolsTitle": ["Pilih alat musikmu.", "Choose your music tool."],
+  "home.toolsTitle": ["Pilih cara bermain", "Choose how to play"],
   "studioDemo.title": ["Demo Rhythm Studio", "Rhythm Studio demos"],
   "studioDemo.open": ["Buka demo", "Open demo"],
-  "studioDemo.whatsapp": ["Bagikan ke WhatsApp", "Share on WhatsApp"],
+  "studioDemo.whatsapp": ["Bagikan demo ke WhatsApp", "Share demo on WhatsApp"],
   "studioDemo.whatsappMessage": [
     "Putar {title} di Rhythm Studio",
     "Play {title} in Rhythm Studio",
@@ -304,8 +304,8 @@ const pairs = {
   "home.card1.meta": ["01 / PERKUSI", "01 / PERCUSSION"],
   "home.card1.title": ["Rhythm Studio", "Rhythm Studio"],
   "home.card1.copy": [
-    "Susun pola ritme dan rantai beat, lalu ekspor ke WAV.",
-    "Build rhythm patterns and beat chains, then export to WAV.",
+    "Susun pola jadi lagu dan ekspor WAV.",
+    "Turn patterns into a song and export a WAV.",
   ],
   "home.card1.foot": ["TEMUKAN GROOVE", "FIND THE POCKET"],
   "home.card2.meta": ["02 / LAPISAN SUARA", "02 / LAYERING"],
@@ -321,8 +321,8 @@ const pairs = {
   "home.card3.meta": ["02 / EKSPLORASI", "02 / EXPLORATION"],
   "home.card3.title": ["Beatbox Playground", "Beatbox Playground"],
   "home.card3.copy": [
-    "Bumi, Sabet, Cicik, Dum, Luma, dan Tara. Enam karakter, dua variasi setiap suara.",
-    "Bumi, Sabet, Cicik, Dum, Luma and Tara. Six characters, two variations per voice.",
+    "Campur enam suara dan coba variasinya.",
+    "Layer six voices and try different variations.",
   ],
   "home.card3.foot": ["TERUS EKSPLORASI", "STAY CURIOUS"],
   "home.card4.meta": ["04 / LATIHAN", "04 / PRACTICE"],
@@ -345,8 +345,8 @@ const pairs = {
     "Updated October 17, 2026.",
   ],
   "privacy.analytics": [
-    "Perkusi.com menggunakan Google Analytics 4 untuk memahami penggunaan situs. Analytics dapat mengumpulkan halaman yang dikunjungi, jenis perangkat dan browser, sumber kunjungan, serta perkiraan lokasi, dan dapat menyimpan cookie pihak pertama di perangkatmu.",
-    "Perkusi.com uses Google Analytics 4 to understand website usage. Analytics may collect pages visited, device and browser type, referral source, and approximate location, and may store first-party cookies on your device.",
+    "Perkusi.com menggunakan Google Analytics 4 untuk memahami penggunaan situs. Peristiwa penggunaan mencakup pilihan alat, pemutaran edit, latihan, simpan proyek, pembuatan audio dan awal unduhan WAV. Nama proyek, file, dan isi musik tidak disertakan. Analytics dapat mengumpulkan halaman yang dikunjungi, jenis perangkat dan browser, sumber kunjungan, serta perkiraan lokasi, dan dapat menyimpan cookie pihak pertama di perangkatmu.",
+    "Perkusi.com uses Google Analytics 4 to understand website usage. Usage events include tool selection, playing an edit, practice, project saves, rendering audio and starting WAV downloads. These events exclude project names, files and musical content. Analytics may collect pages visited, device and browser type, referral source, and approximate location, and may store first-party cookies on your device.",
   ],
   "privacy.signals": [
     "Google signals dan personalisasi iklan dinonaktifkan dalam konfigurasi tag kami. Situs ini tidak meminta akun atau informasi pribadi.",

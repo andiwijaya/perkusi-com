@@ -33,6 +33,12 @@ export function tutorialTopics(tool) {
     tool === "studio"
       ? [
           { id: "save", titleKey: text("saveTitle"), bodyKey: text("save") },
+          {
+            id: "resume",
+            titleKey: text("resumeTitle"),
+            bodyKey: text("resume"),
+          },
+          { id: "song", titleKey: text("songTitle"), bodyKey: text("song") },
           { id: "demo", titleKey: text("demoTitle"), bodyKey: text("demo") },
         ]
       : [
@@ -42,6 +48,12 @@ export function tutorialTopics(tool) {
             bodyKey: text("keys"),
           },
         ];
+  if (tool === "beatbox")
+    sections.push({
+      id: "resume",
+      titleKey: text("resumeTitle"),
+      bodyKey: text("resume"),
+    });
   sections.push({
     id: "sound",
     titleKey: "tutorial.soundHelp",

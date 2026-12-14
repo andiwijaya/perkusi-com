@@ -149,7 +149,7 @@ test("Beatbox indicator precedes three-step guide and includes accessible biling
   for (const locale of ["id", "en"]) {
     const html = renderBeatbox(locale);
     assert(html.indexOf('class="bb-intro"') < html.indexOf('id="bb-preload"'));
-    assert(html.indexOf('id="bb-preload"') < html.indexOf('class="bb-guide"'));
+    assert(html.indexOf('id="bb-preload"') < html.indexOf('class="bb-links"'));
     assert(html.includes('max="12" value="0"'));
     assert(html.includes('aria-atomic="true"'));
     assert(html.includes('id="bb-preload-retry"'));

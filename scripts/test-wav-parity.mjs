@@ -1,4 +1,6 @@
 import { harmonyCredits } from "../src/project/studio-harmony.js";
+import { studioMessages } from "../src/studio/messages.js";
+import { projectMessages } from "../src/project/messages.js";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -641,11 +643,11 @@ try {
           false,
           "A render completed after an edit must not publish the earlier beat",
         );
-        assert.match(
+        assert.equal(
           await page
             .locator(st ? "#st-project-status" : "#project-status")
             .innerText(),
-          /Beat berubah/,
+          (st ? studioMessages : projectMessages).id.wavChanged,
         );
         result.editDuringRenderRejected = true;
       }

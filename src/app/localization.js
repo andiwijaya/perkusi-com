@@ -79,6 +79,9 @@ export function initLocalization() {
       page === "home" ? "meta.home.social" : "meta." + page + ".description",
     );
     document.querySelector('meta[property="og:url"]').content = canonical;
+    if (page === "home")
+      document.querySelector('meta[property="og:image"]').content =
+        siteOrigin + "/social-home-" + locale + ".png";
     document.querySelector('meta[property="og:locale"]').content =
       locale === "id" ? "id_ID" : "en_US";
     document.querySelector('meta[property="og:locale:alternate"]').content =

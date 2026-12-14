@@ -1,6 +1,6 @@
 import { copySaveErrorCode, projectMessages } from "./messages.js";
 import { captureBeatboxProject, applyBeatboxProject } from "./beatbox-model.js";
-import { ProjectStore, isSeparateSave } from "./store.js";
+import { ProjectStore, isSeparateSave, savedLabel } from "./store.js";
 import { FileDelivery, safeFilename, readProjectFile } from "./files.js";
 import { serializeProject } from "./schema.js";
 import { exportFailureCategory } from "../analytics.js";
@@ -14,13 +14,16 @@ export function initProjectControls({
   catalog,
   exporter,
   onChange = () => {},
+  onApply = () => {},
   trackEvent = () => {},
   audioReady = () => true,
 }) {
   const panel = document.querySelector(".project-panel"),
     el = (id) => document.querySelector("#project-" + id),
     store = new ProjectStore(catalog),
-    delivery = new FileDelivery(),
+    delivery = new FileDelivery({
+      onWavDownload: () => trackEvent("wav_download_started"),
+    }),
     draft = createDraftSession(store, draftFailed),
     draftNotice = createDraftNotice(
       panel.closest("main"),
@@ -176,7 +179,7 @@ export function initProjectControls({
     }
     list.replaceChildren(new Option(copy.choose, ""));
     for (const item of options) {
-      const { title } = item.project;
+      const title = savedLabel(item, options);
       const option = new Option(title, item.id);
       if (isSeparateSave(item.id)) {
         option.dataset.separateTitle = title;
@@ -231,6 +234,7 @@ export function initProjectControls({
     }
   }
   async function apply(project, code) {
+    onApply();
     loading = true;
     file = null;
     render();
@@ -326,7 +330,7 @@ export function initProjectControls({
         !globalThis.confirm(
           (separate ? copy.separateLoadConfirm : copy.loadConfirm).replace(
             "{title}",
-            () => selected.title,
+            () => el("list").selectedOptions[0]?.textContent || selected.title,
           ),
         )
       ) {
@@ -360,7 +364,11 @@ export function initProjectControls({
           selected = store.load(id);
         if (
           !globalThis.confirm(
-            copy.deleteConfirm.replace("{title}", () => selected.title),
+            copy.deleteConfirm.replace(
+              "{title}",
+              () =>
+                el("list").selectedOptions[0]?.textContent || selected.title,
+            ),
           )
         )
           return;
@@ -429,6 +437,7 @@ export function initProjectControls({
         progress = { phase: "loading", value: 0 };
         notify("loading");
         try {
+          trackEvent("wav_render_started");
           const result = await exporter.render(project, (p) => {
             if (disposed) return;
             progress = p;

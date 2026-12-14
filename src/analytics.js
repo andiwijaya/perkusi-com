@@ -2,6 +2,14 @@
 export const measurementId = "G-G9ETDLX4XP";
 
 const events = new Set([
+  "home_studio",
+  "home_beatbox",
+  "home_pads",
+  "home_demo",
+  "edited_music_played",
+  "practice_eight_hits",
+  "wav_render_started",
+  "wav_download_started",
   "playground_open",
   "audio_started",
   "first_layer_enabled",
@@ -62,6 +70,29 @@ export function createEventTracker(enabled, send) {
     } catch {
       /* Analytics must never own application control flow. */
     }
+  };
+}
+// Per page. A visit, an empty transport or simply opening a demo does not
+// count as playing an edit. No musical content leaves the owner.
+export function createMusicActivity(send) {
+  let edited = false,
+    played = false,
+    hits = 0;
+  return {
+    edited() {
+      edited = true;
+    },
+    reset() {
+      edited = false;
+    },
+    sounding() {
+      if (!edited || played) return;
+      played = true;
+      send("edited_music_played");
+    },
+    padPlayed() {
+      if (++hits === 8) send("practice_eight_hits");
+    },
   };
 }
 let sendEvent = () => {};

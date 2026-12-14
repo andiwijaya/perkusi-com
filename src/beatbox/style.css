@@ -539,3 +539,166 @@
     animation: none;
   }
 }
+
+.beatbox-page {
+  padding-top: 20px;
+}
+.bb-intro h1 {
+  font-size: clamp(26px, 3vw, 40px);
+  margin: 0 0 6px;
+}
+.bb-intro-copy {
+  margin: 0;
+  line-height: 1.4;
+}
+.bb-pack {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.bb-pack p {
+  margin: 0;
+  font-size: 14px;
+}
+.bb-pack .bb-preview {
+  font-size: 11px;
+}
+.bb-preload {
+  padding: 10px 14px;
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+.bb-preload[data-state="ready"] p {
+  margin: 0;
+}
+.bb-preload[data-state="ready"] progress {
+  display: none;
+}
+.bb-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 3px 0 6px;
+}
+.bb-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.bb-links a:hover {
+  text-decoration: underline;
+}
+.bb-links a:last-child {
+  margin-left: auto;
+}
+.bb-stage-top {
+  margin-bottom: 10px;
+}
+#project-save,
+#project-render,
+#mode-transfer {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 900px) {
+  .bb-intro {
+    display: block;
+  }
+  .bb-pack {
+    margin-top: 10px;
+    gap: 6px 12px;
+    justify-content: flex-start;
+  }
+  .bb-pack .bb-preview {
+    flex-basis: auto;
+  }
+  .bb-intro-copy {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 640px) {
+  .beatbox-page {
+    padding-top: 14px;
+  }
+  .bb-intro h1 {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.1;
+  }
+  .bb-pack {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+  }
+  .bb-pack .bb-preview {
+    font-size: 10px;
+  }
+  .bb-pack p {
+    font-size: 12px;
+  }
+  .bb-links {
+    justify-content: space-between;
+    gap: 0 6px;
+    margin: 0;
+  }
+  .bb-links a {
+    font-size: clamp(12px, 3.35vw, 14px);
+  }
+  .bb-links a:last-child {
+    margin-left: 0;
+  }
+  .bb-stage {
+    padding-top: 10px;
+  }
+  .bb-role .character {
+    min-height: 162px;
+  }
+  .bb-transport-buttons {
+    flex-wrap: wrap;
+  }
+  .bb-transport-meta {
+    font-size: 0.75rem;
+  }
+  .bb-transport-buttons button:not(.character) {
+    padding-inline: 7px;
+  }
+}
+
+.bb-stage .tutorial-context {
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .bb-transport-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bb-transport-buttons button:not(.character) {
+    padding: 4px;
+    white-space: normal;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .bb-transport-buttons button span[aria-hidden] {
+    display: none;
+  }
+  .bb-transport .bb-volume {
+    width: 100%;
+    gap: 10px;
+  }
+  .bb-volume input {
+    flex: 1;
+  }
+  .bb-transport-meta {
+    gap: 8px;
+  }
+  .bb-transport-meta span {
+    flex-shrink: 0;
+  }
+}

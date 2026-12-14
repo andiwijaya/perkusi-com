@@ -9,7 +9,7 @@ import {
 } from "./pack.js";
 import { beatboxMessages } from "./messages.js";
 import { initFocusVisibility } from "./focus-visibility.js";
-import { trackEvent } from "../analytics.js";
+import { trackEvent, createMusicActivity } from "../analytics.js";
 import { createPlaybackMilestones } from "./playback-milestones.js";
 import { createBeatboxOutputStage } from "./output-stage.js";
 import { prepareBumiBuffer } from "./bumi-presence.js";
@@ -26,7 +26,11 @@ import {
 
 export function initBeatbox() {
   trackEvent("playground_open");
-  const observePlayback = createPlaybackMilestones(trackEvent);
+  const activity = createMusicActivity(trackEvent);
+  const observePlayback = createPlaybackMilestones(
+    trackEvent,
+    activity.sounding,
+  );
   let lastError = "";
   const engine = new AudioEngine(originalGroovePack(1), {
     variantPacks: [originalGroovePack(2)],
@@ -74,7 +78,6 @@ export function initBeatbox() {
         );
       text(root.querySelector(`[data-retry="${c.role}"]`), copy.retry);
     }
-    root.querySelector(".bb-guide").setAttribute("aria-label", copy.guide);
     root.querySelector(".bb-stage").setAttribute("aria-label", copy.stageLabel);
     root
       .querySelector(".bb-transport")
@@ -231,8 +234,12 @@ export function initBeatbox() {
     const selected = Object.values(s.stems).filter((stem) => stem.enabled),
       loading = selected.filter((stem) => stem.state === "loading").length,
       failed = selected.filter((stem) => stem.state === "error").length;
-    const status =
-      s.status === "loading"
+    const status = !preload.isReady()
+      ? beatboxPreloadText(
+          document.documentElement.lang === "en" ? "en" : "id",
+          preload.snapshot(),
+        )
+      : s.status === "loading"
         ? `${copy.waiting} ${selected.filter((stem) => stem.state === "ready").length}/${selected.length} ${copy.loadingProgress}`
         : s.status === "playing"
           ? `${active} ${copy.playing}${loading ? "; " + loading + " " + copy.stillLoading : ""}${failed ? "; " + failed + " " + copy.partial : ""}`
@@ -302,6 +309,7 @@ export function initBeatbox() {
     return engine.play();
   }
   function toggle(id) {
+    activity.edited();
     engine.setLayer(id, !engine.enabled.get(id));
     if (engine.enabled.get(id) && !engine.transport.running)
       return engine.play();
@@ -316,18 +324,20 @@ export function initBeatbox() {
         runAudio(() => toggle(el.dataset.role)),
       ),
     );
-  root
-    .querySelectorAll("[data-variant-role]")
-    .forEach((el) =>
-      el.addEventListener("click", () =>
-        run(() =>
-          engine.setVariation(
-            el.dataset.variantRole,
-            Number(el.dataset.variant),
-          ),
-        ),
-      ),
-    );
+  root.querySelectorAll("[data-variant-role]").forEach((el) =>
+    el.addEventListener("click", () =>
+      run(() => {
+        const role = el.dataset.variantRole;
+        const variant = Number(el.dataset.variant);
+        if (
+          el.getAttribute("aria-pressed") !== "true" &&
+          engine.enabled.get(role)
+        )
+          activity.edited();
+        return engine.setVariation(role, variant);
+      }),
+    ),
+  );
   root
     .querySelectorAll("[data-retry]")
     .forEach((el) =>
@@ -351,15 +361,23 @@ export function initBeatbox() {
         announce(copy.resetCancelled);
         return;
       }
+      activity.reset();
       engine.reset();
       announce(copy.resetAnnouncement);
     }),
   );
   document.querySelector("#bb-demo").addEventListener("click", () =>
     runAudio(() => {
-      roles.forEach((id) =>
-        engine.setLayer(id, ["kick", "hat", "vocal-bass"].includes(id)),
-      );
+      const groove = ["kick", "hat", "vocal-bass"];
+      const active = roles.filter((id) => engine.enabled.get(id));
+      if (
+        active.length &&
+        roles.some((id) => active.includes(id) !== groove.includes(id)) &&
+        !window.confirm(copy.demoConfirm)
+      )
+        return;
+      activity.reset();
+      roles.forEach((id) => engine.setLayer(id, groove.includes(id)));
       announce(copy.demoAnnouncement);
       return engine.play();
     }),
@@ -420,6 +438,7 @@ export function initBeatbox() {
     engine,
     catalog: originalCatalog,
     onChange: render,
+    onApply: activity.reset,
     trackEvent,
     audioReady: () => preload.isReady(),
     exporter: new OfflineWavExporter({

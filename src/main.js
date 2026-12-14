@@ -1,4 +1,4 @@
-import { initAnalytics } from "./analytics.js";
+import { initAnalytics, trackEvent } from "./analytics.js";
 import { initNavigation } from "./app/navigation.js";
 import { initLocalization } from "./app/localization.js";
 import { handoffRecoveryRedirect } from "./app/legacy-recovery-link.js";
@@ -18,6 +18,14 @@ else {
     new Date().getFullYear(),
   );
   initAnalytics();
+  if (document.body.dataset.page === "home") {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (link?.hasAttribute("data-studio-demo")) trackEvent("home_demo");
+      else if (["studio", "beatbox", "pads"].includes(link?.dataset.route))
+        trackEvent("home_" + link.dataset.route);
+    });
+  }
   if (
     document.body.dataset.page === "instruments" ||
     document.body.dataset.page.startsWith("instrument-")

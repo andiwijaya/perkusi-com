@@ -10,7 +10,7 @@ export const projectMessages = {
     heading: "Simpan iramamu. Bawa pulang musiknya.",
     intro: "1. Beri nama  2. Simpan proyek  3. Buat WAV untuk dibagikan.",
     localNote:
-      "Proyek disimpan di browser ini. Unduh file proyek sebagai cadangan; penyimpanan browser bisa dihapus perangkat.",
+      "Draf aktif diperbarui otomatis. Simpan proyek baru untuk menyimpan versi di browser ini. Unduh proyek untuk cadangan.",
     title: "Nama proyek",
     untitled: "Iramaku",
     save: "Simpan proyek baru",
@@ -32,7 +32,7 @@ export const projectMessages = {
     copySaveUnavailable:
       "Salinan belum tersimpan. Edit masih ada di tab ini. Biarkan tab tetap terbuka, periksa ruang dan izin penyimpanan browser, lalu coba Simpan proyek baru lagi.",
     copySaveFull:
-      "Penyimpanan proyek penuh. Salinan belum tersimpan dan edit masih ada di tab ini. Biarkan tab tetap terbuka. Coba Simpan proyek baru lagi setelah ada ruang.",
+      "Penyimpanan proyek penuh (30 proyek atau total 256 KiB). Salinan belum tersimpan dan edit masih ada di tab ini. Biarkan tab tetap terbuka. Coba Simpan proyek baru lagi setelah ada ruang.",
     returnToDraft: "Buka draft terbaru",
     returnToDraftConfirm:
       "Buka draft terbaru di tab ini? Jika lanjut, edit salinan yang belum disimpan sebagai proyek akan hilang. Untuk menyimpannya, batalkan lalu pilih Simpan proyek baru.",
@@ -96,9 +96,9 @@ export const projectMessages = {
     draftConflict:
       "Draft sudah berubah di tab lain. Simpan edit dari tab ini sebagai proyek terpisah sebelum memuat ulang untuk membuka draft terbaru.",
     draftAutosaveUnavailable:
-      "Autosave antar tab tidak tersedia di browser ini. Simpan edit sebagai proyek sebelum meninggalkan halaman.",
+      "Penyimpanan draf otomatis tidak tersedia. Simpan atau unduh proyek sebelum meninggalkan halaman.",
     storageFull:
-      "Penyimpanan penuh (maksimal 30 proyek). Unduh cadangan, lalu hapus proyek yang tidak diperlukan.",
+      "Penyimpanan penuh (maksimal 30 proyek atau total 256 KiB). Unduh cadangan, lalu hapus proyek yang tidak diperlukan.",
     missingProject: "Pilih proyek tersimpan terlebih dahulu.",
     emptyMix:
       "Aktifkan setidaknya satu suara dan naikkan volume sebelum membuat WAV.",
@@ -118,7 +118,7 @@ export const projectMessages = {
     heading: "Keep your groove. Take the music with you.",
     intro: "1. Name it  2. Save the project  3. Make a WAV to share.",
     localNote:
-      "Projects stay in this browser. Download a project file for backup; your device may clear browser storage.",
+      "Your active draft updates automatically. Save a new project to keep a version in this browser. Download a project for backup.",
     title: "Project name",
     untitled: "My beat",
     save: "Save a new project",
@@ -140,7 +140,7 @@ export const projectMessages = {
     copySaveUnavailable:
       "The copy could not be saved. Your edits are still in this tab. Keep it open, check available browser storage and site permissions, then try Save a new project again.",
     copySaveFull:
-      "Project storage is full. The copy was not saved and your edits are still in this tab. Keep it open and try Save a new project again when there is room.",
+      "Project storage is full (30 projects or 256 KiB in total). The copy was not saved and your edits are still in this tab. Keep it open and try Save a new project again when there is room.",
     returnToDraft: "Open latest draft",
     returnToDraftConfirm:
       "Open the latest draft in this tab? If you continue, edits to this copy that you haven't saved as a project will be lost. To keep them, cancel and choose Save a new project.",
@@ -206,9 +206,9 @@ export const projectMessages = {
     draftConflict:
       "The draft changed in another tab. Save the edits in this tab as a separate project before reloading to open the latest draft.",
     draftAutosaveUnavailable:
-      "Autosave across tabs is unavailable in this browser. Save your edits as a project before leaving this page.",
+      "Draft autosave is unavailable. Save or download your project before leaving this page.",
     storageFull:
-      "Storage is full (up to 30 projects). Download a backup, then delete projects you no longer need.",
+      "Storage is full (up to 30 projects or 256 KiB in total). Download a backup, then delete projects you no longer need.",
     missingProject: "Choose a saved project first.",
     emptyMix:
       "Enable at least one sound and turn up the volume before making a WAV.",

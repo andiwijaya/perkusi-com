@@ -253,14 +253,17 @@ try {
             assert.equal(overflow, false);
             if (tool === "beatbox") {
               assert(
-                await page.evaluate(
-                  () =>
-                    document
-                      .querySelector(".bb-transport")
-                      .getBoundingClientRect().top >=
-                    document.querySelector("#tutorial").getBoundingClientRect()
-                      .bottom,
-                ),
+                await page.evaluate(() => {
+                  const controls = document
+                    .querySelector(".bb-transport")
+                    .getBoundingClientRect();
+                  const guide = document
+                    .querySelector("#tutorial")
+                    .getBoundingClientRect();
+                  return (
+                    controls.bottom <= guide.top || controls.top >= guide.bottom
+                  );
+                }),
               );
             }
             if ([390, 1440].includes(width))

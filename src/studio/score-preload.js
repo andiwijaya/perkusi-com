@@ -46,6 +46,7 @@ export function createScorePreload(engine, playback, onChange) {
   }
   return {
     snapshot,
+    hasSounds: () => jobs.length > 0,
     isReady: () => state === "ready" && context?.state !== "closed",
     select(project) {
       const ids = new Set(

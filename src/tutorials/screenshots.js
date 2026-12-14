@@ -9,8 +9,8 @@ const screenshots = {
   studio: {
     2: ["studio-tempo", 708, 173],
     3: ["studio-grid", 950, 184],
-    5: ["studio-chain", 708, 341, 342],
-    6: ["studio-wav", 674, 579],
+    5: ["studio-chain", 748, 329, 308],
+    6: ["studio-wav", 726, 578],
   },
   beatbox: {
     1: ["beatbox-play", 580, 139],

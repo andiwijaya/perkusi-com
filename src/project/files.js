@@ -37,11 +37,13 @@ export class FileDelivery {
     document = globalThis.document,
     navigator = globalThis.navigator,
     timers = globalThis,
+    onWavDownload,
   } = {}) {
     this.url = url;
     this.document = document;
     this.navigator = navigator;
     this.timers = timers;
+    this.onWavDownload = onWavDownload;
     this.urls = new Map();
     this.disposed = false;
   }
@@ -61,6 +63,7 @@ export class FileDelivery {
       link.download = name;
       this.document.body.append(link);
       link.click();
+      if (name.endsWith(".wav")) this.onWavDownload?.();
       this.urls.set(
         url,
         this.timers.setTimeout(() => this.release(url), 1000),

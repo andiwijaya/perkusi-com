@@ -21,7 +21,7 @@ import {
 } from "./composition-panel.js";
 import { initModeTransfer } from "../project/mode-transfer.js";
 import { CompositionStore } from "../project/composition-store.js";
-import { isSeparateSave } from "../project/store.js";
+import { isSeparateSave, savedLabel } from "../project/store.js";
 import { studioCatalog, studioPack, instrumentPack } from "./pack.js";
 import { kendhangPack, kendhangNotices } from "./kendhang-pack.js";
 import { withKendhang, emptyKendhang } from "../project/kendhang.js";
@@ -91,7 +91,11 @@ import {
   safeFilename,
 } from "../project/files.js";
 import { copySaveErrorCode, projectMessages } from "../project/messages.js";
-import { trackEvent, exportFailureCategory } from "../analytics.js";
+import {
+  trackEvent,
+  exportFailureCategory,
+  createMusicActivity,
+} from "../analytics.js";
 import { wavSnapshotKey } from "../project/wav-snapshot.js";
 import {
   studioPlaybackKey,
@@ -156,7 +160,9 @@ export function initStudio() {
     (p) => validateProject(p, studioCatalog),
   );
   const store = new CompositionStore(studioCatalog),
-    delivery = new FileDelivery();
+    delivery = new FileDelivery({
+      onWavDownload: () => trackEvent("wav_download_started"),
+    });
   const exporter = new StudioWavExporter({
     catalog: studioCatalog,
     packForKit: (id) =>
@@ -242,6 +248,7 @@ export function initStudio() {
   const current = () => history.current;
   const historySnapshot = () =>
     studioProjectSnapshot(current(), engine.arrangement, lastPlayback);
+  const activity = createMusicActivity(trackEvent);
   const draft = createDraftSession(store, draftFailed);
   const draftNotice = createDraftNotice(
     root,
@@ -280,8 +287,19 @@ export function initStudio() {
     const panel = $("preload");
     panel.dataset.state = view.state;
     panel.setAttribute("aria-label", t.label);
-    panel.hidden = !issue;
-    text($("preload-status"), issue ? t[view.state] : "");
+    panel.hidden = view.state === "ready";
+    $("preload-retry").hidden = !issue;
+    $("preload-status").setAttribute("role", issue ? "alert" : "status");
+    text(
+      $("preload-status"),
+      issue
+        ? t[view.state]
+        : t.loading + (view.total ? ` · ${view.ready}/${view.total}` : "…"),
+    );
+    const hint = $("sound-hint");
+    hint.hidden = !panel.hidden;
+    text(hint, view.total ? t.ready : t.empty);
+    hint.classList.toggle("st-empty", !view.total);
     text($("preload-retry"), t.retry);
     root.dataset.audioReady = String(preload.isReady());
     renderStatus();
@@ -347,7 +365,7 @@ export function initStudio() {
     const select = $("saved");
     select.replaceChildren(new Option(c.choose, ""));
     for (const item of savedItems) {
-      const { title } = item.project;
+      const title = savedLabel(item, savedItems);
       select.add(
         new Option(
           isSeparateSave(item.id)
@@ -383,7 +401,10 @@ export function initStudio() {
     if (code === "draftConflict" || code === "draftAutosaveUnavailable") {
       draftIssue = code;
       draftNotice.show(code);
-    } else message("storageUnavailable", true);
+    } else {
+      draftNotice.show("draftAutosaveUnavailable");
+      message("storageUnavailable", true);
+    }
   }
   function showSeparate() {
     draftAllowed = true;
@@ -409,7 +430,7 @@ export function initStudio() {
     if (autosave) saveDraft();
     return invalidated;
   }
-  function edit(fn) {
+  function edit(fn, music = true) {
     if (reading || receiving) return;
     try {
       if (
@@ -422,6 +443,7 @@ export function initStudio() {
           ).playback;
         }, historySnapshot())
       ) {
+        if (music) activity.edited();
         const invalidated = changed();
         if (draftAllowed) message(invalidated ? "wavChanged" : "editSaved");
       }
@@ -461,6 +483,7 @@ export function initStudio() {
       ),
     );
     engine.rewind();
+    activity.reset();
     history.replace(valid);
     restorePlaybackLevel(valid);
     readyFile = null;
@@ -646,6 +669,14 @@ export function initStudio() {
       now >= transport.timeAt(transport.position)
         ? engine.sequenceStepAt(now) % 16
         : -1;
+    if (
+      step >= 0 &&
+      engine.context?.state === "running" &&
+      current().master.volume > 0 &&
+      engine.voices.size &&
+      preload.hasSounds()
+    )
+      activity.sounding();
     songPanel.position(beat, status === "playing");
     const bar =
       (!current().song || current().song.enabled === false) &&
@@ -707,9 +738,12 @@ export function initStudio() {
       return;
     }
     link.href = studioDemoWhatsAppHref(id, locale);
-    link.setAttribute(
-      "aria-label",
-      `${messages[locale]["studioDemo.whatsapp"]} · ${messages[locale][`studioDemo.${id}.title`]}`,
+    const title = messages[locale][`studioDemo.${id}.title`];
+    text(
+      link,
+      locale === "en"
+        ? `Share the ${title} demo on WhatsApp`
+        : `Bagikan demo ${title} ke WhatsApp`,
     );
     link.hidden = false;
   }
@@ -895,6 +929,7 @@ export function initStudio() {
     readyFile = null;
     $("result").hidden = true;
     setBusy(true);
+    trackEvent("wav_render_started");
     try {
       const result = await renderPreparedAudio(
         preload,
@@ -1086,7 +1121,8 @@ export function initStudio() {
           edit((p) => {
             delete p.song;
             Object.assign(p, demoProject($("demo-kind").value));
-          });
+          }, false);
+          activity.reset();
           $("title").value = current().title;
           break;
         case "st-clear":
@@ -1201,7 +1237,7 @@ export function initStudio() {
             !window.confirm(
               (separate ? errors.separateLoadConfirm : c.loadConfirm).replace(
                 "{title}",
-                () => selected.title,
+                () => savedLabel({ id, project: selected }, savedItems),
               ),
             )
           ) {
@@ -1230,7 +1266,9 @@ export function initStudio() {
           if (id.startsWith("legacy")) throw new ProjectError("legacyOriginal");
           if (
             window.confirm(
-              c.deleteConfirm.replace("{title}", () => selected.title),
+              c.deleteConfirm.replace("{title}", () =>
+                savedLabel({ id, project: selected }, savedItems),
+              ),
             )
           ) {
             await new Promise((resolve) => setTimeout(resolve, 0));
@@ -1287,7 +1325,7 @@ export function initStudio() {
     const el = event.target;
     if (el.id === "st-title") {
       try {
-        edit((p) => (p.title = cleanTitle(el.value)));
+        edit((p) => (p.title = cleanTitle(el.value)), false);
       } catch {
         /* Incomplete field is validated before persistence/export. */
       }
@@ -1329,8 +1367,10 @@ export function initStudio() {
         el.value = current().timing.bpm;
       }
     }
-    if (el.id === "st-pattern") edit((p) => (p.activePattern = el.value));
-    if (el.id === "st-quantize") edit((p) => (p.timing.quantize = el.checked));
+    if (el.id === "st-pattern")
+      edit((p) => (p.activePattern = el.value), false);
+    if (el.id === "st-quantize")
+      edit((p) => (p.timing.quantize = el.checked), false);
     if (el.id === "st-chain-mode") {
       edit((p) => (p.playback = { mode: el.checked ? "chain" : "pattern" }));
     }
@@ -1485,7 +1525,7 @@ export function initStudio() {
       if (requestedDemo) {
         const project = demoProject(requestedDemo);
         try {
-          draft.openSeparate(project);
+          draft.openSeparate(project, { demo: true });
           showSeparate();
           const url = new URL(location.href);
           url.searchParams.delete("demo");
@@ -1507,6 +1547,7 @@ export function initStudio() {
         if (project) apply(project);
       } catch {
         draftAllowed = false;
+        draftNotice.show("draftAutosaveUnavailable");
         message("recoveryError", true);
       }
     },

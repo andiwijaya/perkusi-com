@@ -42,6 +42,27 @@ export function escapeHtml(value) {
 function jsonLd(data, marker = "") {
   return `<script type="application/ld+json"${marker ? ` ${marker}` : ""}>${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>`;
 }
+// A static four-beat waveform keeps the homepage independent of audio.
+function rhythmMark() {
+  const hits = [84, 30, 48, 16, 75, 26, 43, 22, 95, 26, 64, 34, 72, 23, 46, 18];
+  const bars = hits
+    .map((peak, i) =>
+      [0.5, 1, 0.74, 0.4, 0.29, 0.14]
+        .map((ratio, j) => {
+          const x = (i * 6 + j) * 6 + 3;
+          const height = Math.round(peak * ratio);
+          return `M${x} ${100 - height}v${height * 2}`;
+        })
+        .join(""),
+    )
+    .join("");
+  return `<svg class="rhythm-mark" aria-hidden="true" viewBox="0 0 576 200" fill="none">
+    <defs><linearGradient id="beat-ink"><stop stop-color="#c3f36b"/><stop offset=".52" stop-color="#d6ff91"/><stop offset="1" stop-color="#77dec1"/></linearGradient></defs>
+    <path stroke="currentColor" stroke-dasharray="2 5" d="M0 32H576M0 66H576M0 134H576M0 168H576"/>
+    <path stroke="url(#beat-ink)" stroke-linecap="round" stroke-width="3.5" d="${bars}"/>
+  </svg>`;
+}
+
 export function renderDocument(page, locale) {
   const t = createTranslator(messages, locale);
   const text = (key) => escapeHtml(t(key));
@@ -56,48 +77,27 @@ export function renderDocument(page, locale) {
   let content;
   if (page === "home") {
     const cards = [
-      {
-        route: "studio",
-        title: "home.card1.title",
-        copy: "home.card1.copy",
-        meta: "home.card1.meta",
-        action: "common.studio",
-        symbol: "drum",
-        marks: 4,
-      },
-      {
-        route: "beatbox",
-        title: "home.card3.title",
-        copy: "home.card3.copy",
-        meta: "home.card3.meta",
-        action: "home.explore",
-        symbol: "playground",
-        marks: 5,
-      },
-      {
-        route: "pads",
-        title: "home.pads.title",
-        copy: "home.pads.copy",
-        meta: "home.pads.meta",
-        action: "common.pads",
-        symbol: "playground",
-        marks: 5,
-      },
-      {
-        route: "instruments",
-        title: "home.articles.title",
-        copy: "home.articles.copy",
-        meta: "home.articles.meta",
-        action: "home.articles.action",
-        image: "/images/instruments/gong-ageng.webp",
-      },
+      ["studio", "home.card1", "common.studio"],
+      ["beatbox", "home.card3", "home.explore"],
+      ["pads", "home.pads", "common.pads"],
     ];
     const toolCards = cards
       .map(
-        (card) =>
-          `<article class="tool-card"${card.route === "pads" ? " data-pad-station-card" : ""}${card.route === "instruments" ? " data-instrument-articles-card" : ""}><a class="tool-card-link" ${routeAttrs(card.route)} aria-labelledby="tool-${card.route}-action"><div class="card-meta">${tag("span", card.meta)}${tag("span", card.route === "instruments" ? "home.articles.badge" : "common.playable", 'class="badge"')}</div>${card.image ? `<img class="home-article-cover" src="${card.image}" alt="" width="1536" height="1024" loading="lazy">` : `<div class="tool-symbol ${card.symbol}-symbol" aria-hidden="true">${"<i></i>".repeat(card.marks)}</div>`}${tag("h3", card.title)}${tag("p", card.copy)}<div class="card-bottom"><span class="tool-card-cta" id="tool-${card.route}-action">${tag("span", card.action)}<span class="tool-card-arrow" aria-hidden="true">→</span></span></div></a></article>`,
+        ([route, key, action]) =>
+          `<article class="tool-card"${route === "pads" ? " data-pad-station-card" : ""}>
+        <a class="tool-card-link" ${routeAttrs(route)} aria-labelledby="tool-${route}-action" aria-describedby="tool-${route}-copy">
+          <div class="tool-preview" aria-hidden="true"></div>
+          ${tag("h3", key + ".title")}
+          ${tag("p", key + ".copy", `id="tool-${route}-copy"`)}
+          <span class="tool-card-cta" id="tool-${route}-action">${tag("span", action)}<span class="tool-card-arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>`,
       )
       .join("");
+    const articleCard = `<article class="tool-card" data-instrument-articles-card><a ${routeAttrs("instruments")}>
+      <img src="/images/instruments/gong-ageng.webp" alt="" width="1536" height="1024" loading="lazy">
+      <div>${tag("h3", "home.articles.title")}${tag("p", "home.articles.copy")}${tag("span", "home.articles.action")}</div>
+    </a></article>`;
     const demoCards = studioDemos
       .map((id) => {
         const key = `studioDemo.${id}`;
@@ -105,7 +105,25 @@ export function renderDocument(page, locale) {
       })
       .join("");
     const demoSection = `<section id="demo" class="studio-demos wrap" aria-labelledby="studio-demos-title"><div class="studio-demo-heading">${tag("h2", "studioDemo.title", 'id="studio-demos-title"')}<div class="studio-demo-controls" hidden>${tag("button", "studioDemo.previous", 'type="button" aria-controls="studio-demo-list"')}${tag("button", "studioDemo.next", 'type="button" aria-controls="studio-demo-list"')}</div></div><ul id="studio-demo-list" class="studio-demo-list" role="list">${demoCards}</ul></section>`;
-    content = `<main id="main" tabindex="-1"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span><span data-i18n="home.eyebrow">${text("home.eyebrow")}</span></p><h1 id="hero-title"><span data-i18n="home.hero1">${text("home.hero1")}</span> <span data-i18n="home.hero2">${text("home.hero2")}</span></h1><p class="hero-description"><span data-i18n="home.description">${text("home.description")}</span></p><p class="hero-note"><span aria-hidden="true">◌</span><span data-i18n="home.note">${text("home.note")}</span></p></div></section>${demoSection}<section id="tools" class="tools-section wrap" aria-labelledby="tools-title"><div class="section-heading"><div>${tag("h2", "home.toolsTitle", 'id="tools-title"')}</div></div><div class="tool-grid">${toolCards}</div></section><section id="approach" class="approach-section wrap" aria-labelledby="approach-title"><div class="approach-intro">${tag("h2", "home.guideTitle", 'id="approach-title"')}<p><a ${routeAttrs("tutorials")} data-i18n="home.learn">${text("home.learn")}</a></p></div><div class="principles">${["audio", "live"].map((key, index) => `<article><span>0${index + 1}</span><div>${tag("h3", `home.guide.${key}.title`)}${tag("p", `home.guide.${key}.copy`)}</div></article>`).join("")}</div></section></main>`;
+    content = `<main id="main" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span>${tag("span", "home.note")}</p>
+          <h1 id="hero-title">${tag("span", "home.hero1")} ${tag("span", "home.hero2")}</h1>
+          ${tag("p", "home.description", 'class="hero-description"')}
+        </div>${rhythmMark()}
+      </section>
+      <section id="tools" class="tools-section wrap" aria-labelledby="tools-title">
+        ${tag("h2", "home.toolsTitle", 'id="tools-title" class="visually-hidden"')}
+        <div class="tool-grid">${toolCards}</div>
+      </section>
+      ${demoSection}
+      <section id="approach" class="approach-section wrap" aria-labelledby="approach-title">
+        <div class="approach-intro">${tag("h2", "home.guideTitle", 'id="approach-title"')}
+        <a ${routeAttrs("tutorials")}>${tag("span", "home.learn")} →</a></div>
+        ${articleCard}
+        <div class="principles">${["audio", "live"].map((key, index) => `<article><span>0${index + 1}</span><div>${tag("h3", `home.guide.${key}.title`)}${tag("p", `home.guide.${key}.copy`)}</div></article>`).join("")}</div>
+      </section></main>`;
   } else if (page === "tutorials") {
     const cards = Object.entries(tutorialGuides)
       .map(
@@ -143,7 +161,10 @@ export function renderDocument(page, locale) {
   const canonical = siteOrigin + pagePath(page, locale);
   const instrument = instrumentByPage(page);
   const article = instrument && articleContent[instrument.slug][locale];
-  const socialImage = siteOrigin + (instrument?.image ?? "/social-card.png");
+  const socialImage =
+    siteOrigin +
+    (instrument?.image ??
+      (page === "home" ? `/social-home-${locale}.png` : "/social-card.png"));
   let schema = "";
   if (page === "home") {
     schema = jsonLd({

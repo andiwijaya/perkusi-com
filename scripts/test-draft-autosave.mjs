@@ -422,7 +422,10 @@ async function dismissDemoNotice(locale, width) {
     );
     const demoTitle = await page.locator(titles.studio).inputValue();
     const copy = () =>
-      page.evaluate((key) => sessionStorage.getItem(key + ".copy"), key);
+      page.evaluate((key) => {
+        const visit = history.state?.perkusiDemoCopy;
+        return visit && sessionStorage.getItem(key + ".copy." + visit);
+      }, key);
     const before = await copy();
     assert.equal(JSON.parse(before).title, demoTitle);
     assert.equal(new URL(page.url()).searchParams.get("draft"), "copy");
@@ -1161,6 +1164,14 @@ async function simultaneous(tool) {
         tabA.locator(titles[tool]).fill("Concurrent A"),
         tabB.locator(titles[tool]).fill("Concurrent B"),
       ]);
+      // The observer may be in a different renderer from either editor.
+      await observer.waitForFunction(
+        (key) =>
+          Object.keys(localStorage).filter((k) =>
+            k.startsWith(key + ".pending."),
+          ).length === 2,
+        key,
+      );
       const titlesQueued = (await pending(observer, key))
         .map(({ raw }) => JSON.parse(raw).title)
         .sort();

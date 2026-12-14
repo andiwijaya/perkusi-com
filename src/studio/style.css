@@ -808,10 +808,7 @@
   height: 24px;
 }
 @media (max-width: 600px) {
-  .studio-page :is(.st-patterns, .st-mixer, .composition-panel, .st-project) {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 900px;
-  }
+  /* Keep fragment destinations at their measured positions on small screens. */
   .v3-mix strong {
     width: 100%;
   }
@@ -820,5 +817,46 @@
   }
   .v3-mix input[type="range"] {
     width: 100%;
+  }
+}
+
+.st-preload[data-state="loading"],
+.st-preload[data-state="waiting"] {
+  background: #1a2119;
+  border-color: #4d6240;
+  color: var(--green);
+}
+#st-sound-hint {
+  margin: 0 12px 6px;
+  font-size: 13px;
+  color: var(--green);
+}
+#st-sound-hint.st-empty {
+  color: #ffe299;
+  line-height: 1.35;
+}
+#st-wav {
+  min-width: 0;
+}
+.st-project-columns > div {
+  min-width: 0;
+}
+@media (min-width: 901px) {
+  .st-project-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 600px) {
+  .st-workspace-nav [data-st-jump] {
+    min-width: 0;
+    padding-inline: 3px;
+    font-size: 0.8rem;
+  }
+  .st-project-columns {
+    gap: 10px;
+  }
+  .st-project .st-hint {
+    font-size: 0.85rem;
+    line-height: 1.4;
   }
 }

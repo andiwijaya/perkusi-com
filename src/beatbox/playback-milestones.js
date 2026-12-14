@@ -1,5 +1,5 @@
 // Engine state establishes success; a running but silent transport does not.
-export function createPlaybackMilestones(send) {
+export function createPlaybackMilestones(send, onPlaying) {
   const sent = new Set();
   const once = (name) => {
     if (sent.has(name)) return;
@@ -18,6 +18,7 @@ export function createPlaybackMilestones(send) {
       snapshot.currentTime < snapshot.origin
     )
       return;
+    if (snapshot.volume !== 0) onPlaying?.();
     once("audio_started");
     once("first_layer_enabled");
     if (active >= 3) once("three_layers_reached");

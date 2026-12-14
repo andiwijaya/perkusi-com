@@ -127,8 +127,8 @@ const pairs = {
   ],
   titleLabel: ["Nama proyek", "Project name"],
   projectHint: [
-    "Simpan di browser ini atau unduh .perkusi.json untuk cadangan. Tidak ada upload. Save Beatbox tetap terpisah dan aman.",
-    "Save in this browser or download .perkusi.json for backup. No uploads. Beatbox saves remain separate and safe.",
+    "Draf diperbarui otomatis. Simpan proyek baru untuk menyimpan versi di browser ini. Unduh .perkusi.json sebagai cadangan.",
+    "Your draft updates automatically. Save a new project to keep a version in this browser. Download .perkusi.json for backup.",
   ],
   fileHint: [
     "Impor .perkusi.json hingga 256 KiB untuk proyek dengan bagian lagu atau 64 KiB untuk proyek lainnya. Proyek lama dibuka sebagai salinan V3. Loop Beatbox memakai 96 BPM.",

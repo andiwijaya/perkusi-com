@@ -1,5 +1,5 @@
 import { instrumentCopy } from "./copy.js";
-import { renderArticleButtons, articleNoteLabel } from "./render.js";
+import { renderArticleButtons, articleNoteLabel, padAnchor } from "./render.js";
 
 export function initArticlePad(instrument) {
   const root = document.querySelector(".article-pad");
@@ -171,6 +171,8 @@ export function initArticlePad(instrument) {
       player = null;
       currentNotices = {};
       bank = event.target.value;
+      const link = $("practice");
+      link.hash = link.dataset.routeAnchor = padAnchor(instrument, bank);
       root.querySelector(".article-pad-buttons").innerHTML =
         renderArticleButtons(instrument, bank);
       state = "idle";
@@ -181,6 +183,9 @@ export function initArticlePad(instrument) {
     },
     options,
   );
+  // The article and its pad controller load asynchronously. A scale is
+  // selectable only when its pads and practice link can change together.
+  if ($("bank")) $("bank").disabled = false;
   document.addEventListener("perkusi:locale", renderStatus, options);
   document.addEventListener(
     "visibilitychange",

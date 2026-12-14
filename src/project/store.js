@@ -6,6 +6,15 @@ export const MAX_SAVED_PROJECTS = 30;
 export const MAX_STORE_BYTES = 256 * 1024;
 const SEPARATE_SAVE_PREFIX = "separate-";
 export const isSeparateSave = (id) => id.startsWith(SEPARATE_SAVE_PREFIX);
+// Older saves have no timestamp. Use their existing list order and tempo
+// without changing the title that is loaded or written to disk.
+export function savedLabel(item, items) {
+  const { title, timing } = item.project;
+  const matches = items.filter((other) => other.project.title === title);
+  if (matches.length < 2) return title;
+  const number = matches.findIndex((other) => other.id === item.id) + 1;
+  return `${title} · #${number}${timing?.bpm ? " · " + timing.bpm + " BPM" : ""}`;
+}
 export function assertSavedProjectUnchanged(item, expected) {
   if (!item)
     throw new ProjectError(

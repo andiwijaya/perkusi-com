@@ -243,7 +243,10 @@ test("homepage links all three playable tools with concise bilingual guidance", 
     assert.equal([...html.matchAll(/data-route="beatbox"/g)].length, 2);
     assert.equal([...html.matchAll(/data-i18n="common.upcoming"/g)].length, 0);
     assert.equal([...html.matchAll(/data-route="studio"/g)].length, 2);
-    assert(html.includes('data-i18n="common.playable"'));
+    for (const tool of ["studio", "beatbox", "pads"]) {
+      const action = html.indexOf(`id="tool-${tool}-action"`);
+      assert(action > 0 && action < html.indexOf("data-studio-demo="));
+    }
     assert(!html.includes("AudioContext") && !html.includes(".wav"));
   }
 });
