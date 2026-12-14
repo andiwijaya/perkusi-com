@@ -1152,6 +1152,8 @@ async function confirmClear(page, accept, whileOpen = () => {}) {
     accept ? await dialog.accept() : await dialog.dismiss();
   }
   await click;
+  // Restore the watcher for the saved-project confirmations after cleanup.
+  page.on("dialog", (d) => d.accept());
 }
 async function clearNormal(tool, locale, width) {
   const name = `clear-${tool}-${locale}-${width}`,
